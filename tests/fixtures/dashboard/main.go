@@ -44,6 +44,10 @@ func main() {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
 		}
+		if err := seedNews(*root); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
 		if *predictorFixture {
 			if err := seedPredictor(*root); err != nil {
 				fmt.Fprintln(os.Stderr, err)
@@ -57,6 +61,84 @@ func main() {
 			}
 		}
 	}
+}
+
+func seedNews(root string) error {
+	db, err := storage.InitNews(root, false)
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+	ctx := context.Background()
+	now := time.Date(2026, 10, 13, 18, 40, 0, 0, time.FixedZone("CST", 8*60*60))
+	asOf := "2026-10-13"
+	stocks := []storage.NewsStock{
+		{Code: "sz000001", Name: "测试银行", Exchange: "sz", Active: true, UpdatedAt: now},
+		{Code: "sh600519", Name: "测试消费", Exchange: "sh", Active: true, UpdatedAt: now},
+		{Code: "sz000002", Name: "测试缺失", Exchange: "sz", Active: true, UpdatedAt: now},
+		{Code: "sz000004", Name: "测试停牌", Exchange: "sz", Active: true, UpdatedAt: now},
+		{Code: "sz000005", Name: "测试缺口", Exchange: "sz", Active: true, UpdatedAt: now},
+	}
+	if err := db.SaveStockSnapshot(ctx, stocks); err != nil {
+		return err
+	}
+	sectors := []storage.NewsSector{
+		{Code: "BK0475", Name: "银行", Kind: "industry", Source: "fixture", Active: true, UpdatedAt: now},
+		{Code: "BK0476", Name: "消费", Kind: "industry", Source: "fixture", Active: true, UpdatedAt: now},
+		{Code: "BK1001", Name: "中特估", Kind: "concept", Source: "fixture", Active: true, UpdatedAt: now},
+	}
+	links := []storage.NewsStockSector{
+		{StockCode: "sz000001", SectorCode: "BK0475", Primary: true, UpdatedAt: now},
+		{StockCode: "sz000001", SectorCode: "BK1001", UpdatedAt: now},
+		{StockCode: "sh600519", SectorCode: "BK0476", Primary: true, UpdatedAt: now},
+		{StockCode: "sz000002", SectorCode: "BK0475", UpdatedAt: now},
+	}
+	if err := db.SaveSectorSnapshot(ctx, sectors, links, []string{"BK0475", "BK0476", "BK1001"}); err != nil {
+		return err
+	}
+	articles := []storage.NewsArticle{
+		{Source: "fixture", SourceID: "n1", Title: "测试银行中标5亿元订单，业绩预增", Summary: "公司公告中标并预计净利润增长", URL: "https://example.test/news/1", Publisher: "测试公告", PublishedAt: now.Add(-2 * time.Hour), FetchedAt: now, ContentHash: "fixture-h1"},
+		{Source: "fixture", SourceID: "n2", Title: "测试银行收到监管问询函", Summary: "公司涉嫌信息披露违规被问询", URL: "https://example.test/news/2", Publisher: "测试媒体", PublishedAt: now.Add(-3 * time.Hour), FetchedAt: now, ContentHash: "fixture-h2"},
+		{Source: "fixture", SourceID: "n3", Title: "测试银行实施股份回购", Summary: "拟以自有资金回购股份", URL: "https://example.test/news/3", Publisher: "测试公告", PublishedAt: now.Add(-4 * time.Hour), FetchedAt: now, ContentHash: "fixture-h3"},
+		{Source: "fixture", SourceID: "n4", Title: "测试银行股东计划减持", Summary: "股东拟减持不超过2%股份", URL: "https://example.test/news/4", Publisher: "测试公告", PublishedAt: now.Add(-5 * time.Hour), FetchedAt: now, ContentHash: "fixture-h4"},
+		{Source: "fixture", SourceID: "n5", Title: "测试消费业绩超预期", Summary: "营收和净利润均实现增长", URL: "https://example.test/news/5", Publisher: "测试研究", PublishedAt: now.Add(-6 * time.Hour), FetchedAt: now, ContentHash: "fixture-h5"},
+	}
+	articleLinks := []storage.NewsArticleStock{
+		{Source: "fixture", SourceID: "n1", StockCode: "sz000001", LinkMethod: "fixture", LinkConfidence: 1},
+		{Source: "fixture", SourceID: "n2", StockCode: "sz000001", LinkMethod: "fixture", LinkConfidence: 1},
+		{Source: "fixture", SourceID: "n3", StockCode: "sz000001", LinkMethod: "fixture", LinkConfidence: 1},
+		{Source: "fixture", SourceID: "n4", StockCode: "sz000001", LinkMethod: "fixture", LinkConfidence: 1},
+		{Source: "fixture", SourceID: "n5", StockCode: "sh600519", LinkMethod: "fixture", LinkConfidence: 1},
+	}
+	ids, err := db.SaveArticles(ctx, articles, articleLinks)
+	if err != nil {
+		return err
+	}
+	signals := []storage.NewsSignal{
+		{ArticleID: ids["fixture\x00n1"], StockCode: "sz000001", Polarity: "positive", EventType: "order", Materiality: 82, Confidence: 0.9, Score: 0.74, Summary: "中标大单且业绩预增", Evidence: "中标5亿元订单，业绩预增", Model: "rules", CreatedAt: now},
+		{ArticleID: ids["fixture\x00n2"], StockCode: "sz000001", Polarity: "negative", EventType: "regulatory", Materiality: 76, Confidence: 0.86, Score: 0.65, Summary: "收到监管问询函", Evidence: "涉嫌信息披露违规被问询", Model: "rules", CreatedAt: now},
+		{ArticleID: ids["fixture\x00n3"], StockCode: "sz000001", Polarity: "positive", EventType: "buyback", Materiality: 66, Confidence: 0.82, Score: 0.54, Summary: "实施股份回购", Evidence: "拟以自有资金回购股份", Model: "rules", CreatedAt: now},
+		{ArticleID: ids["fixture\x00n4"], StockCode: "sz000001", Polarity: "negative", EventType: "shareholder", Materiality: 70, Confidence: 0.84, Score: 0.59, Summary: "股东计划减持", Evidence: "股东拟减持不超过2%股份", Model: "rules", CreatedAt: now},
+		{ArticleID: ids["fixture\x00n5"], StockCode: "sh600519", Polarity: "positive", EventType: "earnings", Materiality: 88, Confidence: 0.92, Score: 0.81, Summary: "业绩超预期", Evidence: "营收和净利润均实现增长", Model: "rules", CreatedAt: now},
+	}
+	if err := db.SaveArticleSignals(ctx, signals); err != nil {
+		return err
+	}
+	stockSignals := []storage.NewsStockSignal{
+		{AsOf: asOf, StockCode: "sz000001", PositiveScore: 1.28, NegativeScore: 1.24, NetScore: 0.04, PositiveCount: 2, NegativeCount: 2,
+			PreviewPositiveTitle: "测试银行中标5亿元订单，业绩预增", PreviewPositiveURL: "https://example.test/news/1", PreviewPositiveAt: now.Add(-2 * time.Hour).Format(time.RFC3339),
+			PreviewNegativeTitle: "测试银行收到监管问询函", PreviewNegativeURL: "https://example.test/news/2", PreviewNegativeAt: now.Add(-3 * time.Hour).Format(time.RFC3339),
+			PositiveSummary: "中标与回购形成利好，但需核对订单执行与回购进度。", NegativeSummary: "监管问询与股东减持构成利空。", RiskNotes: "规则信号，仅供研究。", LLMStatus: "rules", UpdatedAt: now},
+		{AsOf: asOf, StockCode: "sh600519", PositiveScore: 0.81, NegativeScore: 0, NetScore: 0.81, PositiveCount: 1, NegativeCount: 0,
+			PreviewPositiveTitle: "测试消费业绩超预期", PreviewPositiveURL: "https://example.test/news/5", PreviewPositiveAt: now.Add(-6 * time.Hour).Format(time.RFC3339),
+			PositiveSummary: "业绩超预期。", LLMStatus: "rules", UpdatedAt: now},
+	}
+	for _, signal := range stockSignals {
+		if err := db.SaveStockSignal(ctx, signal); err != nil {
+			return err
+		}
+	}
+	return db.SaveRun(ctx, storage.NewsRun{ID: "fixture-news-2026-10-13", StartedAt: now.Add(-10 * time.Minute), FinishedAt: now, Status: "complete", Stocks: 5, Articles: len(articles), Signals: len(signals), LLMCalls: 0})
 }
 
 func seedAllMarketFourLight(root string) error {

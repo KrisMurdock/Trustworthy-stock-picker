@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090b">
+  <meta name="description" content="股票资讯利好利空榜单交互原型：按板块浏览股票、预览信号并查看 Top3/5/10 证据。">
+  <title>资讯榜单原型 · Stock Watcher</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #07090b;
+      --panel: #101519;
+      --panel-raised: #151c21;
+      --panel-soft: #0d1215;
+      --ink: #f4f7f3;
+      --soft: #b5c0c3;
+      --muted: #7f8c90;
+      --line: rgba(255, 255, 255, .085);
+      --line-strong: rgba(255, 255, 255, .14);
+      --accent: #6ff7d3;
+      --accent-ink: #03221c;
+      --positive: #ff6b7a;
+      --positive-soft: rgba(255, 107, 122, .12);
+      --negative: #20d9a1;
+      --negative-soft: rgba(32, 217, 161, .11);
+      --warning: #f2c96d;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .42);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Songti SC", "STSong", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 52% -10%, rgba(111, 247, 211, .08), transparent 34rem),
+        radial-gradient(circle at 88% 24%, rgba(255, 255, 255, .035), transparent 28rem),
+        var(--page);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+    [hidden] { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .shell { width: min(1380px, calc(100% - 48px)); margin: 0 auto; }
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 9, 11, .82);
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex: 0 0 auto;
+    }
+    .brand-mark svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+    .brand-copy { display: grid; gap: 1px; min-width: 0; }
+    .brand-copy strong {
+      font-family: var(--serif);
+      font-size: 18px;
+      letter-spacing: .11em;
+      white-space: nowrap;
+    }
+    .brand-copy span { color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 12px; }
+    .prototype-pill {
+      border: 1px solid rgba(111, 247, 211, .28);
+      background: rgba(111, 247, 211, .08);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    main { padding: 42px 0 34px; }
+    .page-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 10px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: .2em;
+      color: var(--accent);
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 8px;
+      font-family: var(--serif);
+      font-size: clamp(44px, 5.2vw, 72px);
+      line-height: .95;
+      letter-spacing: -.035em;
+      font-weight: 600;
+    }
+    .heading-dot { color: var(--accent); }
+    .intro { margin: 0; color: var(--soft); font-size: 14px; max-width: 680px; }
+    .refresh-area { display: grid; justify-items: end; gap: 9px; min-width: 230px; }
+    .status-line { margin: 0; color: var(--muted); font-size: 12px; text-align: right; }
+    .button {
+      min-height: 44px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--panel-raised);
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 650;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .button:hover { border-color: rgba(111, 247, 211, .45); transform: translateY(-1px); }
+    .button:focus-visible, .stock-card:focus-visible, .sector-button:focus-visible, .kind-tab:focus-visible, .k-button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .button-primary { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+    .button-primary:hover { background: #8bffe2; border-color: #8bffe2; }
+    .button[disabled] { cursor: wait; opacity: .72; transform: none; }
+    .button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+    .prototype-notice {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(242, 201, 109, .25);
+      background: rgba(242, 201, 109, .065);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+      color: #dbc48e;
+      font-size: 12px;
+    }
+    .prototype-notice strong { color: var(--warning); white-space: nowrap; }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .022), transparent 28%), var(--panel);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+    .kind-tabs {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      background: var(--panel-soft);
+      border-radius: 999px;
+    }
+    .kind-tab {
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--soft);
+      padding: 10px 18px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .kind-tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+    .toolbar-controls { display: flex; align-items: center; gap: 10px; min-width: min(100%, 560px); }
+    .search-box { position: relative; flex: 1; }
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      width: 17px;
+      height: 17px;
+      transform: translateY(-50%);
+      fill: none;
+      stroke: var(--muted);
+      stroke-width: 1.7;
+      pointer-events: none;
+    }
+    .search-box input, .sort-control select {
+      height: 44px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--panel-raised);
+      color: var(--ink);
+      outline: none;
+    }
+    .search-box input { width: 100%; padding: 0 16px 0 42px; }
+    .search-box input::placeholder { color: #6d797d; }
+    .search-box input:focus, .sort-control select:focus { border-color: rgba(111, 247, 211, .55); box-shadow: 0 0 0 3px rgba(111, 247, 211, .08); }
+    .sort-control { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .sort-control select { padding: 0 34px 0 14px; min-width: 132px; cursor: pointer; }
+
+    .board-layout { display: grid; grid-template-columns: 282px minmax(0, 1fr); gap: 20px; align-items: start; }
+    .sector-panel { padding: 20px; position: sticky; top: 104px; }
+    .panel-kicker { margin: 0 0 5px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .18em; }
+    .sector-heading, .board-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+    .sector-heading h2, .board-heading h2 { margin: 0; font-family: var(--serif); font-size: 26px; line-height: 1.1; }
+    .count-tag {
+      display: inline-grid;
+      place-items: center;
+      min-width: 25px;
+      height: 25px;
+      margin-left: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 10px;
+      vertical-align: middle;
+    }
+    .sector-list { display: grid; gap: 7px; }
+    .sector-button {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--soft);
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: background .18s ease, border-color .18s ease, color .18s ease;
+    }
+    .sector-button:hover { background: rgba(255, 255, 255, .035); }
+    .sector-button[aria-pressed="true"] { border-color: rgba(111, 247, 211, .19); background: rgba(111, 247, 211, .075); color: var(--ink); }
+    .sector-copy { min-width: 0; display: grid; gap: 2px; }
+    .sector-copy strong { font-size: 14px; }
+    .sector-copy small { color: var(--muted); font-size: 10px; }
+    .sector-counts { display: flex; gap: 8px; flex: 0 0 auto; font-size: 10px; }
+    .positive-text { color: var(--positive); }
+    .negative-text { color: var(--negative); }
+    .muted-text { color: var(--muted); }
+
+    .board-panel { padding: 24px; min-width: 0; }
+    .board-subtitle { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .legend { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; white-space: nowrap; }
+    .legend-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .stock-list { display: grid; gap: 10px; }
+    .stock-card {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel-soft);
+      color: inherit;
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .stock-card:hover { transform: translateY(-2px); border-color: rgba(111, 247, 211, .28); background: #11181c; }
+    .stock-head, .stock-metrics, .preview-grid { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+    .stock-identity { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+    .stock-identity strong { font-size: 17px; }
+    .stock-identity span { color: var(--muted); font-size: 11px; letter-spacing: .04em; }
+    .stock-metrics { justify-content: flex-start; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: 11px; }
+    .stock-metrics strong { font-weight: 700; }
+    .net-badge {
+      flex: 0 0 auto;
+      min-width: 82px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 7px 11px;
+      text-align: center;
+      color: var(--soft);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .net-badge.positive { color: var(--positive); border-color: rgba(255, 107, 122, .28); background: var(--positive-soft); }
+    .net-badge.negative { color: var(--negative); border-color: rgba(32, 217, 161, .25); background: var(--negative-soft); }
+    .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .preview {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--line-strong);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .018);
+      padding: 11px 13px;
+      display: grid;
+      gap: 4px;
+    }
+    .preview.positive { border-left-color: var(--positive); }
+    .preview.negative { border-left-color: var(--negative); }
+    .preview-label { font-size: 9px; font-weight: 700; letter-spacing: .08em; }
+    .preview.positive .preview-label { color: var(--positive); }
+    .preview.negative .preview-label { color: var(--negative); }
+    .preview-title { font-size: 13px; color: var(--ink); line-height: 1.45; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .preview-time { color: var(--muted); font-size: 10px; }
+    .preview.empty .preview-title { color: var(--muted); }
+    .empty-state {
+      border: 1px dashed var(--line-strong);
+      border-radius: 14px;
+      padding: 54px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .empty-state strong { display: block; margin-bottom: 6px; color: var(--soft); font-family: var(--serif); font-size: 20px; }
+    .list-footer { margin-top: 14px; display: flex; justify-content: space-between; gap: 18px; color: var(--muted); font-size: 10px; }
+
+    .detail-view { animation: rise .25s ease both; }
+    .detail-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin: 26px 0 22px; }
+    .back-link {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      margin-bottom: 16px;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+    }
+    .back-link:hover { color: var(--accent); }
+    .detail-title { margin: 0 0 5px; font-family: var(--serif); font-size: clamp(40px, 4.9vw, 66px); line-height: 1; letter-spacing: -.035em; }
+    .detail-title small { font-family: var(--sans); color: var(--muted); font-size: 13px; letter-spacing: .04em; vertical-align: middle; margin-left: 10px; }
+    .detail-subtitle { margin: 0; color: var(--muted); font-size: 12px; }
+    .detail-actions { display: flex; gap: 9px; flex-wrap: wrap; justify-content: flex-end; }
+    .snapshot { padding: 22px; margin-bottom: 20px; }
+    .snapshot-head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; margin-bottom: 16px; }
+    .snapshot-head h2 { margin: 0; font-family: var(--serif); font-size: 26px; }
+    .snapshot-head p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+    .k-switch { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); background: var(--panel-soft); border-radius: 999px; }
+    .k-button { border: 0; border-radius: 999px; background: transparent; padding: 8px 14px; color: var(--muted); cursor: pointer; font-size: 11px; }
+    .k-button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+    .kpi { border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .018); padding: 15px; }
+    .kpi span { display: block; color: var(--muted); font-size: 10px; }
+    .kpi strong { display: block; margin-top: 3px; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .kpi small { display: block; margin-top: 7px; color: var(--muted); font-size: 10px; }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .summary-card { border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .018); padding: 14px 15px; }
+    .summary-card.risk { background: rgba(242, 201, 109, .045); border-color: rgba(242, 201, 109, .16); }
+    .summary-card h3 { margin: 0 0 5px; font-size: 11px; color: var(--soft); }
+    .summary-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .article-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .article-panel { padding: 22px; min-width: 0; }
+    .article-heading { display: flex; justify-content: space-between; gap: 15px; align-items: flex-start; margin-bottom: 14px; }
+    .article-heading h2 { margin: 0; font-family: var(--serif); font-size: 27px; }
+    .article-heading p { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
+    .article-heading .count-tag { flex: 0 0 auto; }
+    .article-list { display: grid; gap: 10px; }
+    .article-card { border: 1px solid var(--line); border-left: 2px solid var(--line-strong); border-radius: 12px; background: var(--panel-soft); padding: 15px; }
+    .article-card.positive { border-left-color: var(--positive); }
+    .article-card.negative { border-left-color: var(--negative); }
+    .article-card h3 { margin: 0 0 5px; font-size: 14px; line-height: 1.45; }
+    .article-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; color: var(--muted); font-size: 10px; }
+    .article-summary { margin: 10px 0 0; color: var(--soft); font-size: 12px; }
+    .evidence { margin-top: 10px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 255, 255, .025); padding: 9px 11px; color: #9daaab; font-size: 11px; }
+    .evidence strong { color: var(--soft); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tag { border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; color: var(--muted); font-size: 9px; }
+    .tag.model { border-color: rgba(111, 247, 211, .23); color: var(--accent); }
+    .article-empty { border: 1px dashed var(--line-strong); border-radius: 12px; padding: 34px 20px; text-align: center; color: var(--muted); font-size: 12px; }
+    .article-empty strong { display: block; margin-bottom: 4px; color: var(--soft); font-family: var(--serif); font-size: 18px; }
+    .footnote { margin-top: 18px; padding: 16px 18px; color: var(--muted); font-size: 11px; }
+    .footnote strong { color: var(--soft); }
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 0 0;
+      margin-top: 30px;
+      border-top: 1px solid var(--line);
+      color: #657175;
+      font-size: 9px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 50;
+      border: 1px solid rgba(111, 247, 211, .25);
+      background: #111b1b;
+      color: var(--soft);
+      border-radius: 999px;
+      padding: 10px 15px;
+      box-shadow: var(--shadow);
+      font-size: 11px;
+      transform: translateY(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+    }
+    @media (max-width: 1040px) {
+      .board-layout { grid-template-columns: 230px minmax(0, 1fr); }
+      .article-columns { grid-template-columns: 1fr; }
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .shell { width: min(100% - 30px, 720px); }
+      .header-inner { min-height: 72px; }
+      .header-actions > span:first-child { display: none; }
+      main { padding-top: 30px; }
+      .page-heading, .detail-heading { align-items: flex-start; flex-direction: column; }
+      .refresh-area { width: 100%; justify-items: stretch; }
+      .refresh-area .button { width: 100%; }
+      .status-line { text-align: left; }
+      .toolbar { align-items: stretch; flex-direction: column; }
+      .toolbar-controls { width: 100%; min-width: 0; }
+      .board-layout { grid-template-columns: 1fr; }
+      .sector-panel { position: static; }
+      .sector-list { grid-template-columns: 1fr 1fr; }
+      .detail-actions { width: 100%; justify-content: stretch; }
+      .detail-actions .button { flex: 1; }
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .shell { width: calc(100% - 24px); }
+      .brand-copy span, .prototype-pill { display: none; }
+      .brand-copy strong { font-size: 15px; }
+      h1 { font-size: 46px; }
+      .prototype-notice { align-items: flex-start; }
+      .toolbar-controls { align-items: stretch; flex-direction: column; }
+      .sort-control { justify-content: space-between; }
+      .sort-control select { flex: 1; }
+      .sector-list { grid-template-columns: 1fr; }
+      .board-panel, .article-panel, .snapshot, .sector-panel { padding: 16px; }
+      .preview-grid { grid-template-columns: 1fr; }
+      .stock-metrics { gap: 8px 13px; }
+      .net-badge { min-width: 72px; padding-inline: 9px; }
+      .snapshot-head { flex-direction: column; }
+      .k-switch { width: 100%; }
+      .k-button { flex: 1; }
+      .detail-title { font-size: 42px; }
+      .detail-title small { display: block; margin: 8px 0 0; }
+      .site-footer { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#/board" aria-label="返回资讯榜单原型首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M6 25V16m10 9V8m10 17V4"/><path d="m5 13 10-7 8 5 5-7"/></svg>
+        </span>
+        <span class="brand-copy"><strong>STOCK WATCHER</strong><span>把每一天的资讯，归到股票上</span></span>
+      </a>
+      <div class="header-actions">
+        <span>沪深 A 股 · 资讯研究</span>
+        <span class="prototype-pill">PROTOTYPE</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="board-view">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">NEWS &amp; SIGNALS</p>
+          <h1>资讯榜单<span class="heading-dot">.</span></h1>
+          <p class="intro">先看所属板块，再按利好、利空与净分排序；点开股票查看 Top3/5/10 证据。</p>
+        </div>
+        <div class="refresh-area">
+          <button id="refresh-button" class="button button-primary" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.3 7a6.5 6.5 0 1 0 .1 5M16.3 3v4h-4"/></svg>
+            <span id="refresh-label">刷新资讯</span>
+          </button>
+          <p id="status-line" class="status-line" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="prototype-notice"><strong>可交互原型</strong><span>页面使用模拟资讯，用于确认信息层级、排序方式与移动端体验；不连接真实数据，也不构成投资建议。</span></div>
+
+      <section class="toolbar panel" aria-label="资讯筛选">
+        <div class="kind-tabs" role="tablist" aria-label="板块类型">
+          <button class="kind-tab" type="button" role="tab" data-kind="industry" aria-selected="true">行业板块</button>
+          <button class="kind-tab" type="button" role="tab" data-kind="concept" aria-selected="false">概念板块</button>
+        </div>
+        <div class="toolbar-controls">
+          <label class="search-box"><span class="sr-only">搜索股票名称或代码</span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input id="search-input" type="search" placeholder="搜索股票名称或代码" autocomplete="off"></label>
+          <label class="sort-control"><span>排序</span><select id="sort-select"><option value="net">净分优先</option><option value="positive">利好优先</option><option value="negative">利空优先</option></select></label>
+        </div>
+      </section>
+
+      <div class="board-layout">
+        <aside class="sector-panel panel" aria-labelledby="sector-title">
+          <div class="sector-heading"><div><p class="panel-kicker">SECTORS</p><h2 id="sector-title">板块 <span id="sector-count" class="count-tag">0</span></h2></div></div>
+          <div id="sector-list" class="sector-list"></div>
+        </aside>
+
+        <section class="board-panel panel" aria-labelledby="board-title">
+          <div class="board-heading">
+            <div><p class="panel-kicker">STOCK RANKING</p><h2 id="board-title">股票榜单</h2><p id="board-subtitle" class="board-subtitle">选择左侧板块查看资讯排序。</p></div>
+            <div class="legend" aria-hidden="true"><span class="legend-dot" style="background:var(--positive)"></span>利好<span class="legend-dot" style="background:var(--negative);margin-left:4px"></span>利空</div>
+          </div>
+          <div id="stock-list" class="stock-list"></div>
+          <div id="board-empty" class="empty-state" hidden><strong>没有匹配的股票</strong><span>清除搜索条件，或切换其他板块继续查看。</span></div>
+          <div class="list-footer"><span id="list-summary"></span><span>按信号强度确定性排序 · 预览展示最优正负信号</span></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="detail-view" class="detail-view" hidden>
+      <button id="back-button" class="back-link" type="button" aria-label="返回板块榜单">← 返回板块榜单</button>
+      <div class="detail-heading">
+        <div>
+          <p class="eyebrow">STOCK NEWS DETAIL</p>
+          <h1 id="detail-title" class="detail-title"></h1>
+          <p id="detail-subtitle" class="detail-subtitle"></p>
+        </div>
+        <div class="detail-actions"><button class="button" type="button" data-action="refresh-detail"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.3 7a6.5 6.5 0 1 0 .1 5M16.3 3v4h-4"/></svg>刷新详情</button></div>
+      </div>
+
+      <section class="snapshot panel" aria-labelledby="snapshot-title">
+        <div class="snapshot-head">
+          <div><p class="panel-kicker">SIGNAL SNAPSHOT</p><h2 id="snapshot-title">信号快照 <span id="detail-as-of" class="count-tag"></span></h2><p id="detail-sectors"></p></div>
+          <div class="k-switch" role="group" aria-label="Top K 条数"><button class="k-button" type="button" data-k="3">Top 3</button><button class="k-button" type="button" data-k="5">Top 5</button><button class="k-button" type="button" data-k="10">Top 10</button></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><span>净分</span><strong id="kpi-net">—</strong><small>利好减利空</small></div>
+          <div class="kpi"><span class="positive-text">利好</span><strong id="kpi-positive" class="positive-text">—</strong><small id="kpi-positive-count"></small></div>
+          <div class="kpi"><span class="negative-text">利空</span><strong id="kpi-negative" class="negative-text">—</strong><small id="kpi-negative-count"></small></div>
+        </div>
+        <div class="summary-grid">
+          <article class="summary-card"><h3>利好摘要</h3><p id="summary-positive"></p></article>
+          <article class="summary-card"><h3>利空摘要</h3><p id="summary-negative"></p></article>
+          <article class="summary-card risk"><h3>风险提示</h3><p id="summary-risk"></p></article>
+        </div>
+      </section>
+
+      <div class="article-columns">
+        <section class="article-panel panel" aria-labelledby="positive-title">
+          <div class="article-heading"><div><p class="panel-kicker">POSITIVE</p><h2 id="positive-title" class="positive-text">利好消息 <span id="positive-total" class="count-tag"></span></h2><p id="positive-caption"></p></div></div>
+          <div id="positive-list" class="article-list"></div>
+        </section>
+        <section class="article-panel panel" aria-labelledby="negative-title">
+          <div class="article-heading"><div><p class="panel-kicker">NEGATIVE</p><h2 id="negative-title" class="negative-text">利空消息 <span id="negative-total" class="count-tag"></span></h2><p id="negative-caption"></p></div></div>
+          <div id="negative-list" class="article-list"></div>
+        </section>
+      </div>
+
+      <div class="footnote panel"><strong>原文优先：</strong>每条信号保留标题、摘要、证据片段、来源和时间。正式版本将支持点击标题打开原文；当前原型只演示信息结构。</div>
+    </section>
+
+    <footer class="site-footer"><span>STOCK WATCHER · 单文件交互原型</span><span>模拟数据 · 仅作产品评审</span></footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    function article(title, source, at, summary, evidence, event, materiality, confidence, score, model = "LLM") {
+      return { title, source, at, summary, evidence, event, materiality, confidence, score, model };
+    }
+
+    const DATA = {
+      asOf: "2026-12-10",
+      syncedAt: "2026-12-10T08:36:00+08:00",
+      industries: [
+        { code: "BK0475", name: "银行", stocks: ["sh600001", "sh600015"] },
+        { code: "BK1036", name: "半导体", stocks: ["sh688101"] },
+        { code: "BK0477", name: "消费", stocks: ["sh600519"] },
+        { code: "BK0493", name: "新能源", stocks: ["sz300750"] },
+        { code: "BK0465", name: "医药", stocks: ["sh600276"] },
+        { code: "BK0451", name: "地产", stocks: ["sz000002"] },
+        { code: "BK0737", name: "通信", stocks: ["sh600941"] },
+        { code: "BK0738", name: "计算机", stocks: ["sz300033"] }
+      ],
+      concepts: [
+        { code: "BK0811", name: "中特估", stocks: ["sh600001", "sh600941", "sh600015"] },
+        { code: "BK1096", name: "人工智能", stocks: ["sh688101", "sz300033"] },
+        { code: "BK0513", name: "高股息", stocks: ["sh600001", "sh600519", "sz000002", "sh600941"] },
+        { code: "BK1042", name: "国产替代", stocks: ["sh688101", "sz300750"] }
+      ],
+      stocks: {
+        "sh600001": {
+          name: "华信银行", code: "sh600001", posScore: 1.82, negScore: 0.74, netScore: 1.08,
+          positive: [
+            article("华信银行中标 8.6 亿元城市更新综合金融项目", "公司公告", "2026-12-10T08:12:00+08:00", "公司将提供项目融资、结算与现金管理服务。", "中标8.6亿元城市更新综合金融项目", "order", 88, .93, .82),
+            article("三季度归母净利润同比增长 18.4%", "业绩快报", "2026-12-09T18:40:00+08:00", "息差企稳与中间业务收入恢复带动利润增长。", "归母净利润同比增长18.4%", "earnings", 84, .91, .76),
+            article("控股股东拟增持不低于 5000 万元", "公司公告", "2026-12-09T16:20:00+08:00", "增持计划实施期限为未来六个月。", "拟增持不低于5000万元", "shareholder", 72, .88, .61),
+            article("获批发行 200 亿元永续债", "监管批复", "2026-12-08T19:05:00+08:00", "资本补充工具获批，有助于提升资本充足率。", "获批发行200亿元永续债", "approval", 70, .86, .58, "规则"),
+            article("机构调研频次上升，息差压力边际缓解", "证券研究", "2026-12-08T10:30:00+08:00", "近一周共有 14 家机构参与调研，关注资产质量与分红。", "息差压力边际缓解", "market", 61, .74, .44, "规则")
+          ],
+          negative: [
+            article("收到交易所监管问询函", "监管公告", "2026-12-09T15:40:00+08:00", "问询内容涉及部分关联交易披露完整性。", "收到交易所监管问询函", "regulatory", 80, .90, .69),
+            article("部分股东披露减持计划", "公司公告", "2026-12-09T13:20:00+08:00", "拟在未来三个月内减持不超过总股本 0.8%。", "减持不超过总股本0.8%", "shareholder", 74, .88, .61),
+            article("房地产相关贷款不良率小幅上升", "季度经营数据", "2026-12-08T18:10:00+08:00", "相关贷款不良率较上季度上升 0.12 个百分点。", "不良率较上季度上升0.12个百分点", "risk", 69, .82, .52, "规则"),
+            article("净息差继续收窄，营收增速承压", "行业研究", "2026-12-08T09:20:00+08:00", "行业净息差仍处低位，资产端收益率下行。", "净息差继续收窄", "earnings", 63, .78, .46, "规则")
+          ],
+          summary: {
+            positive: "中标综合金融项目、利润增长与资本补充形成短期利好；增持计划提供一定情绪支撑。",
+            negative: "监管问询与股东减持构成主要扰动，房地产相关资产质量仍需持续跟踪。",
+            risk: "原型信号仅用于展示排序与证据结构，不代表真实事件或收益判断。"
+          }
+        },
+        "sh600015": {
+          name: "华安银行", code: "sh600015", posScore: 0.58, negScore: 0.42, netScore: 0.16,
+          positive: [article("绿色金融贷款余额突破 1200 亿元", "公司公告", "2026-12-09T17:30:00+08:00", "绿色信贷同比增长 22%。", "绿色金融贷款余额突破1200亿元", "policy", 62, .81, .48, "规则")],
+          negative: [article("董事任职资格核准进度低于预期", "监管公告", "2026-12-08T16:00:00+08:00", "相关任职资格仍在审核流程中。", "任职资格仍在审核流程中", "regulatory", 57, .76, .41, "规则")],
+          summary: { positive: "绿色金融业务保持较快增长。", negative: "治理事项进度略低于市场预期。", risk: "演示数据，仅用于原型评审。" }
+        },
+        "sh688101": {
+          name: "星海半导体", code: "sh688101", posScore: 1.41, negScore: 0.63, netScore: 0.78,
+          positive: [
+            article("国产刻蚀设备进入头部晶圆厂验证阶段", "公司公告", "2026-12-10T07:55:00+08:00", "首台设备已完成交付并进入工艺验证。", "进入头部晶圆厂验证阶段", "approval", 84, .91, .77),
+            article("获得 3.2 亿元设备订单", "公司公告", "2026-12-09T18:20:00+08:00", "订单预计在未来两个季度确认收入。", "获得3.2亿元设备订单", "order", 80, .89, .69),
+            article("年度业绩预告：净利润同比增长 35%—45%", "业绩预告", "2026-12-09T16:10:00+08:00", "先进制程设备收入占比提升。", "净利润同比增长35%—45%", "earnings", 86, .93, .76),
+            article("扩产项目获专项政策支持", "地方公告", "2026-12-08T11:05:00+08:00", "项目将获得设备购置与研发补贴。", "获专项政策支持", "policy", 66, .80, .49, "规则")
+          ],
+          negative: [
+            article("客户集中度较高，前五大客户收入占比超过 70%", "招股书更新", "2026-12-09T10:30:00+08:00", "客户结构仍需继续优化。", "前五大客户收入占比超过70%", "risk", 67, .82, .50, "规则"),
+            article("创投股东拟询价转让 1.2% 股份", "公司公告", "2026-12-08T19:40:00+08:00", "转让原因为自身资金安排。", "拟询价转让1.2%股份", "shareholder", 62, .78, .45, "规则")
+          ],
+          summary: { positive: "设备验证、订单与业绩预告形成共振，国产替代逻辑得到强化。", negative: "客户集中度与创投股东转让是需要跟踪的风险项。", risk: "原型数据不包含实时行情验证。" }
+        },
+        "sh600519": { name: "云岭酒业", code: "sh600519", posScore: 0.92, negScore: 0.31, netScore: 0.61,
+          positive: [
+            article("核心产品出厂价上调 5%—8%", "公司公告", "2026-12-09T17:50:00+08:00", "新价格体系自下月起执行。", "出厂价上调5%—8%", "price", 79, .88, .66),
+            article("拟实施 30 亿元股份回购", "公司公告", "2026-12-09T15:25:00+08:00", "回购股份拟用于员工持股计划。", "拟实施30亿元股份回购", "buyback", 75, .86, .60),
+            article("渠道库存降至近三年低位", "渠道调研", "2026-12-08T14:00:00+08:00", "重点单品动销保持平稳。", "渠道库存降至近三年低位", "market", 58, .72, .38, "规则")
+          ],
+          negative: [article("部分区域经销商反馈需求恢复偏慢", "渠道调研", "2026-12-08T09:30:00+08:00", "宴席场景恢复速度仍需观察。", "需求恢复偏慢", "risk", 57, .74, .39, "规则")],
+          summary: { positive: "提价与回购计划共同改善市场预期。", negative: "部分区域需求恢复节奏仍需验证。", risk: "演示数据，不代表真实公司公告。" }
+        },
+        "sz300750": { name: "远航新能源", code: "sz300750", posScore: 0.62, negScore: 0.94, netScore: -0.32,
+          positive: [
+            article("与欧洲客户签署储能系统框架协议", "公司公告", "2026-12-09T18:05:00+08:00", "协议覆盖未来三年储能项目。", "签署储能系统框架协议", "order", 77, .85, .61),
+            article("新一代电池能量密度提升 12%", "技术发布", "2026-12-08T16:40:00+08:00", "产品预计明年进入量产阶段。", "能量密度提升12%", "approval", 64, .79, .46, "规则")
+          ],
+          negative: [
+            article("主要原材料价格连续两周上涨", "行业数据", "2026-12-09T12:00:00+08:00", "原材料成本压力有所上升。", "原材料价格连续两周上涨", "price", 72, .86, .58, "规则"),
+            article("海外项目交付节奏可能后移", "公司公告", "2026-12-09T10:10:00+08:00", "部分项目受当地审批进度影响。", "交付节奏可能后移", "risk", 69, .83, .53),
+            article("股东拟减持不超过 1% 股份", "公司公告", "2026-12-08T18:25:00+08:00", "减持计划将在公告后十五个交易日开始。", "减持不超过1%股份", "shareholder", 65, .80, .48, "规则")
+          ],
+          summary: { positive: "海外储能协议与技术进展提供中期支撑。", negative: "原材料涨价、交付节奏和股东减持共同压制短期表现。", risk: "原型仅模拟排序，不做收益预测。" }
+        },
+        "sh600276": { name: "辰光医药", code: "sh600276", posScore: 0.36, negScore: 0.83, netScore: -0.47,
+          positive: [article("创新药完成三期临床首例给药", "公司公告", "2026-12-09T17:10:00+08:00", "项目进入关键临床阶段。", "完成三期临床首例给药", "approval", 62, .78, .43, "规则")],
+          negative: [
+            article("核心产品集采续约价格低于预期", "行业公告", "2026-12-09T15:00:00+08:00", "续约价格较上一轮下降约 18%。", "续约价格下降约18%", "price", 78, .88, .66),
+            article("研发项目终止，计提减值 1.1 亿元", "公司公告", "2026-12-08T18:50:00+08:00", "公司将集中资源推进其他管线。", "计提减值1.1亿元", "earnings", 72, .84, .56, "规则")
+          ],
+          summary: { positive: "临床进展带来一定事件催化。", negative: "集采降价与研发减值对盈利预期形成压力。", risk: "演示内容不构成任何医药或投资建议。" }
+        },
+        "sz000002": { name: "安泰地产", code: "sz000002", posScore: 0, negScore: 0, netScore: 0, positive: [], negative: [],
+          summary: { positive: "当前窗口未识别到明确利好。", negative: "当前窗口未识别到明确利空。", risk: "无信号不等于没有风险，仍需结合公告全文和行情判断。" }
+        },
+        "sh600941": { name: "中盛通信", code: "sh600941", posScore: 0.71, negScore: 0, netScore: 0.71,
+          positive: [
+            article("年度现金分红比例提升至 75%", "公司公告", "2026-12-09T18:35:00+08:00", "分红方案尚待股东大会审议。", "现金分红比例提升至75%", "dividend", 81, .90, .70),
+            article("算力网络新增订单同比增长 40%", "经营数据", "2026-12-09T14:20:00+08:00", "政企算力需求保持较快增长。", "新增订单同比增长40%", "order", 64, .79, .47, "规则")
+          ],
+          negative: [], summary: { positive: "高分红与算力订单增长形成双重支撑。", negative: "当前窗口未识别到明确利空。", risk: "原型数据仅用于展示无利空状态。" }
+        },
+        "sz300033": { name: "启明软件", code: "sz300033", posScore: 0.42, negScore: 0.39, netScore: 0.03,
+          positive: [article("发布企业级智能体平台 2.0", "产品发布", "2026-12-09T13:50:00+08:00", "新版本增加多模型编排与权限审计能力。", "发布企业级智能体平台2.0", "approval", 60, .76, .40, "规则")],
+          negative: [article("部分项目验收延后，收入确认可能后移", "公司公告", "2026-12-08T17:15:00+08:00", "项目验收进度受客户内部流程影响。", "项目验收延后", "risk", 58, .75, .38, "规则")],
+          summary: { positive: "新产品发布提升 AI 业务关注度。", negative: "项目验收延后可能影响短期收入确认。", risk: "演示数据，不代表真实公司经营情况。" }
+        }
+      }
+    };
+
+    const state = { kind: "industry", sector: "BK0475", sort: "net", query: "", k: 5, detailCode: "" };
+    const money = (value) => typeof value === "number" && Number.isFinite(value) ? value.toFixed(2) : "—";
+    const number = (value) => typeof value === "number" && Number.isFinite(value) ? String(value) : "—";
+    const sectors = () => state.kind === "concept" ? DATA.concepts : DATA.industries;
+    const sectorByCode = (code) => sectors().find((sector) => sector.code === code);
+    const stockSectors = (code) => [...DATA.industries, ...DATA.concepts].filter((sector) => sector.stocks.includes(code));
+    const scoreClass = (value) => value > 0.0001 ? "positive" : value < -0.0001 ? "negative" : "";
+
+    function formatTime(value) {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "—";
+      const parts = new Intl.DateTimeFormat("zh-CN", {
+        timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      }).formatToParts(date).reduce((out, part) => ({ ...out, [part.type]: part.value }), {});
+      return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`;
+    }
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function sortedSectorStocks(sector) {
+      const query = state.query.trim().toLowerCase();
+      return sector.stocks
+        .map((code) => ({ code, ...DATA.stocks[code] }))
+        .filter((stock) => !query || stock.name.toLowerCase().includes(query) || stock.code.toLowerCase().includes(query))
+        .sort((left, right) => {
+          const key = state.sort === "positive" ? "posScore" : state.sort === "negative" ? "negScore" : "netScore";
+          return (right[key] - left[key]) || left.code.localeCompare(right.code);
+        });
+    }
+
+    function currentSectorCounts(sector) {
+      const stocks = sector.stocks.map((code) => DATA.stocks[code]);
+      return {
+        positive: stocks.filter((stock) => stock.positive.length > 0).length,
+        negative: stocks.filter((stock) => stock.negative.length > 0).length
+      };
+    }
+
+    function renderSectors() {
+      const list = document.getElementById("sector-list");
+      list.replaceChildren();
+      const items = sectors();
+      document.getElementById("sector-count").textContent = String(items.length);
+      for (const sector of items) {
+        const counts = currentSectorCounts(sector);
+        const button = el("button", "sector-button");
+        button.type = "button";
+        button.dataset.sector = sector.code;
+        button.setAttribute("aria-pressed", String(state.sector === sector.code));
+        const copy = el("span", "sector-copy");
+        copy.append(el("strong", "", sector.name), el("small", "", `${sector.code} · ${sector.stocks.length} 只`));
+        const score = el("span", "sector-counts");
+        score.append(el("span", "positive-text", `利好 ${counts.positive}`), el("span", "negative-text", `利空 ${counts.negative}`));
+        button.append(copy, score);
+        button.addEventListener("click", () => {
+          state.sector = sector.code;
+          renderBoard();
+        });
+        list.append(button);
+      }
+    }
+
+    function preview(kind, item) {
+      const box = el("div", `preview ${kind}${item ? "" : " empty"}`);
+      box.append(el("span", "preview-label", kind === "positive" ? "利好预览" : "利空预览"));
+      box.append(el("span", "preview-title", item ? item.title : "暂无预览"));
+      if (item) box.append(el("span", "preview-time", formatTime(item.at)));
+      return box;
+    }
+
+    function renderStockCard(stock, index) {
+      const card = el("button", "stock-card");
+      card.type = "button";
+      card.dataset.code = stock.code;
+      card.setAttribute("aria-label", `查看${stock.name}的资讯详情`);
+
+      const head = el("div", "stock-head");
+      const identity = el("div", "stock-identity");
+      identity.append(el("strong", "", `${String(index + 1).padStart(2, "0")} · ${stock.name}`), el("span", "", stock.code));
+      const net = el("span", `net-badge ${scoreClass(stock.netScore)}`, `净分 ${money(stock.netScore)}`);
+      head.append(identity, net);
+
+      const metrics = el("div", "stock-metrics");
+      const pos = el("span", ""); pos.append(document.createTextNode("利好 "), el("strong", "positive-text", money(stock.posScore)), document.createTextNode(` · ${stock.positive.length} 条`));
+      const neg = el("span", ""); neg.append(document.createTextNode("利空 "), el("strong", "negative-text", money(stock.negScore)), document.createTextNode(` · ${stock.negative.length} 条`));
+      metrics.append(pos, neg, el("span", "", stock.positive[0]?.model === "LLM" || stock.negative[0]?.model === "LLM" ? "LLM 归因 + 规则兜底" : "规则结果"));
+
+      const previews = el("div", "preview-grid");
+      previews.append(preview("positive", stock.positive[0]), preview("negative", stock.negative[0]));
+      card.append(head, metrics, previews);
+      card.addEventListener("click", () => openStock(stock.code, state.k));
+      return card;
+    }
+
+    function renderBoard() {
+      renderSectors();
+      const sector = sectorByCode(state.sector) || sectors()[0];
+      if (!sector) return;
+      state.sector = sector.code;
+      const stocks = sortedSectorStocks(sector);
+      const list = document.getElementById("stock-list");
+      list.replaceChildren();
+      document.getElementById("board-title").textContent = sector.name;
+      document.getElementById("board-subtitle").textContent = `${sector.name} · 显示 ${stocks.length} / ${sector.stocks.length} 只 · 数据日期 ${DATA.asOf} · ${state.sort === "positive" ? "利好优先" : state.sort === "negative" ? "利空优先" : "净分优先"}`;
+      for (const [index, stock] of stocks.entries()) list.append(renderStockCard(stock, index));
+      document.getElementById("board-empty").hidden = stocks.length > 0;
+      document.getElementById("list-summary").textContent = `当前板块 ${sector.stocks.length} 只 · 搜索命中 ${stocks.length} 只`;
+      document.getElementById("status-line").textContent = `数据日期 ${DATA.asOf} · 股票 ${Object.keys(DATA.stocks).length} · 最近同步 ${formatTime(DATA.syncedAt)} 北京时间`;
+    }
+
+    function renderArticles(kind, items) {
+      const list = document.getElementById(`${kind}-list`);
+      list.replaceChildren();
+      if (!items.length) {
+        const empty = el("div", "article-empty");
+        empty.append(el("strong", "", kind === "positive" ? "暂无可展示的利好消息" : "暂无可展示的利空消息"), el("span", "", "模型或规则未识别到有效信号。"));
+        list.append(empty);
+        return;
+      }
+      for (const item of items) {
+        const card = el("article", `article-card ${kind}`);
+        card.append(el("h3", "", item.title));
+        const meta = el("div", "article-meta");
+        meta.append(el("span", "", item.source), el("span", "", formatTime(item.at)), el("span", "", "原文可追溯"));
+        card.append(meta, el("p", "article-summary", item.summary));
+        const evidence = el("div", "evidence");
+        evidence.append(el("strong", "", "证据："), document.createTextNode(item.evidence));
+        card.append(evidence);
+        const tags = el("div", "tags");
+        tags.append(el("span", `tag model`, item.model === "LLM" ? "LLM" : "规则"), el("span", "tag", item.event), el("span", "tag", `重要度 ${item.materiality}`), el("span", "tag", `置信 ${item.confidence.toFixed(2)}`), el("span", "tag", `信号分 ${money(item.score)}`));
+        card.append(tags);
+        list.append(card);
+      }
+    }
+
+    function renderDetail() {
+      const stock = DATA.stocks[state.detailCode];
+      if (!stock) { location.hash = "#/board"; return; }
+      const tags = stockSectors(stock.code);
+      document.getElementById("detail-title").replaceChildren(document.createTextNode(stock.name), el("small", "", stock.code));
+      document.getElementById("detail-subtitle").textContent = `${tags.map((sector) => `${sector.name}（${DATA.concepts.includes(sector) ? "概念" : "行业"}）`).join(" · ")} · 数据日期 ${DATA.asOf}`;
+      document.getElementById("detail-as-of").textContent = DATA.asOf;
+      document.getElementById("detail-sectors").textContent = tags.map((sector) => sector.name).join(" · ");
+      document.getElementById("kpi-net").textContent = money(stock.netScore);
+      document.getElementById("kpi-positive").textContent = money(stock.posScore);
+      document.getElementById("kpi-negative").textContent = money(stock.negScore);
+      document.getElementById("kpi-positive-count").textContent = `${stock.positive.length} 条信号`;
+      document.getElementById("kpi-negative-count").textContent = `${stock.negative.length} 条信号`;
+      document.getElementById("summary-positive").textContent = stock.summary.positive;
+      document.getElementById("summary-negative").textContent = stock.summary.negative;
+      document.getElementById("summary-risk").textContent = stock.summary.risk;
+      document.getElementById("positive-total").textContent = String(stock.positive.length);
+      document.getElementById("negative-total").textContent = String(stock.negative.length);
+      document.getElementById("positive-caption").textContent = `按信号分倒序展示前 ${state.k} 条，共 ${stock.positive.length} 条`;
+      document.getElementById("negative-caption").textContent = `按信号分倒序展示前 ${state.k} 条，共 ${stock.negative.length} 条`;
+      for (const button of document.querySelectorAll(".k-button")) button.setAttribute("aria-pressed", String(Number(button.dataset.k) === state.k));
+      renderArticles("positive", stock.positive.slice(0, state.k));
+      renderArticles("negative", stock.negative.slice(0, state.k));
+    }
+
+    function showView(name) {
+      document.getElementById("board-view").hidden = name !== "board";
+      document.getElementById("detail-view").hidden = name !== "detail";
+    }
+
+    function openStock(code, k = 5) {
+      if (!DATA.stocks[code]) return;
+      state.detailCode = code;
+      state.k = [3, 5, 10].includes(k) ? k : 5;
+      location.hash = `#/stock/${code}/${state.k}`;
+      showView("detail");
+      renderDetail();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeDetail() {
+      state.detailCode = "";
+      location.hash = "#/board";
+      showView("board");
+      renderBoard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function parseRoute() {
+      const match = location.hash.match(/^#\/stock\/([^/]+)(?:\/(3|5|10))?/);
+      if (match && DATA.stocks[match[1]]) {
+        state.detailCode = match[1];
+        state.k = match[2] ? Number(match[2]) : 5;
+        showView("detail");
+        renderDetail();
+        return;
+      }
+      showView("board");
+      renderBoard();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".kind-tab").forEach((button) => button.addEventListener("click", () => {
+        state.kind = button.dataset.kind;
+        state.sector = (state.kind === "concept" ? DATA.concepts : DATA.industries)[0].code;
+        document.querySelectorAll(".kind-tab").forEach((tab) => tab.setAttribute("aria-selected", String(tab === button)));
+        renderBoard();
+      }));
+
+      document.getElementById("search-input").addEventListener("input", (event) => {
+        state.query = event.target.value;
+        renderBoard();
+      });
+
+      document.getElementById("sort-select").addEventListener("change", (event) => {
+        state.sort = event.target.value;
+        renderBoard();
+      });
+
+      document.getElementById("back-button").addEventListener("click", closeDetail);
+      document.querySelector('.brand').addEventListener("click", (event) => {
+        if (!document.getElementById("detail-view").hidden) {
+          event.preventDefault();
+          closeDetail();
+        }
+      });
+
+      document.querySelectorAll(".k-button").forEach((button) => button.addEventListener("click", () => {
+        state.k = Number(button.dataset.k);
+        if (state.detailCode) history.replaceState(null, "", `#/stock/${state.detailCode}/${state.k}`);
+        renderDetail();
+      }));
+
+      document.querySelector('[data-action="refresh-detail"]').addEventListener("click", () => {
+        showToast("已刷新详情排序（原型模拟）");
+        renderDetail();
+      });
+
+      document.getElementById("refresh-button").addEventListener("click", () => {
+        const button = document.getElementById("refresh-button");
+        const label = document.getElementById("refresh-label");
+        button.disabled = true;
+        label.textContent = "刷新中…";
+        setTimeout(() => {
+          button.disabled = false;
+          label.textContent = "刷新资讯";
+          renderBoard();
+          showToast("资讯榜单已更新（原型模拟）");
+        }, 520);
+      });
+
+      window.addEventListener("hashchange", parseRoute);
+    }
+
+    bindEvents();
+    parseRoute();
+  </script>
+</body>
+</html>

@@ -24,9 +24,9 @@ const (
 // provided by this endpoint and is left empty.
 var universeNodes = []string{"sh_a", "sz_a"}
 
-// Universe is the current, tradeable Shanghai/Shenzhen A-share list. It is
-// intentionally separate from Config.Stocks: the production pool remains the
-// small recommendation universe, while the full-market feed has its own store.
+// Universe is a Shanghai/Shenzhen A-share list. Discover excludes current ST
+// names for the tradeable all-market feed; DiscoverAll keeps ST names for
+// news and metadata products that must cover the full listed universe.
 type Universe struct {
 	Version          int            `json:"schema_version"`
 	Market           string         `json:"market,omitempty"`
@@ -58,6 +58,16 @@ type universeRow struct {
 }
 
 func (c *UniverseClient) Discover(ctx context.Context) (Universe, error) {
+	return c.discover(ctx, false)
+}
+
+// DiscoverAll returns all Shanghai/Shenzhen A shares, including current ST
+// names, while still excluding delisted names and non-A-share listings.
+func (c *UniverseClient) DiscoverAll(ctx context.Context) (Universe, error) {
+	return c.discover(ctx, true)
+}
+
+func (c *UniverseClient) discover(ctx context.Context, includeST bool) (Universe, error) {
 	out := Universe{Version: 1, FetchedAt: time.Now().In(Shanghai), Stocks: []config.Stock{}}
 	if c == nil || c.HTTP == nil || strings.TrimSpace(c.Endpoint) == "" || strings.TrimSpace(c.CountEndpoint) == "" {
 		return out, errors.New("universe endpoints are unavailable")
@@ -109,7 +119,7 @@ func (c *UniverseClient) Discover(ctx context.Context) (Universe, error) {
 		if seen[code] {
 			continue
 		}
-		if IsSTStockName(name) {
+		if !includeST && IsSTStockName(name) {
 			out.ExcludedST++
 			continue
 		}

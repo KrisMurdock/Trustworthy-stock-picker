@@ -49,7 +49,7 @@ func TestHKMinuteAndValuationCLIFlagsRemainIndependent(t *testing.T) {
 		{[]string{"scan-value-trapped", "-as-of", "2026-10-30", "-workers", "2", "-timeout", "2h"}, "value_trapped is disabled"},
 		{[]string{"scan-value-trapped", "-timeout", "30m"}, "sync-all, scan-low-valuation, scan-value-trapped or sync-hk-connect timeout must be between 1h and 72h"},
 		{[]string{"scan-value-trapped", "-from", "2026-10-30"}, "from requires the experiment, sync-hk-minutes, backfill-minutes, sync-index-minutes or sync-korea-context command"},
-		{[]string{"sync", "-workers", "2"}, "workers requires the backfill-minutes, sync-all, scan-low-valuation, scan-value-trapped, sync-hk-connect or sync-hk-minutes command"},
+		{[]string{"sync", "-workers", "2"}, "workers requires the backfill-minutes, sync-all, scan-low-valuation, scan-value-trapped, sync-hk-connect, sync-hk-minutes or news-sync command"},
 		{[]string{"sync-hk-minutes", "-from", "2026-10-30", "-through", "2026-10-30", "-codes", "hk00700", "-workers", "2", "-timeout", "10s"}, "HK minute synchronization is disabled"},
 		{[]string{"sync-hk-minutes", "-timeout", "61m"}, "sync-hk-minutes timeout must be greater than zero and at most 1h"},
 	} {

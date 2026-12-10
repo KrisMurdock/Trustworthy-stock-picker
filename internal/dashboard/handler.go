@@ -301,6 +301,14 @@ func (h *handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		h.serveMarketContext(w, r)
 	case "/api/market-signal":
 		h.serveMarketSignal(w, r)
+	case "/api/news/sectors":
+		h.serveNewsSectors(w, r)
+	case "/api/news/board":
+		h.serveNewsBoard(w, r)
+	case "/api/news/stock":
+		h.serveNewsStock(w, r)
+	case "/api/news/status":
+		h.serveNewsStatus(w, r)
 	case "/api/review":
 		h.serveReviewDay(w, r)
 	case "/api/review/event":
@@ -331,6 +339,16 @@ func (h *handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		h.asset(w, r, "day-range.html", "text/html; charset=utf-8")
 	case "/four-light":
 		h.asset(w, r, "four-light.html", "text/html; charset=utf-8")
+	case "/news":
+		h.asset(w, r, "news.html", "text/html; charset=utf-8")
+	case "/news/stock":
+		h.asset(w, r, "news-stock.html", "text/html; charset=utf-8")
+	case "/assets/news.js":
+		w.Header().Set("Cache-Control", "no-cache")
+		h.asset(w, r, "news.js", "text/javascript; charset=utf-8")
+	case "/assets/news.css":
+		w.Header().Set("Cache-Control", "no-cache")
+		h.asset(w, r, "news.css", "text/css; charset=utf-8")
 	case "/assets/day-range.js":
 		w.Header().Set("Cache-Control", "no-cache")
 		h.asset(w, r, "day-range.js", "text/javascript; charset=utf-8")

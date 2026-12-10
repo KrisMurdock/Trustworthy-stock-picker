@@ -44,7 +44,7 @@ func main() {
 }
 func run(args []string) error {
 	if len(args) == 0 {
-		return errors.New("usage: stock-watcher check-config|init|check|health|replay|sync|sync-all|four-light-all|scan-low-valuation|scan-value-trapped|sync-fundamentals|audit-fundamentals|fair-value|sync-hk-connect|sync-hk-minutes|sync-context|sync-index-minutes|sync-korea-context|sync-hang-seng-context|sync-korea-minutes|sync-intraday|backfill-minutes|status-backfill|status-refresh|status-audit|preview|research|experiment|study-yang-pullback|plan|run|once|status|retry|train-predictor|predictor-status|predictor-eval|market-signal|train-dayrange|predict-dayrange|reconcile-dayrange|status-dayrange|replay-dayrange [channel] [-as-of YYYY-MM-DD]")
+		return errors.New("usage: stock-watcher check-config|init|init-news|check|health|replay|sync|sync-all|four-light-all|scan-low-valuation|scan-value-trapped|sync-fundamentals|audit-fundamentals|fair-value|sync-hk-connect|sync-hk-minutes|sync-context|sync-index-minutes|sync-korea-context|sync-hang-seng-context|sync-korea-minutes|sync-intraday|backfill-minutes|status-backfill|status-refresh|status-audit|preview|research|experiment|study-yang-pullback|plan|run|once|status|retry|news-sync|news-status|train-predictor|predictor-status|predictor-eval|market-signal|train-dayrange|predict-dayrange|reconcile-dayrange|status-dayrange|replay-dayrange [channel] [-as-of YYYY-MM-DD]")
 	}
 	command := args[0]
 	if command == "version" {
@@ -64,6 +64,8 @@ func run(args []string) error {
 	backfillWorkers := f.Int("workers", 3, "concurrent workers (backfill-minutes, sync-all, scan-low-valuation, scan-value-trapped, sync-hk-connect or sync-hk-minutes, 1..8)")
 	backfillProvider := f.String("provider", "auto", "minute history provider: auto, baostock or sina (backfill-minutes only)")
 	backfillCodes := f.String("codes", "", "comma-separated codes (backfill-minutes, sync-all, sync-fundamentals, sync-hk-connect or sync-hk-minutes; default all)")
+	newsLimit := f.Int("limit", 0, "maximum stocks to crawl (news-sync only; 0 means all)")
+	refreshMeta := f.Bool("refresh-meta", false, "force a sector metadata refresh (news-sync only)")
 	allFull := f.Bool("full", false, "force a full 10-year raw refresh (sync-all or sync-hk-connect only)")
 	timeoutDefault := 24 * time.Hour
 	if command == "sync-hk-minutes" {
@@ -92,7 +94,7 @@ func run(args []string) error {
 		return errors.New("retry accepts at most one channel")
 	}
 	switch command {
-	case "check-config", "init", "check", "health", "replay", "sync", "sync-all", "four-light-all", "scan-low-valuation", "scan-value-trapped", "sync-fundamentals", "audit-fundamentals", "fair-value", "sync-hk-connect", "sync-hk-minutes", "sync-context", "sync-index-minutes", "sync-korea-context", "sync-hang-seng-context", "sync-korea-minutes", "sync-intraday", "backfill-minutes", "status-backfill", "status-refresh", "status-audit", "preview", "research", "experiment", "study-yang-pullback", "plan", "run", "once", "status", "retry", "train-predictor", "predictor-status", "predictor-eval", "market-signal", "train-dayrange", "predict-dayrange", "reconcile-dayrange", "status-dayrange", "replay-dayrange":
+	case "check-config", "init", "init-news", "check", "health", "replay", "sync", "sync-all", "four-light-all", "scan-low-valuation", "scan-value-trapped", "sync-fundamentals", "audit-fundamentals", "fair-value", "sync-hk-connect", "sync-hk-minutes", "sync-context", "sync-index-minutes", "sync-korea-context", "sync-hang-seng-context", "sync-korea-minutes", "sync-intraday", "backfill-minutes", "status-backfill", "status-refresh", "status-audit", "preview", "research", "experiment", "study-yang-pullback", "plan", "run", "once", "status", "retry", "news-sync", "news-status", "train-predictor", "predictor-status", "predictor-eval", "market-signal", "train-dayrange", "predict-dayrange", "reconcile-dayrange", "status-dayrange", "replay-dayrange":
 	default:
 		return errors.New("unknown command")
 	}
@@ -159,11 +161,17 @@ func run(args []string) error {
 	if command != "experiment" && command != "sync-hk-minutes" && command != "backfill-minutes" && command != "sync-index-minutes" && command != "sync-korea-context" && *from != "" {
 		return errors.New("from requires the experiment, sync-hk-minutes, backfill-minutes, sync-index-minutes or sync-korea-context command")
 	}
-	if command != "backfill-minutes" && command != "sync-all" && command != "scan-low-valuation" && command != "scan-value-trapped" && command != "sync-hk-connect" && command != "sync-hk-minutes" && *backfillWorkers != 3 {
-		return errors.New("workers requires the backfill-minutes, sync-all, scan-low-valuation, scan-value-trapped, sync-hk-connect or sync-hk-minutes command")
+	if command != "backfill-minutes" && command != "sync-all" && command != "scan-low-valuation" && command != "scan-value-trapped" && command != "sync-hk-connect" && command != "sync-hk-minutes" && command != "news-sync" && *backfillWorkers != 3 {
+		return errors.New("workers requires the backfill-minutes, sync-all, scan-low-valuation, scan-value-trapped, sync-hk-connect, sync-hk-minutes or news-sync command")
 	}
-	if command != "backfill-minutes" && command != "sync-all" && command != "sync-fundamentals" && command != "sync-hk-connect" && command != "sync-hk-minutes" && *backfillCodes != "" {
-		return errors.New("codes requires the backfill-minutes, sync-all, sync-fundamentals, sync-hk-connect or sync-hk-minutes command")
+	if command != "backfill-minutes" && command != "sync-all" && command != "sync-fundamentals" && command != "sync-hk-connect" && command != "sync-hk-minutes" && command != "news-sync" && *backfillCodes != "" {
+		return errors.New("codes requires the backfill-minutes, sync-all, sync-fundamentals, sync-hk-connect, sync-hk-minutes or news-sync command")
+	}
+	if command != "news-sync" && *newsLimit != 0 {
+		return errors.New("limit requires the news-sync command")
+	}
+	if command != "news-sync" && *refreshMeta {
+		return errors.New("refresh-meta requires the news-sync command")
 	}
 	if command != "backfill-minutes" && (*backfillProvider != "auto" || *importFrom != "" || *referenceDir != "") {
 		return errors.New("minute backfill flags require the backfill-minutes command")
@@ -248,6 +256,21 @@ func run(args []string) error {
 	defer log.Close()
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	if command == "init-news" {
+		return initNews(c)
+	}
+	if command == "news-status" {
+		return newsStatus(c)
+	}
+	if command == "news-sync" {
+		workers := 0
+		f.Visit(func(item *flag.Flag) {
+			if item.Name == "workers" {
+				workers = *backfillWorkers
+			}
+		})
+		return syncNews(ctx, c, log, *backfillCodes, workers, *newsLimit, *refreshMeta)
+	}
 	if command == "health" {
 		probeCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
 		defer cancel()

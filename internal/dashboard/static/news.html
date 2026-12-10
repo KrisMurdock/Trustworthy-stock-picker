@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#07090B">
+    <meta name="description" content="按行业与概念板块查看沪深 A 股利好利空资讯榜单。">
+    <title>资讯榜单 · Stock Watcher</title>
+    <link rel="icon" href="data:,">
+    <link rel="preload" href="/assets/fonts/plex-serif-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/style.css">
+    <link rel="stylesheet" href="/assets/news.css">
+    <script src="/assets/common.js" defer></script>
+    <script src="/assets/news.js" defer></script>
+  </head>
+  <body data-page="news-board">
+    <a class="skip-link" href="#main-content">跳转至资讯榜单</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Stock Watcher 股池观察首页">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 24V15m10 9V8m10 16V4"/><path d="m5 12 10-7 8 5 5-7"/></svg></span>
+          <span><strong>STOCK WATCHER</strong><span class="brand-caption">把每一天的资讯，归到股票上</span></span>
+        </a>
+        <nav class="header-nav" aria-label="主导航"><a href="/">摘要快照</a><a href="/stocks">全部股票</a><a href="/chart">个股 K 线</a><a href="/rankings">日推排名</a><a href="/news" aria-current="page">资讯榜单</a><a href="/four-light">全市场四灯</a><a href="/day-range">全天区间</a><a href="/review">复盘回看</a><a href="/experiments">策略实验室</a><a href="/calculator">仓位计算</a></nav>
+        <span class="market-label">沪深 A 股 · 资讯研究</span>
+      </div>
+    </header>
+    <main id="main-content" class="page news-page">
+      <section class="page-heading news-heading" aria-labelledby="news-title">
+        <div><p class="eyebrow">NEWS &amp; SIGNALS</p><h1 id="news-title">资讯榜单<span class="heading-dot">.</span></h1><p class="intro">先看所属板块，再按利好、利空与净分排序；点开股票查看 Top3/5/10 证据。</p></div>
+        <div class="refresh-area"><button id="news-refresh" class="button button-primary" type="button" data-testid="news-refresh"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.3 7a6.5 6.5 0 1 0 .1 5M16.3 3v4h-4"/></svg><span>刷新资讯</span></button><p id="news-status-line" data-testid="news-status-line">等待读取资讯库…</p></div>
+      </section>
+
+      <div id="news-error" class="notice notice-error" role="alert" data-testid="news-error" hidden><div><strong id="news-error-title">资讯加载失败</strong><p id="news-error-message"></p></div><button id="news-retry" class="button button-secondary" type="button" data-testid="news-retry">重新加载</button></div>
+      <div id="news-loading" class="loading-state" role="status" data-testid="news-loading"><span class="spinner" aria-hidden="true"></span><div><strong>正在读取资讯榜单</strong><p>汇总板块、股票与利好利空信号…</p></div></div>
+      <noscript><p class="notice notice-error">请启用 JavaScript，以加载资讯榜单。</p></noscript>
+
+      <div id="news-content" hidden>
+        <section class="news-toolbar panel" aria-label="资讯筛选">
+          <div class="news-kind-tabs" role="tablist" aria-label="板块类型">
+            <button class="news-kind-tab is-active" type="button" role="tab" aria-selected="true" data-kind="industry" data-testid="news-kind-industry">行业板块</button>
+            <button class="news-kind-tab" type="button" role="tab" aria-selected="false" data-kind="concept" data-testid="news-kind-concept">概念板块</button>
+          </div>
+          <div class="news-toolbar-controls">
+            <label class="news-search"><span class="sr-only">搜索股票名称或代码</span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input id="news-search" data-testid="news-search" type="search" placeholder="搜索股票名称或代码" autocomplete="off"></label>
+            <label class="news-sort"><span>排序</span><select id="news-sort" data-testid="news-sort"><option value="net">净分优先</option><option value="positive">利好优先</option><option value="negative">利空优先</option></select></label>
+          </div>
+        </section>
+
+        <div class="news-layout">
+          <aside class="news-sectors panel" aria-labelledby="news-sectors-title">
+            <div class="panel-heading"><div><p class="eyebrow">SECTORS</p><h2 id="news-sectors-title">板块 <span id="news-sector-count" class="count-tag">—</span></h2></div></div>
+            <div id="news-sector-list" class="news-sector-list" data-testid="news-sector-list"></div>
+            <p id="news-sector-empty" class="section-empty" data-testid="news-sector-empty" hidden><strong>暂无板块数据</strong><span>请先执行 init-news 与 news-sync。</span></p>
+          </aside>
+
+          <section class="news-board panel" aria-labelledby="news-board-title">
+            <div class="panel-heading news-board-heading">
+              <div><p class="eyebrow">STOCK RANKING</p><h2 id="news-board-title" data-testid="news-board-title">股票榜单</h2><p id="news-board-meta" class="section-description" data-testid="news-board-meta">选择左侧板块查看资讯排序。</p></div>
+              <div class="news-score-legend" aria-hidden="true"><span class="news-score-dot positive"></span>利好<span class="news-score-dot negative"></span>利空</div>
+            </div>
+            <div id="news-board-loading" class="section-empty" role="status" data-testid="news-board-loading" hidden><span class="spinner" aria-hidden="true"></span><span>正在读取板块股票…</span></div>
+            <div id="news-board-empty" class="section-empty" data-testid="news-board-empty" hidden><span class="empty-symbol" aria-hidden="true">≡</span><strong>该板块暂无股票资讯</strong><span>可切换概念板块、清除搜索条件，或等待下一轮 news-sync。</span></div>
+            <div id="news-stock-list" class="news-stock-list" data-testid="news-stock-list"></div>
+            <div id="news-pagination" class="news-pagination" data-testid="news-pagination" hidden>
+              <button id="news-prev" class="button button-secondary" type="button">上一页</button>
+              <span id="news-page-label" data-testid="news-page-label">第 1 页</span>
+              <button id="news-next" class="button button-secondary" type="button">下一页</button>
+            </div>
+          </section>
+        </div>
+        <div class="notice notice-info news-disclaimer"><div><strong>研究辅助，不构成投资建议</strong><p>排序由规则信号确定性计算；接入大模型时，模型只做标签、归因和摘要，并必须引用输入资讯原文。LLM 不可用时保留规则结果。</p></div></div>
+      </div>
+      <footer class="site-footer"><span>STOCK WATCHER <span class="footer-separator">/</span> 资讯有据，排序有序</span><span>资讯来自公开来源 · 仅作研究记录</span></footer>
+      <p id="news-live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+    </main>
+  </body>
+</html>

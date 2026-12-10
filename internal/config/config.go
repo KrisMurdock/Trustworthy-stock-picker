@@ -39,6 +39,7 @@ type Config struct {
 	LLM            LLM            `yaml:"llm"`
 	Market         Market         `yaml:"market"`
 	MarketContext  MarketContext  `yaml:"market_context"`
+	News           News           `yaml:"news"`
 	Strategy       Strategy       `yaml:"strategy"`
 	StructureGuard StructureGuard `yaml:"structure_guard"`
 	Version        int            `yaml:"schema_version"`
@@ -184,6 +185,7 @@ func Defaults() Config {
 	c.StructureGuard.Mode = "shadow"
 	c.Market = DefaultMarket()
 	c.MarketContext = DefaultMarketContext()
+	c.News = DefaultNews()
 	c.Intraday = DefaultIntraday()
 	c.HKIntraday = DefaultHKIntraday()
 	c.DayRange = DefaultDayRange()
@@ -405,6 +407,9 @@ func (c Config) Validate() error {
 		return err
 	}
 	if err := c.MarketContext.Validate(); err != nil {
+		return err
+	}
+	if err := c.News.Validate(); err != nil {
 		return err
 	}
 	if err := c.LLM.Validate(); err != nil {

@@ -390,6 +390,105 @@ def four_light_checks(page, url, state, args):
     page.goto("about:blank")
 
 
+def news_checks(context, page, url, state):
+    page.goto(url + "/news?sector=BK0475", wait_until="networkidle")
+    expect(page).to_have_title("资讯榜单 · Stock Watcher")
+    assert page.locator('nav.header-nav [aria-current="page"]').inner_text() == "资讯榜单"
+    check_page_assets(context, page, url)
+    expect(page.get_by_test_id("news-status-line")).to_contain_text("2026-10-13")
+    expect(page.get_by_test_id("news-sector-item")).to_have_count(2)
+    expect(page.get_by_test_id("news-board-title")).to_have_text("银行")
+    cards = page.get_by_test_id("news-stock-card")
+    expect(cards).to_have_count(2)
+    bank = cards.filter(has_text="测试银行")
+    expect(bank).to_contain_text("中标")
+    expect(bank).to_contain_text("监管问询")
+    expect(bank).to_contain_text("规则结果")
+
+    sectors = context.request.get(url + "/api/news/sectors?kind=industry")
+    assert sectors.status == 200 and len(sectors.json()["sectors"]) == 2
+    board = context.request.get(url + "/api/news/board?sector=BK0475&kind=industry&sort=net&limit=50")
+    assert board.status == 200 and board.json()["total"] == 2
+    assert board.json()["stocks"][0]["code"] == "sz000001"
+    assert "no-store" in board.headers.get("cache-control", "")
+    assert context.request.get(url + "/api/news/board?sector=bad").status == 400
+    assert context.request.get(url + "/api/news/stock?code=sz000001&k=4").status == 400
+    assert context.request.post(url + "/api/news/board?sector=BK0475").status == 405
+
+    page.get_by_test_id("news-kind-concept").click()
+    expect(page.get_by_test_id("news-sector-item")).to_have_count(1)
+    expect(page.get_by_test_id("news-board-title")).to_have_text("中特估")
+    expect(page.get_by_test_id("news-stock-card")).to_have_count(1)
+    expect(page.get_by_test_id("news-stock-card").first).to_contain_text("测试银行")
+
+    page.get_by_test_id("news-kind-industry").click()
+    expect(page.get_by_test_id("news-sector-item")).to_have_count(2)
+    page.get_by_test_id("news-search").fill("不存在的股票")
+    expect(page.get_by_test_id("news-board-empty")).to_be_visible()
+    page.get_by_test_id("news-search").fill("")
+    expect(page.get_by_test_id("news-stock-card")).to_have_count(1)
+    page.locator('[data-sector="BK0476"]').click()
+    expect(page.get_by_test_id("news-stock-card")).to_have_count(1)
+    expect(page.get_by_test_id("news-board-title")).to_have_text("消费")
+
+    state["injecting"] = True
+    page.route("**/api/news/board?*", lambda route: route.fulfill(status=503, content_type="application/json", body='{"error":"news data is temporarily unavailable"}'))
+    page.get_by_test_id("news-refresh").click()
+    expect(page.get_by_test_id("news-error")).to_contain_text("暂时不可用")
+    expect(page.locator("#news-content")).to_be_hidden()
+    page.unroute("**/api/news/board?*")
+    state["injecting"] = False
+    page.get_by_test_id("news-retry").click()
+    expect(page.get_by_test_id("news-error")).to_be_hidden()
+    expect(page.locator("#news-content")).to_be_visible()
+
+    state["injecting"] = True
+    with stalled_endpoint() as stalled_url:
+        page.route("**/api/news/board?*", lambda route: route.continue_(url=stalled_url))
+        page.get_by_test_id("news-refresh").click()
+        expect(page.get_by_test_id("news-error")).to_contain_text("超时", timeout=15000)
+        page.unroute("**/api/news/board?*")
+    state["injecting"] = False
+    page.get_by_test_id("news-retry").click()
+    expect(page.get_by_test_id("news-error")).to_be_hidden()
+    expect(page.get_by_test_id("news-stock-card")).to_have_count(1)
+
+    page.get_by_test_id("news-stock-card").first.click()
+    expect(page).to_have_url(re.compile(re.escape(url) + r"/news/stock\?code=sh600519&k=5"))
+    expect(page).to_have_title("个股资讯 · Stock Watcher")
+    assert page.locator('nav.header-nav [aria-current="page"]').inner_text() == "资讯榜单"
+    check_page_assets(context, page, url)
+    expect(page.get_by_test_id("stock-news-title")).to_have_text("测试消费 sh600519")
+    expect(page.get_by_test_id("positive-list")).to_contain_text("业绩超预期")
+    expect(page.get_by_test_id("negative-empty")).to_be_visible()
+    expect(page.get_by_test_id("positive-list")).to_contain_text("证据：营收和净利润均实现增长")
+    assert context.request.get(url + "/api/news/stock?code=sh600519&k=5").status == 200
+    assert context.request.get(url + "/api/news/status").status == 200
+
+    page.get_by_test_id("stock-k-3").click()
+    expect(page).to_have_url(re.compile(re.escape(url) + r"/news/stock\?code=sh600519&k=3"))
+    expect(page.locator("#positive-k-label")).to_have_text("3")
+    expect(page.locator("#negative-k-label")).to_have_text("3")
+
+    state["injecting"] = True
+    page.route("**/api/news/stock?*", lambda route: route.fulfill(status=503, content_type="application/json", body='{"error":"news data is temporarily unavailable"}'))
+    page.get_by_test_id("stock-refresh").click()
+    expect(page.get_by_test_id("stock-error")).to_contain_text("暂时不可用")
+    expect(page.locator("#stock-content")).to_be_hidden()
+    page.unroute("**/api/news/stock?*")
+    state["injecting"] = False
+    page.get_by_test_id("stock-retry").click()
+    expect(page.get_by_test_id("stock-error")).to_be_hidden()
+    expect(page.locator("#stock-content")).to_be_visible()
+
+    page.set_viewport_size({"width": 390, "height": 844})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "news detail overflows mobile viewport"
+    page.goto(url + "/news", wait_until="networkidle")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "news board overflows mobile viewport"
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    page.goto("about:blank")
+
+
 def stock_codes(page):
     return page.get_by_test_id("stock-row").evaluate_all("rows => rows.map(row => row.dataset.code)")
 
@@ -1090,7 +1189,7 @@ def main():
             # Switching stock/report intentionally cancels the preceding fetch.
             # DOM assertions below verify the selected result wins the race.
             def network_failure(request):
-                canceled_selection = request.failure == "net::ERR_ABORTED" and urlparse(request.url).path in ("/api/status", "/api/dashboard", "/api/history", "/api/reports", "/api/experiments", "/api/experiment-history", "/api/intraday")
+                canceled_selection = request.failure == "net::ERR_ABORTED" and urlparse(request.url).path in ("/api/status", "/api/dashboard", "/api/history", "/api/reports", "/api/experiments", "/api/experiment-history", "/api/intraday", "/api/news/status", "/api/news/sectors", "/api/news/board", "/api/news/stock")
                 # Context teardown (reduced-motion/mobile/WebGL-fallback probes)
                 # aborts in-flight static assets; those never reach the user.
                 canceled_asset = request.failure == "net::ERR_ABORTED" and request.resource_type in ("script", "stylesheet", "font", "image")
@@ -1102,6 +1201,7 @@ def main():
                 ambient_checks(browser, context, page, url)
                 dayrange_checks(page, url, state, args)
                 four_light_checks(page, url, state, args)
+                news_checks(context, page, url, state)
                 chart_checks(page, url, state, args)
                 minute_checks(page, url, state, args)
                 experiment_checks(context, page, url, ROOT, args, state, stalled_endpoint)
@@ -1153,6 +1253,11 @@ def main():
                 expect(page.get_by_test_id("stock-row")).to_have_count(5)
                 page.goto(url + "/rankings", wait_until="networkidle")
                 expect(page.get_by_test_id("ranking-empty-state")).to_be_visible()
+                state["injecting"] = True
+                page.goto(url + "/news", wait_until="networkidle")
+                expect(page.get_by_test_id("news-error")).to_be_visible()
+                expect(page.locator("#news-error-message")).to_contain_text("尚未初始化")
+                state["injecting"] = False
                 page.get_by_role("link", name="策略实验室", exact=True).click()
                 expect(page.locator("#lab-empty")).to_be_visible()
                 expect(page.locator("#lab-workspace")).to_be_hidden()
