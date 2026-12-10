@@ -14,6 +14,7 @@ type News struct {
 	Workers               int     `yaml:"workers"`
 	Timeout               string  `yaml:"timeout"`
 	HistoryDays           int     `yaml:"history_days"`
+	RetentionDays         int     `yaml:"retention_days"`
 	MaxArticlesPerStock   int     `yaml:"max_articles_per_stock"`
 	LLMPerStock           int     `yaml:"llm_per_stock"`
 	LLMEnabled            bool    `yaml:"llm_enabled"`
@@ -34,6 +35,7 @@ func DefaultNews() News {
 		Workers:               4,
 		Timeout:               "10s",
 		HistoryDays:           30,
+		RetentionDays:         180,
 		MaxArticlesPerStock:   100,
 		LLMPerStock:           12,
 		LLMEnabled:            true,
@@ -77,6 +79,9 @@ func (n News) Validate() error {
 	}
 	if n.HistoryDays < 1 || n.HistoryDays > 730 {
 		return errors.New("news.history_days must be between 1 and 730")
+	}
+	if n.RetentionDays < n.HistoryDays || n.RetentionDays > 3650 {
+		return errors.New("news.retention_days must be between news.history_days and 3650")
 	}
 	if n.MaxArticlesPerStock < 10 || n.MaxArticlesPerStock > 200 {
 		return errors.New("news.max_articles_per_stock must be between 10 and 200")

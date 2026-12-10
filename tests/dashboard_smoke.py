@@ -404,6 +404,9 @@ def news_checks(context, page, url, state):
     expect(bank).to_contain_text("中标")
     expect(bank).to_contain_text("监管问询")
     expect(bank).to_contain_text("规则结果")
+    page.get_by_test_id("news-refresh").click()
+    expect(page.locator("#news-toast")).to_have_class(re.compile(r"\bshow\b"))
+    expect(page.get_by_test_id("news-stock-card")).to_have_count(2)
 
     sectors = context.request.get(url + "/api/news/sectors?kind=industry")
     assert sectors.status == 200 and len(sectors.json()["sectors"]) == 2
@@ -426,7 +429,7 @@ def news_checks(context, page, url, state):
     page.get_by_test_id("news-search").fill("不存在的股票")
     expect(page.get_by_test_id("news-board-empty")).to_be_visible()
     page.get_by_test_id("news-search").fill("")
-    expect(page.get_by_test_id("news-stock-card")).to_have_count(1)
+    expect(page.get_by_test_id("news-stock-card")).to_have_count(2)
     page.locator('[data-sector="BK0476"]').click()
     expect(page.get_by_test_id("news-stock-card")).to_have_count(1)
     expect(page.get_by_test_id("news-board-title")).to_have_text("消费")
@@ -435,26 +438,30 @@ def news_checks(context, page, url, state):
     page.route("**/api/news/board?*", lambda route: route.fulfill(status=503, content_type="application/json", body='{"error":"news data is temporarily unavailable"}'))
     page.get_by_test_id("news-refresh").click()
     expect(page.get_by_test_id("news-error")).to_contain_text("暂时不可用")
-    expect(page.locator("#news-content")).to_be_hidden()
+    expect(page.locator("#news-content")).to_be_visible()
+    expect(page.get_by_test_id("news-stock-card")).to_have_count(1)
     page.unroute("**/api/news/board?*")
     state["injecting"] = False
     page.get_by_test_id("news-retry").click()
     expect(page.get_by_test_id("news-error")).to_be_hidden()
     expect(page.locator("#news-content")).to_be_visible()
+    expect(page.get_by_test_id("news-refresh")).to_be_enabled()
 
     state["injecting"] = True
     with stalled_endpoint() as stalled_url:
         page.route("**/api/news/board?*", lambda route: route.continue_(url=stalled_url))
         page.get_by_test_id("news-refresh").click()
         expect(page.get_by_test_id("news-error")).to_contain_text("超时", timeout=15000)
+        expect(page.locator("#news-content")).to_be_visible()
         page.unroute("**/api/news/board?*")
     state["injecting"] = False
     page.get_by_test_id("news-retry").click()
     expect(page.get_by_test_id("news-error")).to_be_hidden()
     expect(page.get_by_test_id("news-stock-card")).to_have_count(1)
+    expect(page.get_by_test_id("news-refresh")).to_be_enabled()
 
     page.get_by_test_id("news-stock-card").first.click()
-    expect(page).to_have_url(re.compile(re.escape(url) + r"/news/stock\?code=sh600519&k=5"))
+    expect(page).to_have_url(re.compile(re.escape(url) + r"/news/stock\?code=sh600519&k=5&from_kind=industry&from_sort=net&from_offset=0&from_sector=BK0476"))
     expect(page).to_have_title("个股资讯 · Stock Watcher")
     assert page.locator('nav.header-nav [aria-current="page"]').inner_text() == "资讯榜单"
     check_page_assets(context, page, url)
@@ -462,11 +469,12 @@ def news_checks(context, page, url, state):
     expect(page.get_by_test_id("positive-list")).to_contain_text("业绩超预期")
     expect(page.get_by_test_id("negative-empty")).to_be_visible()
     expect(page.get_by_test_id("positive-list")).to_contain_text("证据：营收和净利润均实现增长")
+    expect(page.get_by_test_id("back-to-news")).to_have_attribute("href", "/news?kind=industry&sector=BK0476")
     assert context.request.get(url + "/api/news/stock?code=sh600519&k=5").status == 200
     assert context.request.get(url + "/api/news/status").status == 200
 
     page.get_by_test_id("stock-k-3").click()
-    expect(page).to_have_url(re.compile(re.escape(url) + r"/news/stock\?code=sh600519&k=3"))
+    expect(page).to_have_url(re.compile(re.escape(url) + r"/news/stock\?code=sh600519&k=3&from_kind=industry&from_sort=net&from_offset=0&from_sector=BK0476"))
     expect(page.locator("#positive-k-label")).to_have_text("3")
     expect(page.locator("#negative-k-label")).to_have_text("3")
 
@@ -474,18 +482,33 @@ def news_checks(context, page, url, state):
     page.route("**/api/news/stock?*", lambda route: route.fulfill(status=503, content_type="application/json", body='{"error":"news data is temporarily unavailable"}'))
     page.get_by_test_id("stock-refresh").click()
     expect(page.get_by_test_id("stock-error")).to_contain_text("暂时不可用")
-    expect(page.locator("#stock-content")).to_be_hidden()
+    expect(page.locator("#stock-content")).to_be_visible()
+    expect(page.get_by_test_id("positive-list")).to_contain_text("业绩超预期")
     page.unroute("**/api/news/stock?*")
     state["injecting"] = False
     page.get_by_test_id("stock-retry").click()
     expect(page.get_by_test_id("stock-error")).to_be_hidden()
     expect(page.locator("#stock-content")).to_be_visible()
 
+    page.goto(url + "/news/stock?code=sz000002&k=5&from_kind=industry&from_sector=BK0475", wait_until="networkidle")
+    expect(page.get_by_test_id("stock-news-title")).to_have_text("测试缺失 sz000002")
+    expect(page.get_by_test_id("stock-error")).to_be_hidden()
+    expect(page.locator("#stock-content")).to_be_visible()
+    expect(page.get_by_test_id("positive-empty")).to_be_visible()
+    expect(page.get_by_test_id("negative-empty")).to_be_visible()
+    expect(page.get_by_test_id("stock-status-line")).to_contain_text("等待 news-sync 生成信号")
+    assert context.request.get(url + "/api/news/stock?code=sz000002&k=5").status == 200
+
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "news detail overflows mobile viewport"
     page.goto(url + "/news", wait_until="networkidle")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "news board overflows mobile viewport"
     page.set_viewport_size({"width": 1440, "height": 1000})
+    page.goto(url + "/news?kind=concept", wait_until="networkidle")
+    expect(page.get_by_test_id("news-kind-concept")).to_have_class(re.compile(r"\bis-active\b"))
+    expect(page.get_by_test_id("news-kind-concept")).to_have_attribute("aria-selected", "true")
+    expect(page.get_by_test_id("news-kind-industry")).not_to_have_class(re.compile(r"\bis-active\b"))
+    expect(page.get_by_test_id("news-board-title")).to_have_text("中特估")
     page.goto("about:blank")
 
 

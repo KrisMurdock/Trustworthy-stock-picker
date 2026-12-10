@@ -1,0 +1,11 @@
+[Unit]
+Description=Trigger the all-market news sync after the close
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 19:10:00
+Persistent=true
+AccuracySec=1min
+Unit=stock-watcher-news.service
+
+[Install]
+WantedBy=timers.target

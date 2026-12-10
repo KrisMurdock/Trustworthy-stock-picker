@@ -137,6 +137,7 @@ func applyEnvironment(c *Config) error {
 		"STOCK_WATCHER_CONTEXT_HISTORY_LIMIT":       &c.MarketContext.HistoryLimit,
 		"STOCK_WATCHER_NEWS_WORKERS":                &c.News.Workers,
 		"STOCK_WATCHER_NEWS_HISTORY_DAYS":           &c.News.HistoryDays,
+		"STOCK_WATCHER_NEWS_RETENTION_DAYS":         &c.News.RetentionDays,
 		"STOCK_WATCHER_NEWS_MAX_ARTICLES":           &c.News.MaxArticlesPerStock,
 		"STOCK_WATCHER_NEWS_LLM_PER_STOCK":          &c.News.LLMPerStock,
 		"STOCK_WATCHER_NEWS_LLM_MAX_CALLS_PER_RUN":  &c.News.LLMMaxCallsPerRun,

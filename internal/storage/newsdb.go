@@ -205,6 +205,13 @@ type NewsRun struct {
 	ErrorKind  string    `json:"error_kind,omitempty"`
 }
 
+type NewsPurgeResult struct {
+	StockSignals   int64 `json:"stock_signals"`
+	SyncRuns       int64 `json:"sync_runs"`
+	LLMCache       int64 `json:"llm_cache"`
+	OrphanArticles int64 `json:"orphan_articles"`
+}
+
 func OpenNews(root string, requireCIFS bool) (*NewsDB, error) {
 	return openNews(root, requireCIFS, true, false)
 }
@@ -514,6 +521,14 @@ func newsTime(t time.Time) string {
 func parseNewsTime(value string) time.Time {
 	t, _ := time.Parse(time.RFC3339Nano, value)
 	return t
+}
+
+func newsLocation() *time.Location {
+	loc, err := time.LoadLocation("Asia/Shanghai")
+	if err != nil {
+		return time.FixedZone("CST", 8*60*60)
+	}
+	return loc
 }
 
 func (n *NewsDB) SaveStockSnapshot(ctx context.Context, stocks []NewsStock) error {
@@ -860,13 +875,18 @@ func (n *NewsDB) LoadSectorSummaries(ctx context.Context, kind string) ([]NewsSe
 		SELECT s.code, s.name, s.kind,
 			COUNT(DISTINCT m.stock_code),
 			COALESCE(SUM(CASE WHEN sig.positive_score > 0 THEN 1 ELSE 0 END), 0),
-			COALESCE(SUM(CASE WHEN sig.negative_score > 0 THEN 1 ELSE 0 END), 0)
+			COALESCE(SUM(CASE WHEN sig.negative_score > 0 THEN 1 ELSE 0 END), 0),
+			COALESCE(SUM(CASE WHEN sig.positive_score > 0 OR sig.negative_score > 0 THEN 1 ELSE 0 END), 0) AS active_count
 		FROM sector s
 		LEFT JOIN stock_sector m ON m.sector_code=s.code
 		LEFT JOIN stock_signal sig ON sig.stock_code=m.stock_code AND sig.as_of=?
 		WHERE s.active=1 AND (?='' OR instr(','||s.kind||',', ','||?||',') > 0)
 		GROUP BY s.code, s.name, s.kind
-		ORDER BY s.name, s.code
+		ORDER BY active_count DESC,
+			(COALESCE(SUM(CASE WHEN sig.positive_score > 0 THEN 1 ELSE 0 END), 0) +
+			 COALESCE(SUM(CASE WHEN sig.negative_score > 0 THEN 1 ELSE 0 END), 0)) DESC,
+			COUNT(DISTINCT m.stock_code) DESC,
+			s.name, s.code
 	`, asOf, kind, kind)
 	if err != nil {
 		return nil, errors.New("cannot read news sectors")
@@ -875,7 +895,8 @@ func (n *NewsDB) LoadSectorSummaries(ctx context.Context, kind string) ([]NewsSe
 	out := []NewsSectorSummary{}
 	for rows.Next() {
 		var item NewsSectorSummary
-		if err := rows.Scan(&item.Code, &item.Name, &item.Kind, &item.StockCount, &item.PositiveCount, &item.NegativeCount); err != nil {
+		var activeCount int
+		if err := rows.Scan(&item.Code, &item.Name, &item.Kind, &item.StockCount, &item.PositiveCount, &item.NegativeCount, &activeCount); err != nil {
 			return nil, errors.New("cannot decode news sectors")
 		}
 		out = append(out, item)
@@ -962,7 +983,7 @@ func (n *NewsDB) LoadBoardPage(ctx context.Context, sectorCode, kind, sortBy, qu
 	return page, rows.Err()
 }
 
-func (n *NewsDB) LoadStockDetail(ctx context.Context, code string, k int) (NewsStockDetail, error) {
+func (n *NewsDB) LoadStockDetail(ctx context.Context, code string, k, historyDays int) (NewsStockDetail, error) {
 	detail := NewsStockDetail{Code: code, Sectors: []NewsSectorSummary{}, Positive: []NewsArticleSignal{}, Negative: []NewsArticleSignal{}}
 	if k != 3 && k != 5 && k != 10 {
 		k = 5
@@ -998,7 +1019,7 @@ func (n *NewsDB) LoadStockDetail(ctx context.Context, code string, k int) (NewsS
 		return detail, err
 	}
 	var updatedAt string
-	if err := n.db.QueryRowContext(ctx, `
+	err = n.db.QueryRowContext(ctx, `
 		SELECT as_of, stock_code, positive_score, negative_score, net_score, positive_count, negative_count,
 			preview_positive_id, preview_negative_id, preview_positive_title, preview_negative_title, preview_positive_url,
 			preview_negative_url, preview_positive_at, preview_negative_at, positive_summary, negative_summary, risk_notes, llm_status, updated_at
@@ -1008,28 +1029,40 @@ func (n *NewsDB) LoadStockDetail(ctx context.Context, code string, k int) (NewsS
 		&detail.Signal.PreviewNegativeID, &detail.Signal.PreviewPositiveTitle, &detail.Signal.PreviewNegativeTitle,
 		&detail.Signal.PreviewPositiveURL, &detail.Signal.PreviewNegativeURL, &detail.Signal.PreviewPositiveAt,
 		&detail.Signal.PreviewNegativeAt, &detail.Signal.PositiveSummary, &detail.Signal.NegativeSummary,
-		&detail.Signal.RiskNotes, &detail.Signal.LLMStatus, &updatedAt); err != nil {
-		if errors.Is(err, sql.ErrNoRows) {
-			return detail, fs.ErrNotExist
-		}
+		&detail.Signal.RiskNotes, &detail.Signal.LLMStatus, &updatedAt)
+	if errors.Is(err, sql.ErrNoRows) {
+		// A stock may be present while an individual day has no signal, for
+		// example after a limited sync. Keep the stock page usable and expose an
+		// explicit empty snapshot instead of turning it into a 404.
+		detail.Signal = NewsStockSignal{AsOf: detail.AsOf, StockCode: code, LLMStatus: "rules"}
+	} else if err != nil {
 		return detail, errors.New("cannot read stock news signal")
+	} else {
+		detail.Signal.UpdatedAt = parseNewsTime(updatedAt)
 	}
-	detail.Signal.UpdatedAt = parseNewsTime(updatedAt)
-	detail.Positive, detail.PositiveTotal, err = n.loadStockArticles(ctx, code, "positive", k)
+	since := time.Time{}
+	if historyDays > 0 {
+		anchor := time.Now().In(newsLocation())
+		if parsed, parseErr := time.ParseInLocation("2006-01-02", detail.AsOf, newsLocation()); parseErr == nil {
+			anchor = parsed
+		}
+		since = anchor.AddDate(0, 0, -historyDays)
+	}
+	detail.Positive, detail.PositiveTotal, err = n.loadStockArticles(ctx, code, "positive", k, since)
 	if err != nil {
 		return detail, err
 	}
-	detail.Negative, detail.NegativeTotal, err = n.loadStockArticles(ctx, code, "negative", k)
+	detail.Negative, detail.NegativeTotal, err = n.loadStockArticles(ctx, code, "negative", k, since)
 	return detail, err
 }
 
-func (n *NewsDB) loadStockArticles(ctx context.Context, code, polarity string, limit int) ([]NewsArticleSignal, int, error) {
+func (n *NewsDB) loadStockArticles(ctx context.Context, code, polarity string, limit int, since time.Time) ([]NewsArticleSignal, int, error) {
 	var total int
 	if err := n.db.QueryRowContext(ctx, `
 		SELECT COUNT(DISTINCT CASE WHEN a.content_hash='' THEN CAST(a.id AS TEXT) ELSE a.content_hash END)
 		FROM article_signal s JOIN article a ON a.id=s.article_id
-		WHERE s.stock_code=? AND s.polarity=?
-	`, code, polarity).Scan(&total); err != nil {
+		WHERE s.stock_code=? AND s.polarity=? AND (?='' OR a.published_at>=?)
+	`, code, polarity, newsTime(since), newsTime(since)).Scan(&total); err != nil {
 		return nil, 0, errors.New("cannot count stock news articles")
 	}
 	rows, err := n.db.QueryContext(ctx, `
@@ -1045,11 +1078,11 @@ func (n *NewsDB) loadStockArticles(ctx context.Context, code, polarity string, l
 					ORDER BY s.score DESC, a.published_at DESC, a.id DESC
 				) AS row_number
 			FROM article_signal s JOIN article a ON a.id=s.article_id
-			WHERE s.stock_code=? AND s.polarity=?
+			WHERE s.stock_code=? AND s.polarity=? AND (?='' OR a.published_at>=?)
 		)
 		WHERE row_number=1
 		ORDER BY score DESC, published_at DESC, article_id DESC LIMIT ?
-	`, code, polarity, limit)
+	`, code, polarity, newsTime(since), newsTime(since), limit)
 	if err != nil {
 		return nil, 0, errors.New("cannot read stock news articles")
 	}
@@ -1145,6 +1178,52 @@ func (n *NewsDB) SaveRun(ctx context.Context, run NewsRun) error {
 		return errors.New("cannot save news run")
 	}
 	return nil
+}
+
+func (n *NewsDB) Purge(ctx context.Context, retentionDays int, now time.Time) (NewsPurgeResult, error) {
+	result := NewsPurgeResult{}
+	if err := n.checkWriter(ctx); err != nil {
+		return result, err
+	}
+	if retentionDays <= 0 {
+		return result, nil
+	}
+	cutoff := now.In(newsLocation()).AddDate(0, 0, -retentionDays)
+	cutoffDate := cutoff.Format("2006-01-02")
+	cutoffTime := newsTime(cutoff)
+	tx, err := n.db.BeginTx(ctx, nil)
+	if err != nil {
+		return result, err
+	}
+	defer tx.Rollback()
+	for _, statement := range []struct {
+		query string
+		args  []any
+		dest  *int64
+	}{
+		{`DELETE FROM stock_signal WHERE as_of < ?`, []any{cutoffDate}, &result.StockSignals},
+		{`DELETE FROM sync_run WHERE started_at < ?`, []any{cutoffTime}, &result.SyncRuns},
+		{`DELETE FROM llm_cache WHERE created_at < ?`, []any{cutoffTime}, &result.LLMCache},
+		{`DELETE FROM article
+			WHERE published_at < ?
+			  AND NOT EXISTS (SELECT 1 FROM article_stock WHERE article_stock.article_id=article.id)
+			  AND NOT EXISTS (SELECT 1 FROM article_signal WHERE article_signal.article_id=article.id)`,
+			[]any{cutoffTime}, &result.OrphanArticles},
+	} {
+		rows, err := tx.ExecContext(ctx, statement.query, statement.args...)
+		if err != nil {
+			return result, errors.New("cannot purge expired news data")
+		}
+		affected, err := rows.RowsAffected()
+		if err != nil {
+			return result, errors.New("cannot count purged news data")
+		}
+		*statement.dest = affected
+	}
+	if err := tx.Commit(); err != nil {
+		return result, errors.New("cannot commit news data purge")
+	}
+	return result, nil
 }
 
 func (n *NewsDB) LoadStatus(ctx context.Context) (NewsStatus, error) {

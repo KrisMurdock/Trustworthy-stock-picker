@@ -27,7 +27,7 @@
     </header>
     <main id="main-content" class="page news-page">
       <section class="page-heading news-heading stock-heading" aria-labelledby="stock-news-title">
-        <div class="news-heading-copy"><a class="news-back-link" href="/news" data-testid="back-to-news"><span aria-hidden="true">←</span> 返回板块榜单</a><p class="eyebrow">STOCK NEWS DETAIL</p><h1 id="stock-news-title" data-testid="stock-news-title">个股资讯<span class="heading-dot">.</span></h1><p id="stock-news-subtitle" class="intro" data-testid="stock-news-subtitle">读取该股票的利好利空证据…</p></div>
+        <div class="news-heading-copy"><a id="back-to-news" class="news-back-link" href="/news" data-testid="back-to-news"><span aria-hidden="true">←</span> 返回板块榜单</a><p class="eyebrow">STOCK NEWS DETAIL</p><h1 id="stock-news-title" data-testid="stock-news-title">个股资讯<span class="heading-dot">.</span></h1><p id="stock-news-subtitle" class="intro" data-testid="stock-news-subtitle">读取该股票的利好利空证据…</p></div>
         <div class="refresh-area"><button id="stock-refresh" class="button button-primary" type="button" data-testid="stock-refresh" aria-label="刷新详情"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.3 7a6.5 6.5 0 1 0 .1 5M16.3 3v4h-4"/></svg><span>刷新详情</span></button><p id="stock-status-line" data-testid="stock-status-line">等待读取资讯库…</p></div>
       </section>
 
@@ -71,5 +71,6 @@
       <footer class="site-footer"><span>STOCK WATCHER <span class="footer-separator">/</span> 资讯有据，排序有序</span><span>资讯来自公开来源 · 仅作研究记录</span></footer>
       <p id="stock-live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
     </main>
+    <div id="news-toast" class="news-toast" role="status" aria-live="polite" aria-atomic="true"></div>
   </body>
 </html>

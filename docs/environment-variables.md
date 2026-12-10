@@ -283,6 +283,32 @@ AI 配置按字段合并，优先级为环境变量 > `llm.config` > 内置默�
 
 问答与复盘归因只在用户点击后发起。上下文只包含选定的报告修订、复盘事件证据、试验档案摘要和最近三轮可见对话；不会读取网页、新闻、公告或隐藏提示词，也不会生成 SQL。模型请求默认 60 秒超时，流式回答可取消；未配置模型时页面会保留确定性证据，并明确提示无法生成回答。
 
+## 资讯与公告
+
+资讯域写入独立的 `<data_dir>/news.db`，使用独立 `.news.lock`，不参与行情同步、推荐门槛或通知投递。首次使用先执行 `init-news`，再执行 `news-sync`；`news-status` 和网页只读查询不会写库。资讯抓取、板块刷新或 LLM 失败不会阻断主行情与推荐链路。
+
+| 变量 | 默认值 | 用途 |
+| --- | --- | --- |
+| STOCK_WATCHER_NEWS_ENABLED | true | 是否启用资讯域；关闭后 `news-sync`、`news-status` 和资讯接口返回未启用 |
+| STOCK_WATCHER_NEWS_REQUEST_INTERVAL | 350ms | 资讯、股票列表和板块请求的共享间隔，允许 350ms～1m |
+| STOCK_WATCHER_NEWS_WORKERS | 4 | 单轮资讯抓取并发数，允许 1～16 |
+| STOCK_WATCHER_NEWS_TIMEOUT | 10s | 单次资讯请求超时，允许 1s～1m |
+| STOCK_WATCHER_NEWS_HISTORY_DAYS | 30 | 详情页和聚合信号回看窗口，允许 1～730 天 |
+| STOCK_WATCHER_NEWS_RETENTION_DAYS | 180 | 过期信号、运行记录、LLM 缓存和孤立文章保留天数；不得小于历史窗口，最大 3650 |
+| STOCK_WATCHER_NEWS_MAX_ARTICLES | 100 | 每只股票每类来源单轮最多抓取条数，允许 10～200 |
+| STOCK_WATCHER_NEWS_SECTOR_REFRESH_HOURS | 168 | 行业/概念板块及成分股刷新周期，允许 1～720 小时 |
+| STOCK_WATCHER_NEWS_SCORE_HALF_LIFE | 36 | 规则信号时效衰减半衰期，允许 1～720 小时 |
+| STOCK_WATCHER_NEWS_LLM_ENABLED | true | 是否允许 LLM 参与分类与摘要；仍需共享 `STOCK_WATCHER_LLM_*` 已配置 |
+| STOCK_WATCHER_NEWS_LLM_PER_STOCK | 12 | 每只股票最多送入模型的候选条数，允许 1～200 |
+| STOCK_WATCHER_NEWS_LLM_MIN_SCORE | 0.18 | 进入 LLM 的最低规则分，允许 0～1 |
+| STOCK_WATCHER_NEWS_LLM_MAX_CALLS_PER_RUN | 80 | 单轮 LLM 调用预算；用尽后保留规则结果并标记 `rules_budget` |
+| STOCK_WATCHER_NEWS_UNIVERSE_ENDPOINT | 新浪沪深 A 股列表端点 | 全市场股票发现端点覆盖；仅允许 HTTPS 或回环 HTTP |
+| STOCK_WATCHER_NEWS_UNIVERSE_COUNT_ENDPOINT | 新浪沪深 A 股总数端点 | 分页完整性校验端点覆盖 |
+| STOCK_WATCHER_NEWS_BOARD_ENDPOINT | 东方财富板块列表端点 | 行业/概念板块与成分股端点覆盖 |
+| STOCK_WATCHER_NEWS_TENCENT_ENDPOINT | 腾讯资讯端点 | 个股资讯与公告抓取端点覆盖 |
+
+资讯域复用 `STOCK_WATCHER_LLM_BASE_URL`、`STOCK_WATCHER_LLM_API_KEY`、`STOCK_WATCHER_LLM_MODEL` 和 `STOCK_WATCHER_LLM_TIMEOUT`。模型只负责标签、归因和摘要，最终排序由确定性规则完成；模型输出必须通过股票、文章 ID、极性和原文证据校验，否则整段模型结果被丢弃并保留规则结果。
+
 ## 日志
 
 | 变量 | 默认值 | 用途 |

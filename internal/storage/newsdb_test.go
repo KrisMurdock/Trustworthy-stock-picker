@@ -141,7 +141,7 @@ func TestNewsDBStoresUniverseSectorsArticlesAndRankings(t *testing.T) {
 		t.Fatalf("partial membership lost: %+v, %v", concept, err)
 	}
 
-	detail, err := db.LoadStockDetail(ctx, "sh600000", 3)
+	detail, err := db.LoadStockDetail(ctx, "sh600000", 3, 30)
 	if err != nil {
 		t.Fatalf("LoadStockDetail: %v", err)
 	}
@@ -171,5 +171,109 @@ func TestNewsDBReadOnlyRejectsWrites(t *testing.T) {
 	defer view.Close()
 	if err := view.SaveStockSnapshot(context.Background(), []NewsStock{{Code: "sh600000", Name: "浦发银行", Active: true}}); err == nil {
 		t.Fatal("read-only news database accepted a write")
+	}
+}
+
+func TestNewsDBLoadStockDetailWithoutCurrentSignal(t *testing.T) {
+	db := newTestNewsDB(t)
+	ctx := context.Background()
+	now := time.Date(2026, 12, 10, 16, 0, 0, 0, time.FixedZone("CST", 8*60*60))
+	asOf := now.Format("2006-01-02")
+	if err := db.SaveStockSnapshot(ctx, []NewsStock{
+		{Code: "sh600000", Name: "有信号股票", Exchange: "sh", Active: true, UpdatedAt: now},
+		{Code: "sz000003", Name: "无当日信号股票", Exchange: "sz", Active: true, UpdatedAt: now},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.SaveSectorSnapshot(ctx, []NewsSector{{Code: "BK0001", Name: "银行", Kind: "industry", Active: true, UpdatedAt: now}}, []NewsStockSector{
+		{StockCode: "sh600000", SectorCode: "BK0001", Primary: true, UpdatedAt: now},
+		{StockCode: "sz000003", SectorCode: "BK0001", UpdatedAt: now},
+	}, []string{"BK0001"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.SaveStockSignal(ctx, NewsStockSignal{AsOf: asOf, StockCode: "sh600000", PositiveScore: 0.5, PositiveCount: 1, LLMStatus: "rules", UpdatedAt: now}); err != nil {
+		t.Fatal(err)
+	}
+	articles := []NewsArticle{
+		{Source: "test", SourceID: "recent", Title: "无当日信号股票的近期公告", PublishedAt: now.Add(-time.Hour), FetchedAt: now, ContentHash: "recent"},
+		{Source: "test", SourceID: "expired", Title: "超过窗口的历史公告", PublishedAt: now.AddDate(0, 0, -100), FetchedAt: now, ContentHash: "expired"},
+	}
+	ids, err := db.SaveArticles(ctx, articles, []NewsArticleStock{
+		{Source: "test", SourceID: "recent", StockCode: "sz000003", LinkMethod: "test", LinkConfidence: 1},
+		{Source: "test", SourceID: "expired", StockCode: "sz000003", LinkMethod: "test", LinkConfidence: 1},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := db.SaveArticleSignals(ctx, []NewsSignal{
+		{ArticleID: ids[newsArticleKey("test", "recent")], StockCode: "sz000003", Polarity: "positive", Materiality: 70, Confidence: 0.8, Score: 0.5, Model: "rules", CreatedAt: now},
+		{ArticleID: ids[newsArticleKey("test", "expired")], StockCode: "sz000003", Polarity: "positive", Materiality: 70, Confidence: 0.8, Score: 0.5, Model: "rules", CreatedAt: now},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	detail, err := db.LoadStockDetail(ctx, "sz000003", 5, 30)
+	if err != nil {
+		t.Fatalf("LoadStockDetail: %v", err)
+	}
+	if detail.AsOf != asOf || detail.Signal.StockCode != "sz000003" || detail.Signal.AsOf != asOf || detail.Signal.PositiveCount != 0 {
+		t.Fatalf("unexpected empty snapshot: %+v", detail)
+	}
+	if len(detail.Positive) != 1 || detail.PositiveTotal != 1 || detail.Positive[0].Title != "无当日信号股票的近期公告" {
+		t.Fatalf("detail articles did not honor history window: %+v", detail.Positive)
+	}
+}
+
+func TestNewsDBSectorSummariesPutActiveSectorsFirst(t *testing.T) {
+	db := newTestNewsDB(t)
+	ctx := context.Background()
+	now := time.Date(2026, 12, 10, 16, 0, 0, 0, time.FixedZone("CST", 8*60*60))
+	asOf := now.Format("2006-01-02")
+	if err := db.SaveStockSnapshot(ctx, []NewsStock{{Code: "sh600000", Name: "浦发银行", Exchange: "sh", Active: true, UpdatedAt: now}}); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.SaveSectorSnapshot(ctx, []NewsSector{
+		{Code: "BK0001", Name: "活跃板块", Kind: "industry", Active: true, UpdatedAt: now},
+		{Code: "BK0002", Name: "空板块", Kind: "industry", Active: true, UpdatedAt: now},
+	}, []NewsStockSector{
+		{StockCode: "sh600000", SectorCode: "BK0001", Primary: true, UpdatedAt: now},
+		{StockCode: "sh600000", SectorCode: "BK0002", UpdatedAt: now},
+	}, []string{"BK0001", "BK0002"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.SaveStockSignal(ctx, NewsStockSignal{AsOf: asOf, StockCode: "sh600000", PositiveScore: 0.8, NetScore: 0.8, PositiveCount: 1, LLMStatus: "rules", UpdatedAt: now}); err != nil {
+		t.Fatal(err)
+	}
+	sectors, err := db.LoadSectorSummaries(ctx, "industry")
+	if err != nil || len(sectors) != 2 || sectors[0].Code != "BK0001" || sectors[1].Code != "BK0002" {
+		t.Fatalf("sector order = %+v, %v", sectors, err)
+	}
+}
+
+func TestNewsDBPurgeRemovesExpiredData(t *testing.T) {
+	db := newTestNewsDB(t)
+	ctx := context.Background()
+	now := time.Date(2026, 12, 10, 16, 0, 0, 0, time.FixedZone("CST", 8*60*60))
+	old := now.AddDate(0, 0, -365)
+	if err := db.SaveStockSnapshot(ctx, []NewsStock{{Code: "sh600000", Name: "浦发银行", Exchange: "sh", Active: true, UpdatedAt: now}}); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.SaveStockSignal(ctx, NewsStockSignal{AsOf: old.Format("2006-01-02"), StockCode: "sh600000", LLMStatus: "rules", UpdatedAt: old}); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.SaveRun(ctx, NewsRun{ID: "old-run", StartedAt: old, FinishedAt: old.Add(time.Minute), Status: "complete"}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.db.ExecContext(ctx, `INSERT INTO llm_cache(cache_key, model, prompt_version, output, created_at) VALUES(?, ?, ?, ?, ?)`, "old-cache", "test", "v1", "{}", newsTime(old)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.SaveArticles(ctx, []NewsArticle{{Source: "test", SourceID: "orphan", Title: "孤立文章", PublishedAt: old, FetchedAt: old, ContentHash: "orphan"}}, nil); err != nil {
+		t.Fatal(err)
+	}
+	purged, err := db.Purge(ctx, 30, now)
+	if err != nil {
+		t.Fatalf("Purge: %v", err)
+	}
+	if purged.StockSignals != 1 || purged.SyncRuns != 1 || purged.LLMCache != 1 || purged.OrphanArticles != 1 {
+		t.Fatalf("unexpected purge result: %+v", purged)
 	}
 }

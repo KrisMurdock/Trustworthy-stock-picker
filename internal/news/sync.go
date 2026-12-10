@@ -21,6 +21,10 @@ type UniverseSource interface {
 	DiscoverAll(context.Context) (market.Universe, error)
 }
 
+type IncrementalSource interface {
+	FetchSince(context.Context, Stock, string, int, time.Time) ([]Document, error)
+}
+
 type SectorCatalog interface {
 	List(context.Context) ([]Sector, error)
 	Members(context.Context, Sector) ([]string, error)
@@ -156,7 +160,7 @@ func (s *Syncer) Run(ctx context.Context, options SyncOptions) (SyncResult, erro
 				if ctx.Err() != nil {
 					return
 				}
-				results <- s.syncStock(ctx, item.stock, now)
+				results <- s.syncStock(ctx, item.stock, now, options.Full)
 			}
 		}()
 	}
@@ -209,6 +213,11 @@ func (s *Syncer) Run(ctx context.Context, options SyncOptions) (SyncResult, erro
 	if err := s.DB.SaveRun(ctx, storage.NewsRun{ID: runID, StartedAt: result.StartedAt, FinishedAt: result.FinishedAt, Status: result.Status,
 		Stocks: result.Stocks, Articles: result.Fetched, Signals: result.Signals, LLMCalls: result.LLMCalls, ErrorKind: errorKindFor(result)}); err != nil {
 		return result, err
+	}
+	if purged, err := s.DB.Purge(ctx, s.Config.News.RetentionDays, result.FinishedAt); err != nil {
+		s.Log.Warn("News retention cleanup failed", "reason", err.Error())
+	} else if purged.StockSignals+purged.SyncRuns+purged.LLMCache+purged.OrphanArticles > 0 {
+		s.Log.Info("News retention cleanup finished", "stock_signals", purged.StockSignals, "sync_runs", purged.SyncRuns, "llm_cache", purged.LLMCache, "orphan_articles", purged.OrphanArticles)
 	}
 	s.Log.Info("News synchronization finished", "status", result.Status, "stocks", result.Stocks, "fetched", result.Fetched, "signals", result.Signals, "failed", result.Failed, "llm_calls", result.LLMCalls)
 	return result, nil
@@ -347,7 +356,7 @@ func filterStocks(stocks []storage.NewsStock, codes []string) []Stock {
 	return out
 }
 
-func (s *Syncer) syncStock(ctx context.Context, stock Stock, now time.Time) stockSyncResult {
+func (s *Syncer) syncStock(ctx context.Context, stock Stock, now time.Time, full bool) stockSyncResult {
 	result := stockSyncResult{stock: stock.Code}
 	since := now.AddDate(0, 0, -s.Config.News.HistoryDays)
 	articles := []storage.NewsArticle{}
@@ -359,7 +368,21 @@ func (s *Syncer) syncStock(ctx context.Context, stock Stock, now time.Time) stoc
 				result.fatal = ctx.Err()
 				return result
 			}
-			docs, err := source.Fetch(ctx, stock, kind, s.Config.News.MaxArticlesPerStock)
+			stateKey := stock.Code + ":" + kind
+			cursor, err := s.DB.LoadCrawlState(ctx, source.Name(), stateKey)
+			if err != nil {
+				result.fatal = err
+				return result
+			}
+			cursorAt := time.Time{}
+			if !full {
+				cursorAt = parseCrawlCursor(cursor)
+			}
+			fetchSince := since
+			if cursorAt.After(fetchSince) {
+				fetchSince = cursorAt
+			}
+			docs, err := s.fetchDocuments(ctx, source, stock, kind, s.Config.News.MaxArticlesPerStock, fetchSince)
 			if err != nil {
 				result.errors = append(result.errors, SyncError{Code: stock.Code, Name: stock.Name, Source: source.Name(), Reason: err.Error()})
 				continue
@@ -387,8 +410,8 @@ func (s *Syncer) syncStock(ctx context.Context, stock Stock, now time.Time) stoc
 					latest = document.PublishedAt
 				}
 			}
-			if !latest.IsZero() {
-				_ = s.DB.SaveCrawlState(ctx, source.Name(), stock.Code+":"+kind, latest.UTC().Format(time.RFC3339Nano), "ok")
+			if !latest.IsZero() && (!full || latest.After(cursorAt)) {
+				_ = s.DB.SaveCrawlState(ctx, source.Name(), stateKey, latest.UTC().Format(time.RFC3339Nano), "ok")
 			}
 		}
 	}
@@ -503,6 +526,24 @@ func (s *Syncer) syncStock(ctx context.Context, stock Stock, now time.Time) stoc
 		return result
 	}
 	return result
+}
+
+func (s *Syncer) fetchDocuments(ctx context.Context, source Source, stock Stock, kind string, limit int, since time.Time) ([]Document, error) {
+	if incremental, ok := source.(IncrementalSource); ok {
+		return incremental.FetchSince(ctx, stock, kind, limit, since)
+	}
+	return source.Fetch(ctx, stock, kind, limit)
+}
+
+func parseCrawlCursor(value string) time.Time {
+	if value == "" {
+		return time.Time{}
+	}
+	parsed, err := time.Parse(time.RFC3339Nano, value)
+	if err != nil {
+		return time.Time{}
+	}
+	return parsed
 }
 
 func candidatesForLLM(stock Stock, documents []Document, ids map[string]int64, now time.Time, halfLife float64) []Candidate {

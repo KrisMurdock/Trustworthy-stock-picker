@@ -10,6 +10,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/KrisMurdock/Trustworthy-stock-picker/internal/config"
 	"github.com/KrisMurdock/Trustworthy-stock-picker/internal/storage"
 )
 
@@ -89,5 +90,73 @@ func TestCLINewsInitSyncAndStatus(t *testing.T) {
 	}
 	if status.Stocks != 2 || status.Sectors != 2 || status.Articles < 1 || status.Signals < 1 || status.AsOf == "" || status.LastRun.Status != "complete" {
 		t.Fatalf("unexpected news status: %+v", status)
+	}
+}
+
+func newsCheckConfig(t *testing.T) config.Config {
+	t.Helper()
+	c := config.Defaults()
+	c.DataDir = t.TempDir()
+	c.RequireCIFS = false
+	c.News.Enabled = true
+	return c
+}
+
+func assertNewsCheck(t *testing.T, value any, status string, initialized bool) map[string]any {
+	t.Helper()
+	result, ok := value.(map[string]any)
+	if !ok {
+		t.Fatalf("news check type = %T", value)
+	}
+	if result["status"] != status || result["initialized"] != initialized {
+		t.Fatalf("news check = %+v", result)
+	}
+	return result
+}
+
+func TestCheckNewsReportsInitializationWithoutBlockingMarketCheck(t *testing.T) {
+	c := newsCheckConfig(t)
+	result, err := checkNews(context.Background(), c)
+	if err != nil {
+		t.Fatalf("checkNews uninitialized: %v", err)
+	}
+	check := assertNewsCheck(t, result, "not_initialized", false)
+	if check["hint"] != "run stock-watcher init-news" {
+		t.Fatalf("uninitialized hint = %v", check["hint"])
+	}
+
+	db, err := storage.InitNews(c.DataDir, false)
+	if err != nil {
+		t.Fatalf("InitNews: %v", err)
+	}
+	now := time.Date(2026, 12, 10, 19, 10, 0, 0, time.FixedZone("CST", 8*60*60))
+	if err := db.SaveRun(context.Background(), storage.NewsRun{ID: "run", StartedAt: now, FinishedAt: now, Status: "complete"}); err != nil {
+		t.Fatalf("SaveRun: %v", err)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("Close: %v", err)
+	}
+	result, err = checkNews(context.Background(), c)
+	if err != nil {
+		t.Fatalf("checkNews ready: %v", err)
+	}
+	check = assertNewsCheck(t, result, "ready", true)
+	if check["last_run_status"] != "complete" {
+		t.Fatalf("ready result = %+v", check)
+	}
+}
+
+func TestCheckNewsReportsUnreadableDatabaseWithoutBlockingMarketCheck(t *testing.T) {
+	c := newsCheckConfig(t)
+	if err := os.Mkdir(filepath.Join(c.DataDir, "news.db"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	result, err := checkNews(context.Background(), c)
+	if err != nil {
+		t.Fatalf("checkNews unreadable: %v", err)
+	}
+	check := assertNewsCheck(t, result, "unavailable", false)
+	if check["error"] != "news database is unavailable" {
+		t.Fatalf("unreadable result = %+v", check)
 	}
 }

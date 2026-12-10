@@ -189,7 +189,7 @@ func (h *handler) serveNewsStock(w http.ResponseWriter, r *http.Request) {
 	defer db.Close()
 	ctx, cancel := context.WithTimeout(r.Context(), requestTimeout)
 	defer cancel()
-	detail, err := db.LoadStockDetail(ctx, code, k)
+	detail, err := db.LoadStockDetail(ctx, code, k, h.config.News.HistoryDays)
 	if err != nil {
 		h.newsError(w, r, ctx, err)
 		return

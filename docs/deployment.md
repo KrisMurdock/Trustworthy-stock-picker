@@ -111,6 +111,19 @@ PY
 
 当前仓库的自动化验证覆盖模拟微信接口的成功、鉴权刷新、限流、IP 白名单和输入校验；没有真实 AppID/AppSecret 与实际公众号草稿箱，不能宣称真实部署已验证。首次上线应按上述步骤在真实账号完成一次受控草稿验收。
 
+## 资讯域（可选）
+
+资讯域默认启用，但必须先初始化独立数据库，再运行同步。它不参与主行情锁和推荐投递，可以单独定时执行，也可以手工按股票或数量验证。
+
+1. 确认 `STOCK_WATCHER_DATA_DIR` 指向已挂载的 CIFS，执行 `./bin/stock-watcher init-news`；它只创建或校验 `<data_dir>/news.db`，不创建 `market.db`。随后执行 `./bin/stock-watcher news-status` 确认 schema 1 可读。
+2. 先用小范围验证：`./bin/stock-watcher news-sync -codes sh600000,sz000001 -limit 2 -workers 1`。检查退出码、`news-status` 中的股票/板块/文章/信号数量和最近运行状态；再逐步扩大到全市场。需要忽略增量游标时加 `-full`，需要强制刷新行业/概念成分时加 `-refresh-meta`。
+3. 可部署 `deploy/stock-watcher-news.service` 和 `deploy/stock-watcher-news.timer`。模板在周一至周五 19:10 触发一次 `news-sync`，独立日志目录为 `logs/news`、`Nice=10`、`UMask=0077`，单次上限 6 小时；按实际仓库路径、环境文件和挂载点修改后再启用。不要把它和主服务的日线任务放在同一把锁上，资讯库使用独立 `.news.lock`。
+4. 备份时把 `news.db` 与 `state/`、`metadata/listings/`、私有配置一并纳入；`news.db` 使用 `journal_mode=DELETE` 和 `synchronous=FULL`，不要单独复制主文件或删除 journal。升级 `user_version` 后旧二进制不兼容，回滚需恢复完整备份。
+5. 部署后检查 `./bin/stock-watcher check` 的 `news` 字段：未初始化时返回 `initialized:false` 和 `hint`，数据库不可读时返回 `status: unavailable`，两者都不影响市场链路 `status: ready`；初始化后可读时返回 `status: ready` 和数据日期。`/api/status` 的 `news` 字段只读汇总初始化、最近运行、股票数、文章数、信号数和陈旧/失败问题；周末和单轮长任务使用四天宽限，避免正常调度间隔触发陈旧告警。
+6. 浏览器验收使用 `/news?sector=<BK代码>` 和 `/news/stock?code=<股票代码>&k=5`，确认行业/概念切换、搜索、排序、刷新保留内容、详情返回原筛选、Top3/5/10 切换、无当日信号股票不返回 404、移动端无横向溢出；同时检查只读方法、`Cache-Control: no-store` 和控制台错误。
+
+未配置 `STOCK_WATCHER_LLM_*` 时资讯域仍可用，网页显示规则结果；配置后也只把模型用于分类、归因和摘要，排序仍由规则完成。若日志出现 `News LLM summary failed`，保留规则结果并检查模型端点、超时和证据校验，不要把模型失败当作资讯抓取失败。
+
 ## 家用机器临时公网入口
 
 家用机器没有公网 IP 或域名时，可使用 Cloudflare Quick Tunnel 临时发布匿名只读网页。该入口默认关闭；先安装 `cloudflared`，确认 `.env` 中的股池和数据目录有效，再显式设置 `STOCK_WATCHER_PUBLIC_TUNNEL_ENABLED=true` 并运行 `make run`。脚本固定本地监听 `127.0.0.1:18080`，强制 `STOCK_WATCHER_WEB_PUBLIC_READ_ONLY=true`、`STOCK_WATCHER_LLM_WRITE_MODE=off`、`STOCK_WATCHER_PREDICTOR_WRITE_MODE=off`、`STOCK_WATCHER_PREDICTOR_PUSH_ENABLED=false`、`STOCK_WATCHER_FEISHU_ENABLED=false` 和 `STOCK_WATCHER_WECHAT_ENABLED=false`，执行 `check-config/init/check` 后启动主程序与隧道；健康检查通过后打印 HTTPS URL，并写入 `.scratch/public-tunnel/url`。未开启该环境变量时，`make run` 只启动本机网页。
@@ -129,7 +142,7 @@ macOS 可使用 `tmux new-session -d -s stock-public 'STOCK_WATCHER_PUBLIC_TUNNE
 - 报日历越界：内置官方交易日历当前覆盖 2026 年，需在年底前升级二进制；测试可用 `STOCK_WATCHER_CALENDAR_*` 覆盖，不得用于生产。
 - 冷启动大量研究数据时关注内存及退出码 137，按实际需求调整 Compose 限额；不能把进程存在等同于任务成功。
 
-项目提供 `/`、`/stocks`、`/chart`、`/rankings`、`/day-range`、`/review`、`/experiments` 和 `/calculator` 页面，默认原生 URL 为 `http://127.0.0.1:8080/`。`/day-range` 展示盘前全天高低价预测、区间、模型版本和收盘核对状态；第一版明确标注盘中剩余时段模型尚未实现。`/review` 提供冻结推荐回看、T+1/T+3/T+5 检查点、证据详情和手动 AI 归因；问答与归因不会自动触发。没有内置账号／管理员角色；远程访问须经受控网络或已有认证代理，AI 配置写入模式不能代替认证。部署验收应在实际访问 URL 验证 DOM、静态资源版本及 API，并检查认证代理的拒绝分支；不能仅凭接口 200 判断界面正常。行情同步和真实飞书投递另做有明确目标的业务验收。密码登录的 Windows 隧道仍需终端保持在线，无人值守重连需要专用密钥另行配置。
+项目提供 `/`、`/stocks`、`/chart`、`/rankings`、`/news`、`/news/stock`、`/day-range`、`/review`、`/experiments` 和 `/calculator` 页面，默认原生 URL 为 `http://127.0.0.1:8080/`。`/news` 展示按行业/概念板块分组的利好利空榜单，`/news/stock` 展示个股 Top3/5/10 证据。`/day-range` 展示盘前全天高低价预测、区间、模型版本和收盘核对状态；第一版明确标注盘中剩余时段模型尚未实现。`/review` 提供冻结推荐回看、T+1/T+3/T+5 检查点、证据详情和手动 AI 归因；问答与归因不会自动触发。没有内置账号／管理员角色；远程访问须经受控网络或已有认证代理，AI 配置写入模式不能代替认证。部署验收应在实际访问 URL 验证 DOM、静态资源版本及 API，并检查认证代理的拒绝分支；不能仅凭接口 200 判断界面正常。行情同步和真实飞书投递另做有明确目标的业务验收。密码登录的 Windows 隧道仍需终端保持在线，无人值守重连需要专用密钥另行配置。
 
 ## 框架升级与恢复
 

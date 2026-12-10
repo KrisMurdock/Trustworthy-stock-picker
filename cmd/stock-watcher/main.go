@@ -66,7 +66,7 @@ func run(args []string) error {
 	backfillCodes := f.String("codes", "", "comma-separated codes (backfill-minutes, sync-all, sync-fundamentals, sync-hk-connect or sync-hk-minutes; default all)")
 	newsLimit := f.Int("limit", 0, "maximum stocks to crawl (news-sync only; 0 means all)")
 	refreshMeta := f.Bool("refresh-meta", false, "force a sector metadata refresh (news-sync only)")
-	allFull := f.Bool("full", false, "force a full 10-year raw refresh (sync-all or sync-hk-connect only)")
+	allFull := f.Bool("full", false, "force a full refresh (sync-all, sync-hk-connect or news-sync only)")
 	timeoutDefault := 24 * time.Hour
 	if command == "sync-hk-minutes" {
 		timeoutDefault = 15 * time.Minute
@@ -107,8 +107,8 @@ func run(args []string) error {
 	if *asof != "" && command != "sync" && command != "sync-all" && command != "four-light-all" && command != "scan-low-valuation" && command != "scan-value-trapped" && command != "sync-fundamentals" && command != "audit-fundamentals" && command != "fair-value" && command != "sync-hk-connect" && command != "sync-context" && command != "sync-index-minutes" && command != "sync-korea-context" && command != "sync-hang-seng-context" && command != "sync-korea-minutes" && command != "backfill-minutes" && command != "status-backfill" && command != "status-refresh" && command != "status-audit" && command != "preview" && command != "research" && command != "experiment" && command != "study-yang-pullback" && command != "predictor-eval" && command != "market-signal" && command != "train-dayrange" && command != "predict-dayrange" && command != "reconcile-dayrange" && command != "status-dayrange" && command != "replay-dayrange" {
 		return errors.New("as-of is supported by sync, sync-all, four-light-all, scan-low-valuation, scan-value-trapped, fundamentals, fair-value, sync-hk-connect, context sync, minute backfill, status commands, preview, research, experiment, yang-pullback, predictor-eval, market-signal and dayrange commands only")
 	}
-	if command != "sync-all" && command != "sync-hk-connect" && *allFull {
-		return errors.New("full is supported by sync-all and sync-hk-connect only")
+	if command != "sync-all" && command != "sync-hk-connect" && command != "news-sync" && *allFull {
+		return errors.New("full is supported by sync-all, sync-hk-connect and news-sync only")
 	}
 	if command != "sync-all" && command != "sync-hk-connect" && command != "scan-low-valuation" && command != "scan-value-trapped" && command != "sync-hk-minutes" && command != "four-light-all" && *allTimeout != timeoutDefault {
 		return errors.New("timeout is supported by sync-all, four-light-all, scan-low-valuation, scan-value-trapped, sync-hk-connect and sync-hk-minutes only")
@@ -269,7 +269,7 @@ func run(args []string) error {
 				workers = *backfillWorkers
 			}
 		})
-		return syncNews(ctx, c, log, *backfillCodes, workers, *newsLimit, *refreshMeta)
+		return syncNews(ctx, c, log, *backfillCodes, workers, *newsLimit, *refreshMeta, *allFull)
 	}
 	if command == "health" {
 		probeCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
@@ -494,7 +494,11 @@ func run(args []string) error {
 		if err != nil {
 			return err
 		}
-		return printJSON(map[string]any{"status": "ready", "pool_size": len(c.Stocks), "cifs_required": c.RequireCIFS, "notification_channels": len(noticeChannels), "selection_enabled": c.Selection.Enabled, "calendar_through": c.Calendar.ValidThrough, "market_sources": source.Names()})
+		newsCheck, err := checkNews(ctx, c)
+		if err != nil {
+			return err
+		}
+		return printJSON(map[string]any{"status": "ready", "pool_size": len(c.Stocks), "cifs_required": c.RequireCIFS, "notification_channels": len(noticeChannels), "selection_enabled": c.Selection.Enabled, "calendar_through": c.Calendar.ValidThrough, "market_sources": source.Names(), "news": newsCheck})
 	case "replay":
 		r, err := m.Replay(ctx, *revision)
 		if err != nil {

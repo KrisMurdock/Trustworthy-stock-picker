@@ -61,6 +61,14 @@ func tencentType(kind string) (string, error) {
 }
 
 func (s *TencentSource) Fetch(ctx context.Context, stock Stock, kind string, limit int) ([]Document, error) {
+	return s.fetch(ctx, stock, kind, limit, time.Time{})
+}
+
+func (s *TencentSource) FetchSince(ctx context.Context, stock Stock, kind string, limit int, since time.Time) ([]Document, error) {
+	return s.fetch(ctx, stock, kind, limit, since)
+}
+
+func (s *TencentSource) fetch(ctx context.Context, stock Stock, kind string, limit int, since time.Time) ([]Document, error) {
 	if s == nil || s.http == nil || s.endpoint == "" {
 		return nil, errors.New("tencent news source is not configured")
 	}
@@ -98,7 +106,14 @@ func (s *TencentSource) Fetch(ctx context.Context, stock Stock, kind string, lim
 			// partial crawl, not a reason to discard usable recent news.
 			break
 		}
+		pageOldest := time.Time{}
 		for _, document := range docs {
+			if pageOldest.IsZero() || document.PublishedAt.Before(pageOldest) {
+				pageOldest = document.PublishedAt
+			}
+			if !since.IsZero() && document.PublishedAt.Before(since) {
+				continue
+			}
 			if seen[document.SourceID] {
 				continue
 			}
@@ -107,6 +122,9 @@ func (s *TencentSource) Fetch(ctx context.Context, stock Stock, kind string, lim
 			if len(out) >= limit {
 				break
 			}
+		}
+		if !since.IsZero() && !pageOldest.IsZero() && !pageOldest.After(since) {
+			break
 		}
 		if rawCount == 0 || rawCount < pageSize || (totalPage > 0 && page >= totalPage) {
 			break

@@ -12,8 +12,23 @@ import (
 	"github.com/KrisMurdock/Trustworthy-stock-picker/internal/monitor"
 	"github.com/KrisMurdock/Trustworthy-stock-picker/internal/notify"
 	"github.com/KrisMurdock/Trustworthy-stock-picker/internal/storage"
+	"io/fs"
 	"time"
 )
+
+type NewsStatus struct {
+	Enabled       bool       `json:"enabled"`
+	Initialized   bool       `json:"initialized"`
+	Status        string     `json:"status"`
+	AsOf          string     `json:"as_of,omitempty"`
+	Stocks        int        `json:"stocks"`
+	Sectors       int        `json:"sectors"`
+	Articles      int        `json:"articles"`
+	Signals       int        `json:"signals"`
+	LastRunStatus string     `json:"last_run_status,omitempty"`
+	LastSyncedAt  *time.Time `json:"last_synced_at,omitempty"`
+	Error         string     `json:"error,omitempty"`
+}
 
 type Status struct {
 	Version       int               `json:"schema_version"`
@@ -31,6 +46,7 @@ type Status struct {
 	MinuteCurrent int               `json:"minute_current"`
 	MinuteEnabled bool              `json:"minute_enabled"`
 	Predictor     *PredictorStatus  `json:"predictor,omitempty"`
+	News          *NewsStatus       `json:"news,omitempty"`
 }
 
 func Read(ctx context.Context, c config.Config, db *storage.MarketDB, now time.Time) (Status, error) {
@@ -80,6 +96,12 @@ func Read(ctx context.Context, c config.Config, db *storage.MarketDB, now time.T
 	}
 	out.Ready = true
 	out.Available = data.Available
+	if newsStatus, issues := newsHealth(ctx, c, now); newsStatus != nil {
+		out.News = newsStatus
+		for _, issue := range issues {
+			out.Issues = appendUnique(out.Issues, issue)
+		}
+	}
 	if predictor, issues := predictorHealth(view, c, cal, now); predictor != nil {
 		out.Predictor = predictor
 		out.Issues = append(out.Issues, issues...)
@@ -152,6 +174,60 @@ func Read(ctx context.Context, c config.Config, db *storage.MarketDB, now time.T
 	}
 	return out, nil
 }
+
+func newsHealth(ctx context.Context, c config.Config, now time.Time) (*NewsStatus, []string) {
+	status := &NewsStatus{Enabled: c.News.Enabled, Status: "disabled"}
+	if !c.News.Enabled {
+		return status, nil
+	}
+	status.Status = "not_initialized"
+	db, err := storage.OpenNewsView(c.DataDir, c.RequireCIFS)
+	if errors.Is(err, fs.ErrNotExist) {
+		return status, nil
+	}
+	if err != nil {
+		status.Status = "unavailable"
+		status.Error = "news database is unavailable"
+		return status, []string{"news_unavailable"}
+	}
+	defer db.Close()
+	info, err := db.LoadStatus(ctx)
+	if err != nil {
+		status.Status = "unavailable"
+		status.Error = "news status is unreadable"
+		return status, []string{"news_unavailable"}
+	}
+	status.Initialized = true
+	status.AsOf = info.AsOf
+	status.Stocks = info.Stocks
+	status.Sectors = info.Sectors
+	status.Articles = info.Articles
+	status.Signals = info.Signals
+	status.LastRunStatus = info.LastRun.Status
+	if !info.LastSyncedAt.IsZero() {
+		synced := info.LastSyncedAt
+		status.LastSyncedAt = &synced
+	}
+	switch {
+	case info.LastRun.Status == "failed":
+		status.Status = "failed"
+		return status, []string{"news_sync_failed"}
+	case info.LastRun.Status == "partial":
+		status.Status = "partial"
+	case info.LastSyncedAt.IsZero():
+		status.Status = "not_synced"
+	// The default timer does not run on weekends, and a full crawl may take
+	// hours. Keep a four-day grace period so a normal Friday-to-Monday gap and
+	// an in-flight weekly run do not degrade the market health status.
+	case now.Sub(info.LastSyncedAt) > 96*time.Hour:
+		status.Status = "stale"
+		return status, []string{"news_sync_stale"}
+	default:
+		status.Status = "ok"
+	}
+	return status, nil
+}
+
 func appendUnique(values []string, value string) []string {
 	for _, v := range values {
 		if v == value {

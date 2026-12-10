@@ -93,7 +93,7 @@ func TestFourLightAllCLIFlagsRemainIndependentFromHKSync(t *testing.T) {
 	}{
 		{[]string{"four-light-all", "-timeout", "59s"}, "between 1m and 72h"},
 		{[]string{"four-light-all", "-timeout", "73h"}, "between 1m and 72h"},
-		{[]string{"four-light-all", "-full"}, "full is supported by sync-all and sync-hk-connect"},
+		{[]string{"four-light-all", "-full"}, "full is supported by sync-all, sync-hk-connect and news-sync"},
 		{[]string{"four-light-all", "-workers", "4"}, "workers requires"},
 		{[]string{"four-light-all", "-codes", "sz000001"}, "codes requires"},
 		{[]string{"sync-hk-minutes", "-timeout", "61m"}, "at most 1h"},

@@ -74,3 +74,48 @@ func TestBusinessFreshnessAndReadinessAreSeparate(t *testing.T) {
 		t.Fatal("expired calendar ready")
 	}
 }
+
+func TestNewsHealthToleratesWeekendGapAndReportsFailures(t *testing.T) {
+	c := config.Defaults()
+	c.DataDir = t.TempDir()
+	c.RequireCIFS = false
+	c.News.Enabled = true
+	db, err := storage.InitNews(c.DataDir, false)
+	if err != nil {
+		t.Fatalf("InitNews: %v", err)
+	}
+	friday := time.Date(2026, 10, 16, 19, 10, 0, 0, market.Shanghai)
+	if err := db.SaveRun(context.Background(), storage.NewsRun{ID: "friday", StartedAt: friday, FinishedAt: friday.Add(time.Minute), Status: "complete"}); err != nil {
+		t.Fatalf("SaveRun: %v", err)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("Close: %v", err)
+	}
+
+	sunday := time.Date(2026, 10, 18, 21, 0, 0, 0, market.Shanghai)
+	status, issues := newsHealth(context.Background(), c, sunday)
+	if status == nil || status.Status != "ok" || len(issues) != 0 {
+		t.Fatalf("weekend news health = %+v, %v", status, issues)
+	}
+
+	stale, issues := newsHealth(context.Background(), c, friday.Add(97*time.Hour))
+	if stale == nil || stale.Status != "stale" || !containsIssue(issues, "news_sync_stale") {
+		t.Fatalf("stale news health = %+v, %v", stale, issues)
+	}
+
+	db, err = storage.OpenNews(c.DataDir, false)
+	if err != nil {
+		t.Fatalf("OpenNews: %v", err)
+	}
+	failedAt := friday.Add(24 * time.Hour)
+	if err := db.SaveRun(context.Background(), storage.NewsRun{ID: "failed", StartedAt: failedAt, FinishedAt: failedAt.Add(time.Minute), Status: "failed", ErrorKind: "network"}); err != nil {
+		t.Fatalf("SaveRun failed: %v", err)
+	}
+	if err := db.Close(); err != nil {
+		t.Fatalf("Close failed run: %v", err)
+	}
+	failed, issues := newsHealth(context.Background(), c, failedAt.Add(2*time.Minute))
+	if failed == nil || failed.Status != "failed" || !containsIssue(issues, "news_sync_failed") {
+		t.Fatalf("failed news health = %+v, %v", failed, issues)
+	}
+}

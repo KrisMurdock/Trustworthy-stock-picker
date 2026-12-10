@@ -24,6 +24,25 @@
     return box;
   };
 
+  function notify(message) {
+    const toast = byId("news-toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(notify.timer);
+    notify.timer = setTimeout(() => toast.classList.remove("show"), 1800);
+  }
+
+  function setRefreshState(button, busy, idleLabel) {
+    if (!button) return;
+    button.disabled = busy;
+    button.setAttribute("aria-busy", String(busy));
+    const label = button.querySelector("span");
+    if (label) label.textContent = busy ? "刷新中…" : idleLabel;
+  }
+
+  const isAbort = (error) => error?.name === "AbortError";
+
   function bindRefresh(button, load) {
     button?.addEventListener("click", () => load(true));
   }
@@ -40,11 +59,19 @@
       asOf: "",
       total: 0,
       sectors: [],
-      loading: false,
+      loaded: false,
+      controller: null,
+      boardController: null,
     };
     const kindButtons = [...document.querySelectorAll(".news-kind-tab")];
     const search = byId("news-search");
     const sort = byId("news-sort");
+    const refreshButton = byId("news-refresh");
+    kindButtons.forEach((button) => {
+      const active = button.dataset.kind === view.kind;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-selected", String(active));
+    });
     search.value = view.query;
     sort.value = view.sort;
     let timer = 0;
@@ -59,16 +86,16 @@
       history.replaceState(null, "", `/news?${params.toString()}`);
     };
 
-    const showError = (error) => {
+    const showError = (error, keepContent = false) => {
       byId("news-error-message").textContent = errorText(error);
       show("news-error", true);
-      show("news-content", false);
+      if (!keepContent) show("news-content", false);
     };
     const clearError = () => show("news-error", false);
 
-    async function loadStatus() {
+    async function loadStatus(signal) {
       try {
-        const status = await requestJSON("/api/news/status");
+        const status = await requestJSON("/api/news/status", signal);
         view.asOf = status.as_of || "";
         byId("news-status-line").textContent = status.as_of
           ? `数据日期 ${status.as_of} · 股票 ${number(status.stocks)} · 信号 ${number(status.signals)} · 最近同步 ${status.last_synced_at ? formatTime(status.last_synced_at) : "—"}`
@@ -78,8 +105,8 @@
       }
     }
 
-    async function loadSectors() {
-      const data = await requestJSON(`/api/news/sectors?kind=${encodeURIComponent(view.kind)}`);
+    async function loadSectors(signal) {
+      const data = await requestJSON(`/api/news/sectors?kind=${encodeURIComponent(view.kind)}`, signal);
       view.sectors = Array.isArray(data.sectors) ? data.sectors : [];
       if (!view.sectors.some((sector) => sector.code === view.sector)) view.sector = view.sectors[0]?.code || "";
       renderSectors();
@@ -120,27 +147,35 @@
     }
 
     async function loadBoard() {
+      view.boardController?.abort();
+      const controller = new AbortController();
+      view.boardController = controller;
       if (!view.sector) {
         byId("news-board-title").textContent = "股票榜单";
         byId("news-board-meta").textContent = "暂无可选板块。";
-        return;
+        show("news-board-loading", false);
+        return true;
       }
       show("news-board-loading", true);
       show("news-board-empty", false);
       try {
         const params = new URLSearchParams({ sector: view.sector, kind: view.kind, sort: view.sort, offset: String(view.offset), limit: String(view.limit) });
         if (view.query) params.set("query", view.query);
-        const data = await requestJSON(`/api/news/board?${params.toString()}`);
+        const data = await requestJSON(`/api/news/board?${params.toString()}`, controller.signal);
+        if (controller.signal.aborted) return false;
         view.total = data.total || 0;
         byId("news-board-title").textContent = data.sector?.name || "股票榜单";
         byId("news-board-meta").textContent = `${data.sector?.name || "板块"} · 共 ${number(data.total)} 只 · 数据日期 ${data.as_of || view.asOf || "—"} · ${sortLabel(view.sort)}`;
         renderBoard(Array.isArray(data.stocks) ? data.stocks : []);
         renderPagination();
         show("news-board-empty", (data.stocks || []).length === 0);
+        return true;
       } catch (error) {
-        showError(error);
+        if (isAbort(error) || controller.signal.aborted) return false;
+        showError(error, view.loaded);
+        return false;
       } finally {
-        show("news-board-loading", false);
+        if (view.boardController === controller) show("news-board-loading", false);
       }
     }
 
@@ -154,7 +189,10 @@
       stocks.forEach((stock, index) => {
         const card = el("a", "news-stock-card");
         card.dataset.testid = "news-stock-card";
-        card.href = `/news/stock?code=${encodeURIComponent(stock.code)}&k=5`;
+        const context = new URLSearchParams({ from_kind: view.kind, from_sort: view.sort, from_offset: String(view.offset) });
+        if (view.sector) context.set("from_sector", view.sector);
+        if (view.query) context.set("from_query", view.query);
+        card.href = `/news/stock?code=${encodeURIComponent(stock.code)}&k=5&${context.toString()}`;
         card.dataset.code = stock.code;
         const head = el("div", "news-stock-head");
         const identity = el("div", "news-stock-identity");
@@ -196,24 +234,37 @@
       byId("news-next").disabled = view.offset + view.limit >= view.total;
     }
 
-    async function load(force = false) {
-      if (view.loading) return;
-      view.loading = true;
+    async function load(refresh = false) {
+      view.controller?.abort();
+      view.boardController?.abort();
+      const controller = new AbortController();
+      view.controller = controller;
+      const initial = !view.loaded;
       clearError();
-      show("news-loading", true);
-      show("news-content", false);
+      setRefreshState(refreshButton, true, "刷新资讯");
+      if (initial) {
+        show("news-loading", true);
+        show("news-content", false);
+      }
       try {
-        await loadStatus();
-        await loadSectors();
+        await loadStatus(controller.signal);
+        await loadSectors(controller.signal);
+        if (controller.signal.aborted) return;
         show("news-loading", false);
         show("news-content", true);
-        await loadBoard();
+        if (!await loadBoard()) return;
+        view.loaded = true;
+        if (refresh) notify("资讯榜单已更新");
         byId("news-live").textContent = `资讯榜单已更新，数据日期 ${view.asOf || "未知"}`;
       } catch (error) {
+        if (isAbort(error) || controller.signal.aborted) return;
         show("news-loading", false);
-        showError(error);
+        showError(error, view.loaded);
       } finally {
-        view.loading = false;
+        if (view.controller === controller) {
+          setRefreshState(refreshButton, false, "刷新资讯");
+          show("news-loading", false);
+        }
       }
     }
 
@@ -266,8 +317,14 @@
     const params = new URLSearchParams(location.search);
     const code = params.get("code") || "";
     const initialK = Number.parseInt(params.get("k") || "5", 10);
-    const state = { k: [3, 5, 10].includes(initialK) ? initialK : 5, detail: null, loading: false };
+    const state = { k: [3, 5, 10].includes(initialK) ? initialK : 5, detail: null, loaded: false, controller: null };
+    const fromKind = params.get("from_kind") === "concept" ? "concept" : "industry";
+    const fromSector = /^BK[0-9]{4}$/.test(params.get("from_sector") || "") ? params.get("from_sector") : "";
+    const fromSort = ["net", "positive", "negative"].includes(params.get("from_sort")) ? params.get("from_sort") : "net";
+    const fromQuery = (params.get("from_query") || "").slice(0, 40);
+    const fromOffset = Math.max(0, Number.parseInt(params.get("from_offset") || "0", 10) || 0);
     const kButtons = [...document.querySelectorAll(".news-k-switch button")];
+    const refreshButton = byId("stock-refresh");
     if (!/^(sh(60|68)\d{4}|sz(00|30)\d{4})$/.test(code)) {
       show("stock-loading", false);
       show("stock-error", true);
@@ -275,36 +332,57 @@
       return;
     }
     kButtons.forEach((button) => button.classList.toggle("is-active", Number(button.dataset.k) === state.k));
+    const backParams = new URLSearchParams({ kind: fromKind });
+    if (fromSector) backParams.set("sector", fromSector);
+    if (fromSort !== "net") backParams.set("sort", fromSort);
+    if (fromQuery) backParams.set("query", fromQuery);
+    if (fromOffset > 0) backParams.set("offset", String(fromOffset));
+    byId("back-to-news").href = `/news?${backParams.toString()}`;
 
     const syncURL = () => {
-      history.replaceState(null, "", `/news/stock?code=${encodeURIComponent(code)}&k=${state.k}`);
+      const next = new URLSearchParams({ code, k: String(state.k), from_kind: fromKind, from_sort: fromSort, from_offset: String(fromOffset) });
+      if (fromSector) next.set("from_sector", fromSector);
+      if (fromQuery) next.set("from_query", fromQuery);
+      history.replaceState(null, "", `/news/stock?${next.toString()}`);
     };
 
-    function showError(error) {
+    function showError(error, keepContent = false) {
       byId("stock-error-message").textContent = errorText(error);
       show("stock-error", true);
-      show("stock-content", false);
+      if (!keepContent) show("stock-content", false);
     }
 
-    async function load() {
-      if (state.loading) return;
-      state.loading = true;
+    async function load(refresh = false) {
+      state.controller?.abort();
+      const controller = new AbortController();
+      state.controller = controller;
+      const initial = !state.loaded;
       show("stock-error", false);
-      show("stock-loading", true);
-      show("stock-content", false);
+      setRefreshState(refreshButton, true, "刷新详情");
+      if (initial) {
+        show("stock-loading", true);
+        show("stock-content", false);
+      }
       try {
-        const detail = await requestJSON(`/api/news/stock?code=${encodeURIComponent(code)}&k=${state.k}`);
+        const detail = await requestJSON(`/api/news/stock?code=${encodeURIComponent(code)}&k=${state.k}`, controller.signal);
+        if (controller.signal.aborted) return;
         state.detail = detail;
+        state.loaded = true;
         render(detail);
         summaryLine(detail);
         show("stock-loading", false);
         show("stock-content", true);
         byId("stock-live").textContent = `个股资讯已更新：${detail.name || code}`;
+        if (refresh) notify("个股资讯已更新");
       } catch (error) {
+        if (isAbort(error) || controller.signal.aborted) return;
         show("stock-loading", false);
-        showError(error);
+        showError(error, state.loaded);
       } finally {
-        state.loading = false;
+        if (state.controller === controller) {
+          setRefreshState(refreshButton, false, "刷新详情");
+          show("stock-loading", false);
+        }
       }
     }
 
@@ -315,8 +393,9 @@
         title.append(document.createTextNode(" "), el("span", "stock-title-code", detail.code));
       }
       byId("stock-news-subtitle").textContent = `数据日期 ${detail.as_of || "—"} · 当前展示利好、利空各前 ${state.k} 条证据。`;
-      byId("stock-status-line").textContent = detail.signal?.updated_at
-        ? `信号更新时间 ${formatTime(detail.signal.updated_at)} · ${modelLabel(detail.signal.llm_status)}`
+      const signalTime = detail.signal?.updated_at ? formatTime(detail.signal.updated_at) : "";
+      byId("stock-status-line").textContent = signalTime && signalTime !== "—"
+        ? `信号更新时间 ${signalTime} · ${modelLabel(detail.signal.llm_status)}`
         : "等待 news-sync 生成信号。";
     }
 
