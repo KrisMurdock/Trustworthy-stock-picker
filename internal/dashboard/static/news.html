@@ -27,8 +27,8 @@
     </header>
     <main id="main-content" class="page news-page">
       <section class="page-heading news-heading" aria-labelledby="news-title">
-        <div><p class="eyebrow">NEWS &amp; SIGNALS</p><h1 id="news-title">资讯榜单<span class="heading-dot">.</span></h1><p class="intro">先看所属板块，再按利好、利空与净分排序；点开股票查看 Top3/5/10 证据。</p></div>
-        <div class="refresh-area"><button id="news-refresh" class="button button-primary" type="button" data-testid="news-refresh"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.3 7a6.5 6.5 0 1 0 .1 5M16.3 3v4h-4"/></svg><span>刷新资讯</span></button><p id="news-status-line" data-testid="news-status-line">等待读取资讯库…</p></div>
+        <div class="news-heading-copy"><p class="eyebrow">NEWS &amp; SIGNALS</p><h1 id="news-title">资讯榜单<span class="heading-dot">.</span></h1><p class="intro">先看所属板块，再按利好、利空与净分排序；点开股票查看 Top3/5/10 证据。</p></div>
+        <div class="refresh-area"><button id="news-refresh" class="button button-primary" type="button" data-testid="news-refresh" aria-label="刷新资讯"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.3 7a6.5 6.5 0 1 0 .1 5M16.3 3v4h-4"/></svg><span>刷新资讯</span></button><p id="news-status-line" data-testid="news-status-line">等待读取资讯库…</p></div>
       </section>
 
       <div id="news-error" class="notice notice-error" role="alert" data-testid="news-error" hidden><div><strong id="news-error-title">资讯加载失败</strong><p id="news-error-message"></p></div><button id="news-retry" class="button button-secondary" type="button" data-testid="news-retry">重新加载</button></div>
@@ -42,7 +42,7 @@
             <button class="news-kind-tab" type="button" role="tab" aria-selected="false" data-kind="concept" data-testid="news-kind-concept">概念板块</button>
           </div>
           <div class="news-toolbar-controls">
-            <label class="news-search"><span class="sr-only">搜索股票名称或代码</span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input id="news-search" data-testid="news-search" type="search" placeholder="搜索股票名称或代码" autocomplete="off"></label>
+            <label class="news-search"><span class="sr-only">搜索股票名称或代码</span><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input id="news-search" data-testid="news-search" type="search" placeholder="搜索名称或代码" autocomplete="off"></label>
             <label class="news-sort"><span>排序</span><select id="news-sort" data-testid="news-sort"><option value="net">净分优先</option><option value="positive">利好优先</option><option value="negative">利空优先</option></select></label>
           </div>
         </section>

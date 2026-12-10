@@ -16,8 +16,10 @@
   const scoreClass = (value) => value > 0.0001 ? "positive" : value < -0.0001 ? "negative" : "neutral";
   const preview = (kind, title, time) => {
     const box = el("div", `news-preview ${kind}${title ? "" : " empty"}`);
-    box.append(el("span", "news-preview-label", kind === "positive" ? "利好预览" : "利空预览"));
-    box.append(el("span", "news-preview-title", title || "暂无预览"));
+    box.append(el("span", "news-preview-label", kind === "positive" ? "利好" : "利空"));
+    const titleElement = el("span", "news-preview-title", title || "暂无预览");
+    if (title) titleElement.title = title;
+    box.append(titleElement);
     if (time) box.append(el("span", "news-preview-time", formatTime(time)));
     return box;
   };
@@ -149,23 +151,30 @@
     function renderBoard(stocks) {
       const list = byId("news-stock-list");
       list.replaceChildren();
-      for (const stock of stocks) {
+      stocks.forEach((stock, index) => {
         const card = el("a", "news-stock-card");
         card.dataset.testid = "news-stock-card";
         card.href = `/news/stock?code=${encodeURIComponent(stock.code)}&k=5`;
         card.dataset.code = stock.code;
         const head = el("div", "news-stock-head");
-        const name = el("div");
+        const identity = el("div", "news-stock-identity");
+        identity.append(el("span", "news-stock-rank", String(view.offset + index + 1).padStart(2, "0")));
+        const name = el("span", "news-stock-nameblock");
         name.append(el("span", "news-stock-name", stock.name || "未命名股票"), el("span", "news-stock-code", stock.code || "—"));
+        identity.append(name);
+        const trailing = el("div", "news-stock-trailing");
         const net = el("span", `news-stock-net ${scoreClass(stock.net_score)}`);
         net.append(el("small", "", "净分"), document.createTextNode(scoreText(stock.net_score)));
-        head.append(name, net);
+        const arrow = el("span", "news-stock-arrow", "›");
+        arrow.setAttribute("aria-hidden", "true");
+        trailing.append(net, arrow);
+        head.append(identity, trailing);
         const scores = el("div", "news-stock-scores");
         scores.append(
           el("span", "pos", `利好 ${scoreText(stock.positive_score)}`),
           el("span", "neg", `利空 ${scoreText(stock.negative_score)}`),
-          el("span", "", `利好 ${number(stock.positive_count)} 条 · 利空 ${number(stock.negative_count)} 条`),
-          el("span", "", stock.llm_status === "llm" ? "LLM 归因" : stock.llm_status === "rules_budget" ? "规则结果（LLM 配额已用尽）" : "规则结果"),
+          el("span", "news-stock-counts", `利好 ${number(stock.positive_count)} 条 · 利空 ${number(stock.negative_count)} 条`),
+          el("span", "news-stock-model", stock.llm_status === "llm" ? "LLM 归因" : stock.llm_status === "rules_budget" ? "规则结果（LLM 配额已用尽）" : "规则结果"),
         );
         const previews = el("div", "news-previews");
         previews.append(
@@ -174,7 +183,7 @@
         );
         card.append(head, scores, previews);
         list.append(card);
-      }
+      });
     }
 
     function renderPagination() {
@@ -300,8 +309,12 @@
     }
 
     function summaryLine(detail) {
-      byId("stock-news-title").textContent = `${detail.name || code}${detail.code ? " " + detail.code : ""}`;
-      byId("stock-news-subtitle").textContent = `数据日期 ${detail.as_of || "—"} · 展示利空/利好前 ${state.k} 条证据。`;
+      const title = byId("stock-news-title");
+      title.replaceChildren(document.createTextNode(detail.name || code));
+      if (detail.code) {
+        title.append(document.createTextNode(" "), el("span", "stock-title-code", detail.code));
+      }
+      byId("stock-news-subtitle").textContent = `数据日期 ${detail.as_of || "—"} · 当前展示利好、利空各前 ${state.k} 条证据。`;
       byId("stock-status-line").textContent = detail.signal?.updated_at
         ? `信号更新时间 ${formatTime(detail.signal.updated_at)} · ${modelLabel(detail.signal.llm_status)}`
         : "等待 news-sync 生成信号。";
@@ -353,7 +366,7 @@
         meta.append(
           el("span", "", article.publisher || "未知来源"),
           el("span", "", formatTime(article.published_at)),
-          el("span", "", `#${article.article_id}`),
+          el("span", "news-article-id", `#${article.article_id}`),
         );
         item.append(title, meta);
         if (article.signal_summary) item.append(el("p", "news-article-summary", article.signal_summary));
@@ -361,7 +374,11 @@
           item.append(el("p", "news-article-summary secondary", article.summary));
         }
         if (!article.signal_summary && !article.summary) item.append(el("p", "news-article-summary", "暂无摘要。"));
-        if (article.evidence) item.append(el("div", "news-article-evidence", `证据：${article.evidence}`));
+        if (article.evidence) {
+          const evidence = el("div", "news-article-evidence");
+          evidence.append(el("strong", "", "证据："), document.createTextNode(article.evidence));
+          item.append(evidence);
+        }
         const tags = el("div", "news-article-tags");
         tags.append(
           el("span", `news-tag model`, article.model === "llm" ? "LLM" : "规则"),

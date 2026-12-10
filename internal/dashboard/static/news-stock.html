@@ -26,9 +26,9 @@
       </div>
     </header>
     <main id="main-content" class="page news-page">
-      <section class="page-heading news-heading" aria-labelledby="stock-news-title">
-        <div><p class="eyebrow">STOCK NEWS DETAIL</p><h1 id="stock-news-title" data-testid="stock-news-title">个股资讯<span class="heading-dot">.</span></h1><p id="stock-news-subtitle" class="intro" data-testid="stock-news-subtitle">读取该股票的利好利空证据…</p></div>
-        <div class="refresh-area"><a class="button button-secondary" href="/news" data-testid="back-to-news">返回板块榜单</a><button id="stock-refresh" class="button button-primary" type="button" data-testid="stock-refresh"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.3 7a6.5 6.5 0 1 0 .1 5M16.3 3v4h-4"/></svg><span>刷新详情</span></button><p id="stock-status-line" data-testid="stock-status-line">等待读取资讯库…</p></div>
+      <section class="page-heading news-heading stock-heading" aria-labelledby="stock-news-title">
+        <div class="news-heading-copy"><a class="news-back-link" href="/news" data-testid="back-to-news"><span aria-hidden="true">←</span> 返回板块榜单</a><p class="eyebrow">STOCK NEWS DETAIL</p><h1 id="stock-news-title" data-testid="stock-news-title">个股资讯<span class="heading-dot">.</span></h1><p id="stock-news-subtitle" class="intro" data-testid="stock-news-subtitle">读取该股票的利好利空证据…</p></div>
+        <div class="refresh-area"><button id="stock-refresh" class="button button-primary" type="button" data-testid="stock-refresh" aria-label="刷新详情"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.3 7a6.5 6.5 0 1 0 .1 5M16.3 3v4h-4"/></svg><span>刷新详情</span></button><p id="stock-status-line" data-testid="stock-status-line">等待读取资讯库…</p></div>
       </section>
 
       <div id="stock-error" class="notice notice-error" role="alert" data-testid="stock-error" hidden><div><strong id="stock-error-title">个股资讯加载失败</strong><p id="stock-error-message"></p></div><button id="stock-retry" class="button button-secondary" type="button" data-testid="stock-retry">重新加载</button></div>
@@ -36,8 +36,12 @@
       <noscript><p class="notice notice-error">请启用 JavaScript，以加载个股资讯。</p></noscript>
 
       <div id="stock-content" hidden>
+        <div class="stock-controls" role="group" aria-label="证据展示范围">
+          <span class="stock-controls-label">证据范围</span>
+          <div class="news-k-switch" role="group" aria-label="Top K 条数"><button type="button" data-k="3" data-testid="stock-k-3">Top 3</button><button type="button" data-k="5" class="is-active" data-testid="stock-k-5">Top 5</button><button type="button" data-k="10" data-testid="stock-k-10">Top 10</button></div>
+        </div>
         <section class="panel stock-summary" aria-labelledby="stock-summary-title">
-          <div class="panel-heading"><div><p class="eyebrow">SIGNAL SNAPSHOT</p><h2 id="stock-summary-title">信号快照 <span id="stock-as-of" class="count-tag" data-testid="stock-as-of">—</span></h2><p id="stock-sectors" class="section-description" data-testid="stock-sectors">—</p></div><div class="news-k-switch" role="group" aria-label="Top K 条数"><button type="button" data-k="3" data-testid="stock-k-3">Top 3</button><button type="button" data-k="5" class="is-active" data-testid="stock-k-5">Top 5</button><button type="button" data-k="10" data-testid="stock-k-10">Top 10</button></div></div>
+          <div class="panel-heading"><div><p class="eyebrow">SIGNAL SNAPSHOT</p><h2 id="stock-summary-title">信号快照 <span id="stock-as-of" class="count-tag" data-testid="stock-as-of">—</span></h2><p id="stock-sectors" class="section-description" data-testid="stock-sectors">—</p></div></div>
           <div class="stock-score-grid">
             <div class="stock-score-card net"><span>净分</span><strong id="stock-net-score" data-testid="stock-net-score">—</strong><small>利好减利空</small></div>
             <div class="stock-score-card positive"><span>利好</span><strong id="stock-positive-score" data-testid="stock-positive-score">—</strong><small id="stock-positive-count">— 条</small></div>
