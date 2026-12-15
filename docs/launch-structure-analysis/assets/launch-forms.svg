@@ -1,0 +1,375 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1112" height="832" viewBox="0 0 1112 832">
+<title>启动 L：四类突破形态与真实样本</title>
+<desc>L1 至 L4 启动类型的代表样本，展示启动前 20 日与启动日的价格、跳空和量能。</desc>
+<style>
+  text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  .t-title { font-size: 16px; font-weight: 600; fill: #1e293b; }
+  .t-sub { font-size: 11px; fill: #64748b; }
+  .t-panel { font-size: 12px; font-weight: 600; fill: #1e293b; }
+  .t-panel-meta { font-size: 10px; fill: #64748b; }
+  .t-metric { font-size: 10px; fill: #475569; }
+  .t-axis { font-size: 9px; fill: #94a3b8; }
+  .t-legend { font-size: 10px; fill: #64748b; }
+  .t-stage-a { font-size: 9.5px; font-weight: 600; fill: #1e40af; }
+  .t-stage-w { font-size: 9.5px; font-weight: 600; fill: #b45309; }
+  .t-stage-p { font-size: 9.5px; font-weight: 600; fill: #6b21a8; }
+  .t-box-a-title { font-size: 12px; font-weight: 600; fill: #1e40af; }
+  .t-box-w-title { font-size: 12px; font-weight: 600; fill: #b45309; }
+  .t-box-p-title { font-size: 11.5px; font-weight: 600; fill: #6b21a8; }
+  .t-box-l-title { font-size: 11.5px; font-weight: 600; fill: #166534; }
+  .t-box-a { font-size: 9.5px; fill: #1e40af; }
+  .t-box-w { font-size: 9.5px; fill: #b45309; }
+  .t-box-p { font-size: 9.5px; fill: #6b21a8; }
+  .t-box-l { font-size: 9.5px; fill: #166534; }
+  .t-node { font-size: 11px; font-weight: 600; fill: #1e293b; }
+  .t-node-sub { font-size: 9.5px; fill: #64748b; }
+</style>
+<rect x="0.0" y="0.0" width="1112.0" height="832.0" fill="#ffffff" stroke="none" stroke-width="1.00"/>
+<text x="556.0" y="32.0" class="t-title" text-anchor="middle">启动 L：四类突破形态与真实样本</text>
+<text x="556.0" y="52.0" class="t-sub" text-anchor="middle">全样本 2,764 个启动事件；每类取中位特征附近的真实样本 · 日线前复权</text>
+<rect x="24.0" y="76.0" width="520.0" height="340.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="10.0"/>
+<text x="38.0" y="99.0" class="t-panel" text-anchor="start">L1 涨停/近涨停突破</text>
+<text x="530.0" y="99.0" class="t-panel-meta" text-anchor="end">31.9% · n=881</text>
+<text x="38.0" y="115.0" class="t-panel-meta" text-anchor="start">代表：中锐股份 sz002374 · 2024-09-26</text>
+<text x="38.0" y="130.0" class="t-metric" text-anchor="start">涨幅 +10.0% · 量比 3.86 · 突破 +5.6%</text>
+<text x="38.0" y="144.0" class="t-metric" text-anchor="start">跳空 +0.5% · 20日最高 +35.4%</text>
+<rect x="80.0" y="150.0" width="428.6" height="240.0" fill="#f5f3ff" stroke="none" stroke-width="1.00"/>
+<text x="294.3" y="161.5" class="t-stage-p" text-anchor="middle">P 蓄力</text>
+<rect x="508.6" y="150.0" width="21.4" height="240.0" fill="#fef2f2" stroke="none" stroke-width="1.00"/>
+<line x1="80.0" y1="175.5" x2="530.0" y2="175.5" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="74.0" y="178.5" class="t-axis" text-anchor="end">2.09</text>
+<line x1="80.0" y1="255.0" x2="530.0" y2="255.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="74.0" y="258.0" class="t-axis" text-anchor="end">1.87</text>
+<line x1="80.0" y1="334.5" x2="530.0" y2="334.5" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="74.0" y="337.5" class="t-axis" text-anchor="end">1.65</text>
+<line x1="80.0" y1="215.3" x2="530.0" y2="215.3" stroke="#94a3b8" stroke-width="0.90" fill="none" stroke-dasharray="4,3"/>
+<line x1="90.7" y1="305.6" x2="90.7" y2="330.9" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="86.2" y="312.8" width="9.0" height="14.4" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="112.1" y1="312.8" x2="112.1" y2="334.5" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="107.6" y="320.0" width="9.0" height="10.8" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="133.6" y1="309.2" x2="133.6" y2="327.2" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="129.1" y="309.2" width="9.0" height="10.8" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="155.0" y1="276.7" x2="155.0" y2="316.4" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="150.5" y="291.1" width="9.0" height="14.4" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="176.4" y1="273.1" x2="176.4" y2="298.3" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="171.9" y="283.9" width="9.0" height="14.4" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="197.9" y1="276.7" x2="197.9" y2="291.1" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="193.4" y="283.9" width="9.0" height="3.6" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="219.3" y1="280.3" x2="219.3" y2="294.7" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="214.8" y="283.9" width="9.0" height="7.2" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="240.7" y1="283.9" x2="240.7" y2="294.7" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="236.2" y="287.5" width="9.0" height="7.2" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="262.1" y1="283.9" x2="262.1" y2="302.0" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="257.6" y="287.5" width="9.0" height="10.8" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="283.6" y1="287.5" x2="283.6" y2="309.2" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="279.1" y="294.7" width="9.0" height="7.2" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="305.0" y1="283.9" x2="305.0" y2="298.3" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="300.5" y="287.5" width="9.0" height="3.6" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="326.4" y1="283.9" x2="326.4" y2="305.6" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="321.9" y="291.1" width="9.0" height="3.6" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="347.9" y1="287.5" x2="347.9" y2="302.0" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="343.4" y="298.3" width="9.0" height="1.0" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="369.3" y1="273.1" x2="369.3" y2="298.3" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="364.8" y="294.7" width="9.0" height="1.0" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="390.7" y1="294.7" x2="390.7" y2="327.2" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="386.2" y="294.7" width="9.0" height="28.9" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="412.1" y1="294.7" x2="412.1" y2="323.6" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="407.6" y="302.0" width="9.0" height="18.1" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="433.6" y1="298.3" x2="433.6" y2="312.8" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="429.1" y="302.0" width="9.0" height="10.8" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="455.0" y1="305.6" x2="455.0" y2="320.0" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="450.5" y="309.2" width="9.0" height="1.0" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="476.4" y1="247.8" x2="476.4" y2="309.2" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="471.9" y="247.8" width="9.0" height="57.8" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="497.9" y1="215.3" x2="497.9" y2="255.0" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="493.4" y="233.3" width="9.0" height="10.8" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="519.3" y1="175.5" x2="519.3" y2="240.6" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="514.8" y="175.5" width="9.0" height="65.0" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<rect x="85.7" y="385.8" width="10.0" height="4.2" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="107.1" y="385.8" width="10.0" height="4.2" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="128.6" y="385.2" width="10.0" height="4.8" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="150.0" y="381.1" width="10.0" height="8.9" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="171.4" y="380.6" width="10.0" height="9.4" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="192.9" y="385.5" width="10.0" height="4.5" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="214.3" y="384.8" width="10.0" height="5.2" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="235.7" y="385.8" width="10.0" height="4.2" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="257.1" y="384.4" width="10.0" height="5.6" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="278.6" y="384.5" width="10.0" height="5.5" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="300.0" y="384.1" width="10.0" height="5.9" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="321.4" y="384.6" width="10.0" height="5.4" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="342.9" y="385.4" width="10.0" height="4.6" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="364.3" y="380.1" width="10.0" height="9.9" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="385.7" y="377.6" width="10.0" height="12.4" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="407.1" y="380.9" width="10.0" height="9.1" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="428.6" y="383.5" width="10.0" height="6.5" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="450.0" y="384.5" width="10.0" height="5.5" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="471.4" y="363.3" width="10.0" height="26.7" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="492.9" y="350.0" width="10.0" height="40.0" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="514.3" y="354.7" width="10.0" height="35.3" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<line x1="80.0" y1="380.9" x2="530.0" y2="380.9" stroke="#64748b" stroke-width="0.90" fill="none" stroke-dasharray="4,3"/>
+<line x1="508.6" y1="150.0" x2="508.6" y2="390.0" stroke="#dc2626" stroke-width="1.05" fill="none" stroke-dasharray="3,3"/>
+<polygon points="515.5,153.0 523.1,153.0 519.3,159.5" fill="#dc2626"/>
+<rect x="80.0" y="166.0" width="450.0" height="178.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<rect x="80.0" y="348.0" width="450.0" height="42.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<text x="80.0" y="403.0" class="t-axis" text-anchor="start">2024-08-27</text>
+<text x="530.0" y="403.0" class="t-axis" text-anchor="end">2024-09-26</text>
+<rect x="568.0" y="76.0" width="520.0" height="340.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="10.0"/>
+<text x="582.0" y="99.0" class="t-panel" text-anchor="start">L2 跳空突破</text>
+<text x="1074.0" y="99.0" class="t-panel-meta" text-anchor="end">14.9% · n=411</text>
+<text x="582.0" y="115.0" class="t-panel-meta" text-anchor="start">代表：鸿特科技 sz300176 · 2024-09-30</text>
+<text x="582.0" y="130.0" class="t-metric" text-anchor="start">涨幅 +12.3% · 量比 3.54 · 突破 +4.8%</text>
+<text x="582.0" y="144.0" class="t-metric" text-anchor="start">跳空 +2.8% · 20日最高 +40.8%</text>
+<rect x="624.0" y="150.0" width="428.6" height="240.0" fill="#f5f3ff" stroke="none" stroke-width="1.00"/>
+<text x="838.3" y="161.5" class="t-stage-p" text-anchor="middle">P 蓄力</text>
+<rect x="1052.6" y="150.0" width="21.4" height="240.0" fill="#fef2f2" stroke="none" stroke-width="1.00"/>
+<line x1="624.0" y1="175.5" x2="1074.0" y2="175.5" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="618.0" y="178.5" class="t-axis" text-anchor="end">5.67</text>
+<line x1="624.0" y1="255.0" x2="1074.0" y2="255.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="618.0" y="258.0" class="t-axis" text-anchor="end">4.91</text>
+<line x1="624.0" y1="334.5" x2="1074.0" y2="334.5" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="618.0" y="337.5" class="t-axis" text-anchor="end">4.15</text>
+<line x1="624.0" y1="203.8" x2="1074.0" y2="203.8" stroke="#94a3b8" stroke-width="0.90" fill="none" stroke-dasharray="4,3"/>
+<line x1="634.7" y1="319.8" x2="634.7" y2="334.5" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="630.2" y="319.8" width="9.0" height="11.5" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="656.1" y1="304.1" x2="656.1" y2="321.9" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="651.6" y="311.5" width="9.0" height="8.4" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="677.6" y1="306.2" x2="677.6" y2="314.6" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="673.1" y="312.5" width="9.0" height="1.0" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="699.0" y1="301.0" x2="699.0" y2="314.6" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="694.5" y="304.1" width="9.0" height="9.4" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="720.4" y1="301.0" x2="720.4" y2="311.5" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="715.9" y="306.2" width="9.0" height="1.0" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="741.9" y1="298.9" x2="741.9" y2="307.3" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="737.4" y="302.1" width="9.0" height="4.2" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="763.3" y1="295.8" x2="763.3" y2="309.4" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="758.8" y="301.0" width="9.0" height="8.4" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="784.7" y1="294.7" x2="784.7" y2="314.6" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="780.2" y="300.0" width="9.0" height="12.5" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="806.1" y1="261.3" x2="806.1" y2="303.1" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="801.6" y="287.4" width="9.0" height="15.7" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="827.6" y1="275.9" x2="827.6" y2="295.8" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="823.1" y="291.6" width="9.0" height="2.1" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="849.0" y1="269.6" x2="849.0" y2="292.6" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="844.5" y="278.0" width="9.0" height="14.6" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="870.4" y1="234.1" x2="870.4" y2="287.4" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="865.9" y="256.0" width="9.0" height="28.2" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="891.9" y1="249.8" x2="891.9" y2="278.0" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="887.4" y="260.2" width="9.0" height="7.3" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="913.3" y1="203.8" x2="913.3" y2="272.8" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="908.8" y="242.5" width="9.0" height="29.3" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="934.7" y1="247.7" x2="934.7" y2="283.2" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="930.2" y="257.1" width="9.0" height="5.2" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="956.1" y1="264.4" x2="956.1" y2="293.7" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="951.6" y="277.0" width="9.0" height="12.5" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="977.6" y1="282.2" x2="977.6" y2="301.0" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="973.1" y="283.2" width="9.0" height="10.5" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="999.0" y1="261.3" x2="999.0" y2="288.5" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="994.5" y="274.9" width="9.0" height="11.5" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="1020.4" y1="266.5" x2="1020.4" y2="284.3" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="1015.9" y="267.5" width="9.0" height="10.5" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="1041.9" y1="238.3" x2="1041.9" y2="267.5" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="1037.4" y="241.4" width="9.0" height="20.9" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="1063.3" y1="175.5" x2="1063.3" y2="245.6" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="1058.8" y="176.6" width="9.0" height="50.2" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<rect x="629.7" y="387.1" width="10.0" height="2.9" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="651.1" y="384.5" width="10.0" height="5.5" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="672.6" y="386.0" width="10.0" height="4.0" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="694.0" y="385.2" width="10.0" height="4.8" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="715.4" y="385.8" width="10.0" height="4.2" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="736.9" y="386.3" width="10.0" height="3.7" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="758.3" y="385.8" width="10.0" height="4.2" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="779.7" y="383.8" width="10.0" height="6.2" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="801.1" y="375.7" width="10.0" height="14.3" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="822.6" y="381.0" width="10.0" height="9.0" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="844.0" y="378.6" width="10.0" height="11.4" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="865.4" y="372.4" width="10.0" height="17.6" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="886.9" y="377.6" width="10.0" height="12.4" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="908.3" y="363.4" width="10.0" height="26.6" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="929.7" y="366.0" width="10.0" height="24.0" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="951.1" y="374.7" width="10.0" height="15.3" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="972.6" y="375.5" width="10.0" height="14.5" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="994.0" y="373.1" width="10.0" height="16.9" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1015.4" y="378.5" width="10.0" height="11.5" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1036.9" y="373.3" width="10.0" height="16.7" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1058.3" y="350.0" width="10.0" height="40.0" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<line x1="624.0" y1="378.7" x2="1074.0" y2="378.7" stroke="#64748b" stroke-width="0.90" fill="none" stroke-dasharray="4,3"/>
+<line x1="1052.6" y1="150.0" x2="1052.6" y2="390.0" stroke="#dc2626" stroke-width="1.05" fill="none" stroke-dasharray="3,3"/>
+<polygon points="1059.5,153.0 1067.1,153.0 1063.3,159.5" fill="#dc2626"/>
+<rect x="624.0" y="166.0" width="450.0" height="178.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<rect x="624.0" y="348.0" width="450.0" height="42.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<text x="624.0" y="403.0" class="t-axis" text-anchor="start">2024-08-29</text>
+<text x="1074.0" y="403.0" class="t-axis" text-anchor="end">2024-09-30</text>
+<rect x="24.0" y="440.0" width="520.0" height="340.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="10.0"/>
+<text x="38.0" y="463.0" class="t-panel" text-anchor="start">L3 巨量突破</text>
+<text x="530.0" y="463.0" class="t-panel-meta" text-anchor="end">17.7% · n=488</text>
+<text x="38.0" y="479.0" class="t-panel-meta" text-anchor="start">代表：新大洲A sz000571 · 2024-09-26</text>
+<text x="38.0" y="494.0" class="t-metric" text-anchor="start">涨幅 +6.1% · 量比 3.82 · 突破 +2.8%</text>
+<text x="38.0" y="508.0" class="t-metric" text-anchor="start">跳空 +0.0% · 20日最高 +35.3%</text>
+<rect x="80.0" y="514.0" width="428.6" height="240.0" fill="#f5f3ff" stroke="none" stroke-width="1.00"/>
+<text x="294.3" y="525.5" class="t-stage-p" text-anchor="middle">P 蓄力</text>
+<rect x="508.6" y="514.0" width="21.4" height="240.0" fill="#fef2f2" stroke="none" stroke-width="1.00"/>
+<line x1="80.0" y1="539.5" x2="530.0" y2="539.5" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="74.0" y="542.5" class="t-axis" text-anchor="end">3.32</text>
+<line x1="80.0" y1="619.0" x2="530.0" y2="619.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="74.0" y="622.0" class="t-axis" text-anchor="end">3.06</text>
+<line x1="80.0" y1="698.5" x2="530.0" y2="698.5" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="74.0" y="701.5" class="t-axis" text-anchor="end">2.81</text>
+<line x1="80.0" y1="576.9" x2="530.0" y2="576.9" stroke="#94a3b8" stroke-width="0.90" fill="none" stroke-dasharray="4,3"/>
+<line x1="90.7" y1="670.4" x2="90.7" y2="679.8" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="86.2" y="673.5" width="9.0" height="3.1" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="112.1" y1="673.5" x2="112.1" y2="692.2" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="107.6" y="673.5" width="9.0" height="15.6" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="133.6" y1="676.7" x2="133.6" y2="698.5" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="129.1" y="679.8" width="9.0" height="6.2" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="155.0" y1="673.5" x2="155.0" y2="686.0" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="150.5" y="673.5" width="9.0" height="6.2" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="176.4" y1="664.2" x2="176.4" y2="679.8" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="171.9" y="670.4" width="9.0" height="3.1" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="197.9" y1="667.3" x2="197.9" y2="679.8" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="193.4" y="670.4" width="9.0" height="6.2" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="219.3" y1="670.4" x2="219.3" y2="686.0" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="214.8" y="673.5" width="9.0" height="12.5" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="240.7" y1="629.9" x2="240.7" y2="673.5" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="236.2" y="648.6" width="9.0" height="21.8" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="262.1" y1="636.1" x2="262.1" y2="654.8" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="257.6" y="651.7" width="9.0" height="1.0" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="283.6" y1="645.5" x2="283.6" y2="670.4" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="279.1" y="651.7" width="9.0" height="1.0" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="305.0" y1="614.3" x2="305.0" y2="651.7" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="300.5" y="636.1" width="9.0" height="15.6" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="326.4" y1="626.8" x2="326.4" y2="645.5" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="321.9" y="629.9" width="9.0" height="9.3" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="347.9" y1="614.3" x2="347.9" y2="633.0" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="343.4" y="617.4" width="9.0" height="9.3" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="369.3" y1="576.9" x2="369.3" y2="623.7" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="364.8" y="586.3" width="9.0" height="34.3" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="390.7" y1="576.9" x2="390.7" y2="623.7" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="386.2" y="586.3" width="9.0" height="24.9" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="412.1" y1="598.7" x2="412.1" y2="629.9" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="407.6" y="614.3" width="9.0" height="3.1" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="433.6" y1="617.4" x2="433.6" y2="645.5" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="429.1" y="617.4" width="9.0" height="18.7" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="455.0" y1="608.1" x2="455.0" y2="639.3" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="450.5" y="611.2" width="9.0" height="24.9" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="476.4" y1="601.9" x2="476.4" y2="623.7" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="471.9" y="611.2" width="9.0" height="1.0" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="497.9" y1="592.5" x2="497.9" y2="614.3" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="493.4" y="608.1" width="9.0" height="1.0" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="519.3" y1="539.5" x2="519.3" y2="614.3" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="514.8" y="548.9" width="9.0" height="59.2" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<rect x="85.7" y="751.6" width="10.0" height="2.4" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="107.1" y="748.5" width="10.0" height="5.5" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="128.6" y="747.4" width="10.0" height="6.6" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="150.0" y="747.3" width="10.0" height="6.7" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="171.4" y="748.0" width="10.0" height="6.0" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="192.9" y="750.1" width="10.0" height="3.9" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="214.3" y="749.3" width="10.0" height="4.7" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="235.7" y="742.5" width="10.0" height="11.5" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="257.1" y="745.2" width="10.0" height="8.8" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="278.6" y="749.7" width="10.0" height="4.3" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="300.0" y="740.7" width="10.0" height="13.3" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="321.4" y="746.8" width="10.0" height="7.2" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="342.9" y="742.0" width="10.0" height="12.0" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="364.3" y="726.3" width="10.0" height="27.7" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="385.7" y="737.3" width="10.0" height="16.7" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="407.1" y="738.7" width="10.0" height="15.3" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="428.6" y="738.7" width="10.0" height="15.3" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="450.0" y="742.3" width="10.0" height="11.7" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="471.4" y="742.3" width="10.0" height="11.7" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="492.9" y="735.7" width="10.0" height="18.3" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="514.3" y="714.0" width="10.0" height="40.0" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<line x1="80.0" y1="743.5" x2="530.0" y2="743.5" stroke="#64748b" stroke-width="0.90" fill="none" stroke-dasharray="4,3"/>
+<line x1="508.6" y1="514.0" x2="508.6" y2="754.0" stroke="#dc2626" stroke-width="1.05" fill="none" stroke-dasharray="3,3"/>
+<polygon points="515.5,517.0 523.1,517.0 519.3,523.5" fill="#dc2626"/>
+<rect x="80.0" y="530.0" width="450.0" height="178.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<rect x="80.0" y="712.0" width="450.0" height="42.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<text x="80.0" y="767.0" class="t-axis" text-anchor="start">2024-08-27</text>
+<text x="530.0" y="767.0" class="t-axis" text-anchor="end">2024-09-26</text>
+<rect x="568.0" y="440.0" width="520.0" height="340.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="10.0"/>
+<text x="582.0" y="463.0" class="t-panel" text-anchor="start">L4 标准放量阳线</text>
+<text x="1074.0" y="463.0" class="t-panel-meta" text-anchor="end">35.6% · n=984</text>
+<text x="582.0" y="479.0" class="t-panel-meta" text-anchor="start">代表：金博股份 sh688598 · 2025-08-19</text>
+<text x="582.0" y="494.0" class="t-metric" text-anchor="start">涨幅 +5.0% · 量比 2.23 · 突破 +2.1%</text>
+<text x="582.0" y="508.0" class="t-metric" text-anchor="start">跳空 +0.0% · 20日最高 +37.6%</text>
+<rect x="624.0" y="514.0" width="428.6" height="240.0" fill="#f5f3ff" stroke="none" stroke-width="1.00"/>
+<text x="838.3" y="525.5" class="t-stage-p" text-anchor="middle">P 蓄力</text>
+<rect x="1052.6" y="514.0" width="21.4" height="240.0" fill="#fef2f2" stroke="none" stroke-width="1.00"/>
+<line x1="624.0" y1="539.5" x2="1074.0" y2="539.5" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="618.0" y="542.5" class="t-axis" text-anchor="end">28.57</text>
+<line x1="624.0" y1="619.0" x2="1074.0" y2="619.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="618.0" y="622.0" class="t-axis" text-anchor="end">26.85</text>
+<line x1="624.0" y1="698.5" x2="1074.0" y2="698.5" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="618.0" y="701.5" class="t-axis" text-anchor="end">25.13</text>
+<line x1="624.0" y1="579.3" x2="1074.0" y2="579.3" stroke="#94a3b8" stroke-width="0.90" fill="none" stroke-dasharray="4,3"/>
+<line x1="634.7" y1="612.1" x2="634.7" y2="643.9" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="630.2" y="633.8" width="9.0" height="1.4" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="656.1" y1="626.9" x2="656.1" y2="657.8" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="651.6" y="629.2" width="9.0" height="24.9" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="677.6" y1="614.4" x2="677.6" y2="658.3" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="673.1" y="616.7" width="9.0" height="41.1" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="699.0" y1="599.6" x2="699.0" y2="623.2" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="694.5" y="609.8" width="9.0" height="12.9" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="720.4" y1="590.8" x2="720.4" y2="620.4" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="715.9" y="601.4" width="9.0" height="5.1" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="741.9" y1="581.6" x2="741.9" y2="608.8" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="737.4" y="582.5" width="9.0" height="20.3" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="763.3" y1="579.3" x2="763.3" y2="625.9" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="758.8" y="581.1" width="9.0" height="23.6" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="784.7" y1="587.6" x2="784.7" y2="642.6" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="780.2" y="607.9" width="9.0" height="27.3" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="806.1" y1="611.1" x2="806.1" y2="636.1" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="801.6" y="615.3" width="9.0" height="19.4" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="827.6" y1="603.8" x2="827.6" y2="642.6" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="823.1" y="609.8" width="9.0" height="15.2" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="849.0" y1="602.4" x2="849.0" y2="622.7" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="844.5" y="603.3" width="9.0" height="16.2" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="870.4" y1="604.2" x2="870.4" y2="629.6" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="865.9" y="609.3" width="9.0" height="10.2" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="891.9" y1="601.9" x2="891.9" y2="643.0" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="887.4" y="605.1" width="9.0" height="27.7" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="913.3" y1="632.9" x2="913.3" y2="659.7" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="908.8" y="632.9" width="9.0" height="24.0" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="934.7" y1="620.4" x2="934.7" y2="654.1" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="930.2" y="621.3" width="9.0" height="32.3" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="956.1" y1="621.3" x2="956.1" y2="646.7" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="951.6" y="627.3" width="9.0" height="4.6" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="977.6" y1="613.5" x2="977.6" y2="642.6" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="973.1" y="630.5" width="9.0" height="1.0" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="999.0" y1="626.4" x2="999.0" y2="698.5" stroke="#16a34a" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="994.5" y="626.9" width="9.0" height="70.7" fill="#16a34a" stroke="#16a34a" stroke-width="0.35" opacity="0.90"/>
+<line x1="1020.4" y1="640.3" x2="1020.4" y2="697.1" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="1015.9" y="643.5" width="9.0" height="53.1" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="1041.9" y1="593.6" x2="1041.9" y2="649.0" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="1037.4" y="613.9" width="9.0" height="23.1" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<line x1="1063.3" y1="539.5" x2="1063.3" y2="619.9" stroke="#dc2626" stroke-width="0.85" fill="none" opacity="0.95"/>
+<rect x="1058.8" y="552.0" width="9.0" height="61.4" fill="#dc2626" stroke="#dc2626" stroke-width="0.35" opacity="0.90"/>
+<rect x="629.7" y="737.4" width="10.0" height="16.6" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="651.1" y="737.2" width="10.0" height="16.8" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="672.6" y="734.6" width="10.0" height="19.4" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="694.0" y="733.3" width="10.0" height="20.7" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="715.4" y="738.1" width="10.0" height="15.9" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="736.9" y="735.6" width="10.0" height="18.4" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="758.3" y="736.3" width="10.0" height="17.7" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="779.7" y="733.6" width="10.0" height="20.4" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="801.1" y="738.3" width="10.0" height="15.7" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="822.6" y="742.7" width="10.0" height="11.3" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="844.0" y="743.3" width="10.0" height="10.7" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="865.4" y="742.4" width="10.0" height="11.6" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="886.9" y="737.9" width="10.0" height="16.1" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="908.3" y="738.6" width="10.0" height="15.4" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="929.7" y="737.5" width="10.0" height="16.5" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="951.1" y="740.4" width="10.0" height="13.6" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="972.6" y="739.3" width="10.0" height="14.7" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="994.0" y="726.6" width="10.0" height="27.4" fill="#16a34a" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1015.4" y="729.2" width="10.0" height="24.8" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1036.9" y="719.8" width="10.0" height="34.2" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1058.3" y="714.0" width="10.0" height="40.0" fill="#dc2626" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<line x1="624.0" y1="736.1" x2="1074.0" y2="736.1" stroke="#64748b" stroke-width="0.90" fill="none" stroke-dasharray="4,3"/>
+<line x1="1052.6" y1="514.0" x2="1052.6" y2="754.0" stroke="#dc2626" stroke-width="1.05" fill="none" stroke-dasharray="3,3"/>
+<polygon points="1059.5,517.0 1067.1,517.0 1063.3,523.5" fill="#dc2626"/>
+<rect x="624.0" y="530.0" width="450.0" height="178.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<rect x="624.0" y="712.0" width="450.0" height="42.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<text x="624.0" y="767.0" class="t-axis" text-anchor="start">2025-07-22</text>
+<text x="1074.0" y="767.0" class="t-axis" text-anchor="end">2025-08-19</text>
+<text x="556.0" y="804.0" class="t-legend" text-anchor="middle">图例：灰色虚线（价格）=启动前 60 日高；灰色虚线（量）=前 20 日均量；红色虚线/三角=启动日；红涨绿跌。</text>
+</svg>
