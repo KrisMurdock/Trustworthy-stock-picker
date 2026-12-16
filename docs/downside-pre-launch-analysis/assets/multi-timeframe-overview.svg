@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1244" viewBox="0 0 1540 1244">
-<title>启动下跌多周期趋势变化：日线 → 60m → 30m → 5m</title>
+<title>下跌前启动多周期趋势变化：日线 → 60m → 30m → 5m</title>
 <desc>以 M9 标准高位平台破位型代表样本为例，展示日线、60 分钟、30 分钟和 5 分钟四个周期的趋势变化与放量下破时点。</desc>
 <style>
   text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
@@ -35,7 +35,7 @@
   .t-side-kpi { font-size: 10px; fill: #475569; }
   .t-side-kpi-v { font-size: 10px; font-weight: 700; fill: #0f172a; }
 </style>
-<text x="770.0" y="32.0" class="t-title" text-anchor="middle">启动下跌多周期趋势变化：日线 → 60m → 30m → 5m</text>
+<text x="770.0" y="32.0" class="t-title" text-anchor="middle">下跌前启动多周期趋势变化：日线 → 60m → 30m → 5m</text>
 <text x="770.0" y="54.0" class="t-sub" text-anchor="middle">示例：M9 标准高位平台破位型 · 峨眉山Ａ sz000888 · 破位日 2026-05-06 · 分钟线为真实 BaoStock 5 分钟并按日线收盘校准</text>
 <rect x="24.0" y="76.0" width="1104.0" height="264.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="10.0"/>
 <text x="38.0" y="95.0" class="t-panel" text-anchor="start">① 日线：定方向（A 派发 → W 反抽 → P 下压 → L 破位）</text>
@@ -1622,6 +1622,6 @@
 <text x="1168.0" y="1056.0" class="t-side-body" text-anchor="start">A 60日 / W 10日 / P 17日 / L 1日</text>
 <text x="1168.0" y="1072.0" class="t-side-body" text-anchor="start">样本链：A1·W6·P6·L4</text>
 <text x="1168.0" y="1088.0" class="t-side-body" text-anchor="start">类别样本量 n=120 · 17.8%</text>
-<text x="1168.0" y="1104.0" class="t-side-body" text-anchor="start">全样本 673 个启动下跌事件 · 日线截止 2026-10-30</text>
+<text x="1168.0" y="1104.0" class="t-side-body" text-anchor="start">全样本 673 个下跌前启动事件 · 日线截止 2026-10-30</text>
 <text x="770.0" y="1222.0" class="t-legend" text-anchor="middle">图例：蓝底=A；橙底=W；紫底=P；红底=L；浅绿=破位后；灰虚线=前60日低；橙线=MA20；蓝线=MA40/MA48；蓝点=首次跌破60日低；红三角/虚线=破位日；下方红绿柱=成交量。</text>
 </svg>

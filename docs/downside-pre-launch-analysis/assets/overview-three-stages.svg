@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1044" height="480" viewBox="0 0 1044 480">
-<title>启动下跌三阶段量价结构总览</title>
+<title>下跌前启动三阶段量价结构总览</title>
 <desc>高位派发、反抽、下压破位三阶段的量价指标与九类复合结构总览。</desc>
 <style>
   text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
@@ -26,8 +26,8 @@
 </style>
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/></marker></defs>
 <rect x="0.0" y="0.0" width="1044.0" height="480.0" fill="#ffffff" stroke="none" stroke-width="1.00"/>
-<text x="522.0" y="32.0" class="t-title" text-anchor="middle">启动下跌三阶段量价结构总览</text>
-<text x="522.0" y="52.0" class="t-sub" text-anchor="middle">673 个启动下跌事件 · 627 只股票 · 全样本中位数 · 2024-07 至 2026-09</text>
+<text x="522.0" y="32.0" class="t-title" text-anchor="middle">下跌前启动三阶段量价结构总览</text>
+<text x="522.0" y="52.0" class="t-sub" text-anchor="middle">673 个下跌前启动事件 · 627 只股票 · 全样本中位数 · 2024-07 至 2026-09</text>
 <rect x="24.0" y="86.0" width="270.0" height="100.0" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.40" rx="8.0"/>
 <text x="159.0" y="110.0" class="t-box-a-title" text-anchor="middle">① 高位派发 A · 60 日</text>
 <text x="159.0" y="129.0" class="t-box-a" text-anchor="middle">涨跌 -7.3% · 振幅 31.4%</text>
@@ -80,5 +80,5 @@
 <rect x="692.0" y="368.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
 <text x="848.0" y="388.0" class="t-node" text-anchor="middle">M9 标准高位平台破位型 · 17.8%</text>
 <text x="848.0" y="404.0" class="t-node-sub" text-anchor="middle">高位平台 → 缩量浅反抽 → 温和下压 → 破位</text>
-<text x="522.0" y="460.0" class="t-legend" text-anchor="middle">数据口径：事后确认的启动下跌事件；阶段切分与阈值见报告正文。仅用于结构研究，不构成交易建议。</text>
+<text x="522.0" y="460.0" class="t-legend" text-anchor="middle">数据口径：事后确认的下跌前启动事件；阶段切分与阈值见报告正文。仅用于结构研究，不构成交易建议。</text>
 </svg>

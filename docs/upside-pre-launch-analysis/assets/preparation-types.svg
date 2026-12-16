@@ -26,7 +26,7 @@
 </style>
 <rect x="0.0" y="0.0" width="1234.0" height="768.0" fill="#ffffff" stroke="none" stroke-width="1.00"/>
 <text x="617.0" y="32.0" class="t-title" text-anchor="middle">蓄力 P：六类量价形态与真实样本</text>
-<text x="617.0" y="52.0" class="t-sub" text-anchor="middle">全样本 2,764 个启动事件；每类取中位特征附近的真实样本 · 日线前复权</text>
+<text x="617.0" y="52.0" class="t-sub" text-anchor="middle">全样本 2,764 个上涨前启动事件；每类取中位特征附近的真实样本 · 日线前复权</text>
 <rect x="24.0" y="76.0" width="382.0" height="310.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="10.0"/>
 <text x="38.0" y="99.0" class="t-panel" text-anchor="start">P1 V型急启动</text>
 <text x="392.0" y="99.0" class="t-panel-meta" text-anchor="end">16.3% · n=450</text>

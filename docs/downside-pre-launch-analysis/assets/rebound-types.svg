@@ -26,7 +26,7 @@
 </style>
 <rect x="0.0" y="0.0" width="1636.0" height="768.0" fill="#ffffff" stroke="none" stroke-width="1.00"/>
 <text x="818.0" y="32.0" class="t-title" text-anchor="middle">反抽 W：七类量价形态与真实样本</text>
-<text x="818.0" y="52.0" class="t-sub" text-anchor="middle">全样本 673 个启动下跌事件；每类取中位特征附近的真实样本 · 日线前复权</text>
+<text x="818.0" y="52.0" class="t-sub" text-anchor="middle">全样本 673 个下跌前启动事件；每类取中位特征附近的真实样本 · 日线前复权</text>
 <rect x="24.0" y="76.0" width="382.0" height="310.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="10.0"/>
 <text x="38.0" y="99.0" class="t-panel" text-anchor="start">W1a 放量假突破诱多</text>
 <text x="392.0" y="99.0" class="t-panel-meta" text-anchor="end">6.7% · n=45</text>
