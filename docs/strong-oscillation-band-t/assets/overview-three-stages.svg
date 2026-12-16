@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="564" viewBox="0 0 1100 564">
+<title>强周期震荡波段 T 三阶段量价结构总览</title>
+<desc>支撑确认、推进与高位兑现三阶段的量价指标和九类强震荡结构总览。</desc>
+<style>
+  text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  .t-title { font-size: 16px; font-weight: 600; fill: #1e293b; }
+  .t-sub { font-size: 11px; fill: #64748b; }
+  .t-panel { font-size: 12px; font-weight: 600; fill: #1e293b; }
+  .t-panel-meta { font-size: 10px; fill: #64748b; }
+  .t-metric { font-size: 10px; fill: #475569; }
+  .t-axis { font-size: 9px; fill: #94a3b8; }
+  .t-legend { font-size: 10px; fill: #64748b; }
+  .t-stage-s { font-size: 9.5px; font-weight: 600; fill: #1e40af; }
+  .t-stage-p { font-size: 9.5px; font-weight: 600; fill: #6b21a8; }
+  .t-stage-r { font-size: 9.5px; font-weight: 600; fill: #b45309; }
+  .t-stage-post { font-size: 9.5px; font-weight: 600; fill: #15803d; }
+  .t-box-s-title { font-size: 12px; font-weight: 600; fill: #1e40af; }
+  .t-box-p-title { font-size: 12px; font-weight: 600; fill: #6b21a8; }
+  .t-box-r-title { font-size: 12px; font-weight: 600; fill: #b45309; }
+  .t-box-s { font-size: 10px; fill: #1e40af; }
+  .t-box-p { font-size: 10px; fill: #6b21a8; }
+  .t-box-r { font-size: 10px; fill: #b45309; }
+  .t-node { font-size: 11px; font-weight: 600; fill: #1e293b; }
+  .t-node-sub { font-size: 9.5px; fill: #64748b; }
+  .t-yes { font-size: 10px; font-weight: 600; fill: #166534; }
+  .t-no { font-size: 10px; fill: #64748b; }
+</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/></marker></defs>
+<rect x="0.0" y="0.0" width="1100.0" height="564.0" fill="#ffffff" stroke="none" stroke-width="1.00"/>
+<text x="550.0" y="32.0" class="t-title" text-anchor="middle">强周期震荡波段 T 三阶段量价结构总览</text>
+<text x="550.0" y="52.0" class="t-sub" text-anchor="middle">3,761 个历史波段腿 · 2,415 只股票 · 全样本中位数 · 2024-05 至 2026-10</text>
+<rect x="24.0" y="82.0" width="332.0" height="118.0" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.40" rx="8.0"/>
+<text x="190.0" y="107.0" class="t-box-s-title" text-anchor="middle">① 支撑确认 S</text>
+<text x="190.0" y="125.0" class="t-box-s" text-anchor="middle">前 20%（中位 3 日）</text>
+<text x="190.0" y="143.0" class="t-box-s" text-anchor="middle">涨幅 +0.7% · 振幅 8.3%</text>
+<text x="190.0" y="161.0" class="t-box-s" text-anchor="middle">均量/基准 0.85</text>
+<text x="190.0" y="179.0" class="t-box-s" text-anchor="middle">S1～S6 六类支撑形态</text>
+<rect x="384.0" y="82.0" width="332.0" height="118.0" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.40" rx="8.0"/>
+<text x="550.0" y="107.0" class="t-box-p-title" text-anchor="middle">② 推进 P</text>
+<text x="550.0" y="125.0" class="t-box-p" text-anchor="middle">中间 60%（中位 11 日）</text>
+<text x="550.0" y="143.0" class="t-box-p" text-anchor="middle">涨幅 +9.0% · 振幅 15.2%</text>
+<text x="550.0" y="161.0" class="t-box-p" text-anchor="middle">均量/基准 1.01</text>
+<text x="550.0" y="179.0" class="t-box-p" text-anchor="middle">P1～P6 六类推进形态</text>
+<rect x="744.0" y="82.0" width="332.0" height="118.0" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.40" rx="8.0"/>
+<text x="910.0" y="107.0" class="t-box-r-title" text-anchor="middle">③ 高位兑现 R</text>
+<text x="910.0" y="125.0" class="t-box-r" text-anchor="middle">后 20%（中位 3 日）</text>
+<text x="910.0" y="143.0" class="t-box-r" text-anchor="middle">涨幅 +8.2% · 振幅 12.9%</text>
+<text x="910.0" y="161.0" class="t-box-r" text-anchor="middle">均量/基准 1.84（放量）</text>
+<text x="910.0" y="179.0" class="t-box-r" text-anchor="middle">R1～R6 六类兑现形态</text>
+<path d="M360.0,141.0 L378.0,141.0" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M720.0,141.0 L738.0,141.0" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="24.0" y="214.0" width="1052.0" height="36.0" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.10" rx="10.0" stroke-dasharray="6,4"/>
+<text x="550.0" y="237.0" class="t-legend" text-anchor="middle">周期循环：R 段上沿兑现后，价格回落至下沿并进入下一轮 S → P → R；高点后 5 日最大回落中位 -10.5%。</text>
+<rect x="24.0" y="266.0" width="1052.0" height="244.0" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.10" rx="10.0" stroke-dasharray="6,4"/>
+<text x="40.0" y="286.0" class="t-legend" text-anchor="start">九类强震荡结构（按主导几何特征归纳）</text>
+<rect x="40.0" y="298.0" width="330.0" height="54.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="205.0" y="319.0" class="t-node" text-anchor="middle">B1 标准水平箱体型 · 20.8%</text>
+<text x="205.0" y="337.0" class="t-node-sub" text-anchor="middle">水平上下沿反复有效，最常见的基础箱体</text>
+<rect x="384.0" y="298.0" width="330.0" height="54.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="549.0" y="319.0" class="t-node" text-anchor="middle">B2 上升通道回踩型 · 10.2%</text>
+<text x="549.0" y="337.0" class="t-node-sub" text-anchor="middle">高低点同步抬升，回踩下轨低吸</text>
+<rect x="728.0" y="298.0" width="330.0" height="54.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="893.0" y="319.0" class="t-node" text-anchor="middle">B3 下降通道反抽型 · 21.0%</text>
+<text x="893.0" y="337.0" class="t-node-sub" text-anchor="middle">高低点同步下移，反抽上轨高抛</text>
+<rect x="40.0" y="362.0" width="330.0" height="54.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="205.0" y="383.0" class="t-node" text-anchor="middle">B4 宽幅 V 型急震型 · 3.2%</text>
+<text x="205.0" y="401.0" class="t-node-sub" text-anchor="middle">振幅大、节奏快，止损需更严格</text>
+<rect x="384.0" y="362.0" width="330.0" height="54.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="549.0" y="383.0" class="t-node" text-anchor="middle">B5 收缩三角收敛型 · 10.6%</text>
+<text x="549.0" y="401.0" class="t-node-sub" text-anchor="middle">高低点收敛，等待方向选择与放量</text>
+<rect x="728.0" y="362.0" width="330.0" height="54.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="893.0" y="383.0" class="t-node" text-anchor="middle">B6 扩张喇叭发散型 · 6.5%</text>
+<text x="893.0" y="401.0" class="t-node-sub" text-anchor="middle">振幅扩张，追高风险大，只做边界</text>
+<rect x="40.0" y="426.0" width="330.0" height="54.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="205.0" y="447.0" class="t-node" text-anchor="middle">B7 台阶式箱体迁移型 · 3.0%</text>
+<text x="205.0" y="465.0" class="t-node-sub" text-anchor="middle">箱体中心台阶式迁移，重心中枢判断</text>
+<rect x="384.0" y="426.0" width="330.0" height="54.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="549.0" y="447.0" class="t-node" text-anchor="middle">B8 双底双顶重试型 · 23.4%</text>
+<text x="549.0" y="465.0" class="t-node-sub" text-anchor="middle">双底双顶反复测试，边界最可靠</text>
+<rect x="728.0" y="426.0" width="330.0" height="54.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="893.0" y="447.0" class="t-node" text-anchor="middle">B9 高换手快节奏型 · 1.3%</text>
+<text x="893.0" y="465.0" class="t-node-sub" text-anchor="middle">高换手、短周期，适合快进快出</text>
+<text x="550.0" y="542.0" class="t-legend" text-anchor="middle">数据口径：全市场前复权日线 · 120 日强震荡窗口 · 事后结构分类，不构成交易建议。</text>
+</svg>

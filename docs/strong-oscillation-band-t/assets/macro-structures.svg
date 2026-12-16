@@ -1,0 +1,604 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1592" height="1132" viewBox="0 0 1592 1132">
+<title>强震荡九类结构：真实样本的三阶段量价路径</title>
+<desc>B1 至 B9 九类强震荡结构的代表样本，展示支撑确认、推进与高位兑现阶段的价格和成交量路径。</desc>
+<style>
+  text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  .t-title { font-size: 16px; font-weight: 600; fill: #1e293b; }
+  .t-sub { font-size: 11px; fill: #64748b; }
+  .t-panel { font-size: 12px; font-weight: 600; fill: #1e293b; }
+  .t-panel-meta { font-size: 10px; fill: #64748b; }
+  .t-metric { font-size: 10px; fill: #475569; }
+  .t-axis { font-size: 9px; fill: #94a3b8; }
+  .t-legend { font-size: 10px; fill: #64748b; }
+  .t-stage-s { font-size: 9.5px; font-weight: 600; fill: #1e40af; }
+  .t-stage-p { font-size: 9.5px; font-weight: 600; fill: #6b21a8; }
+  .t-stage-r { font-size: 9.5px; font-weight: 600; fill: #b45309; }
+  .t-stage-post { font-size: 9.5px; font-weight: 600; fill: #15803d; }
+  .t-box-s-title { font-size: 12px; font-weight: 600; fill: #1e40af; }
+  .t-box-p-title { font-size: 12px; font-weight: 600; fill: #6b21a8; }
+  .t-box-r-title { font-size: 12px; font-weight: 600; fill: #b45309; }
+  .t-box-s { font-size: 10px; fill: #1e40af; }
+  .t-box-p { font-size: 10px; fill: #6b21a8; }
+  .t-box-r { font-size: 10px; fill: #b45309; }
+  .t-node { font-size: 11px; font-weight: 600; fill: #1e293b; }
+  .t-node-sub { font-size: 9.5px; fill: #64748b; }
+  .t-yes { font-size: 10px; font-weight: 600; fill: #166534; }
+  .t-no { font-size: 10px; fill: #64748b; }
+</style>
+<rect x="0.0" y="0.0" width="1592.0" height="1132.0" fill="#ffffff" stroke="none" stroke-width="1.00"/>
+<text x="796.0" y="32.0" class="t-title" text-anchor="middle">强震荡九类结构：真实样本的三阶段量价路径</text>
+<text x="796.0" y="54.0" class="t-sub" text-anchor="middle">全样本 3,761 个历史波段腿；每类取中位特征附近的代表样本 · 日线前复权 · 下方红绿柱为成交量</text>
+<rect x="24.0" y="78.0" width="500.0" height="320.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="10.0"/>
+<text x="38.0" y="100.0" class="t-panel" text-anchor="start">B1 标准水平箱体型</text>
+<text x="510.0" y="100.0" class="t-panel-meta" text-anchor="end">20.8% · n=783</text>
+<text x="38.0" y="116.0" class="t-panel-meta" text-anchor="start">代表：兆新股份 sz002256 · 2026-07-17 → 2026-08-11</text>
+<text x="38.0" y="130.0" class="t-panel-meta" text-anchor="start">样本链：S6 · P4 · R6 · 全腿 17日 +27.7%</text>
+<text x="38.0" y="144.0" class="t-metric" text-anchor="start">类中位：振幅 19.3% · 周期 23日 · 量/基准 1.19 · 回撤 -4.1%</text>
+<rect x="80.0" y="158.0" width="134.4" height="214.0" fill="#f8fafc" stroke="none" stroke-width="1.00"/>
+<rect x="214.4" y="158.0" width="40.3" height="214.0" fill="#eff6ff" stroke="none" stroke-width="1.00"/>
+<text x="234.5" y="169.5" class="t-stage-s" text-anchor="middle">S</text>
+<rect x="254.7" y="158.0" width="161.2" height="214.0" fill="#f5f3ff" stroke="none" stroke-width="1.00"/>
+<text x="335.3" y="169.5" class="t-stage-p" text-anchor="middle">P</text>
+<rect x="415.9" y="158.0" width="40.3" height="214.0" fill="#fff7ed" stroke="none" stroke-width="1.00"/>
+<text x="436.1" y="169.5" class="t-stage-r" text-anchor="middle">R</text>
+<rect x="456.2" y="158.0" width="53.8" height="214.0" fill="#f0fdf4" stroke="none" stroke-width="1.00"/>
+<text x="483.1" y="169.5" class="t-stage-post" text-anchor="middle">后</text>
+<line x1="80.0" y1="184.0" x2="510.0" y2="184.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="74.0" y="187.0" class="t-axis" text-anchor="end">3.97</text>
+<line x1="80.0" y1="251.0" x2="510.0" y2="251.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="74.0" y="254.0" class="t-axis" text-anchor="end">3.44</text>
+<line x1="80.0" y1="318.0" x2="510.0" y2="318.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="74.0" y="321.0" class="t-axis" text-anchor="end">2.90</text>
+<line x1="80.0" y1="282.9" x2="510.0" y2="282.9" stroke="#94a3b8" stroke-width="0.95" fill="none" stroke-dasharray="4,3"/>
+<rect x="83.0" y="270.9" width="28.4" height="11.0" fill="#ffffff" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.86"/>
+<text x="85.0" y="279.4" class="t-axis" text-anchor="start">前带下沿</text>
+<polyline points="86.7,240.4 100.2,235.4 113.6,241.6 127.0,257.9 140.5,262.9 153.9,250.4 167.3,275.4 180.8,272.9 194.2,276.7 207.7,276.7 221.1,291.7 234.5,286.7 248.0,289.2 261.4,280.4 274.8,256.6 288.3,284.2 301.7,270.4 315.2,272.9 328.6,265.4 342.0,279.2 355.5,270.4 368.9,257.9 382.3,254.1 395.8,251.6 409.2,257.9 422.7,257.9 436.1,229.1 449.5,184.0 463.0,199.1 476.4,215.3 489.8,230.3 503.3,236.6" fill="none" stroke="#1e293b" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="82.6" y="359.4" width="8.3" height="12.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="96.0" y="354.4" width="8.3" height="17.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="109.4" y="358.3" width="8.3" height="13.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="122.9" y="359.0" width="8.3" height="13.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="136.3" y="360.1" width="8.3" height="11.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="149.7" y="352.2" width="8.3" height="19.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="163.2" y="358.5" width="8.3" height="13.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="176.6" y="362.8" width="8.3" height="9.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="190.1" y="358.1" width="8.3" height="13.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="203.5" y="359.5" width="8.3" height="12.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="216.9" y="356.4" width="8.3" height="15.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="230.4" y="356.1" width="8.3" height="15.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="243.8" y="352.6" width="8.3" height="19.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="257.2" y="347.2" width="8.3" height="24.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="270.7" y="340.7" width="8.3" height="31.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="284.1" y="351.9" width="8.3" height="20.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="297.6" y="356.6" width="8.3" height="15.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="311.0" y="358.1" width="8.3" height="13.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="324.4" y="355.2" width="8.3" height="16.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="337.9" y="357.1" width="8.3" height="14.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="351.3" y="360.0" width="8.3" height="12.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="364.7" y="359.3" width="8.3" height="12.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="378.2" y="357.6" width="8.3" height="14.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="391.6" y="360.0" width="8.3" height="12.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="405.1" y="361.5" width="8.3" height="10.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="418.5" y="362.6" width="8.3" height="9.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="431.9" y="339.9" width="8.3" height="32.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="445.4" y="351.0" width="8.3" height="21.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="458.8" y="332.0" width="8.3" height="40.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="472.2" y="348.0" width="8.3" height="24.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="485.7" y="351.1" width="8.3" height="20.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="499.1" y="355.9" width="8.3" height="16.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<line x1="80.0" y1="351.7" x2="510.0" y2="351.7" stroke="#64748b" stroke-width="0.90" fill="none" stroke-dasharray="4,3"/>
+<circle cx="221.1" cy="291.7" r="2.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="449.5" cy="184.0" r="2.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="80.0" y="176.0" width="430.0" height="150.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<rect x="80.0" y="330.0" width="430.0" height="42.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<text x="80.0" y="385.0" class="t-axis" text-anchor="start">2026-07-03</text>
+<text x="510.0" y="385.0" class="t-axis" text-anchor="end">2026-08-17</text>
+<rect x="546.0" y="78.0" width="500.0" height="320.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="10.0"/>
+<text x="560.0" y="100.0" class="t-panel" text-anchor="start">B2 上升通道回踩型</text>
+<text x="1032.0" y="100.0" class="t-panel-meta" text-anchor="end">10.2% · n=383</text>
+<text x="560.0" y="116.0" class="t-panel-meta" text-anchor="start">代表：星云股份 sz300648 · 2026-04-28 → 2026-05-25</text>
+<text x="560.0" y="130.0" class="t-panel-meta" text-anchor="start">样本链：S4 · P6 · R2 · 全腿 16日 +17.6%</text>
+<text x="560.0" y="144.0" class="t-metric" text-anchor="start">类中位：振幅 18.6% · 周期 23日 · 量/基准 1.04 · 回撤 -4.5%</text>
+<rect x="602.0" y="158.0" width="138.7" height="214.0" fill="#f8fafc" stroke="none" stroke-width="1.00"/>
+<rect x="740.7" y="158.0" width="41.6" height="214.0" fill="#eff6ff" stroke="none" stroke-width="1.00"/>
+<text x="761.5" y="169.5" class="t-stage-s" text-anchor="middle">S</text>
+<rect x="782.3" y="158.0" width="152.6" height="214.0" fill="#f5f3ff" stroke="none" stroke-width="1.00"/>
+<text x="858.6" y="169.5" class="t-stage-p" text-anchor="middle">P</text>
+<rect x="934.9" y="158.0" width="41.6" height="214.0" fill="#fff7ed" stroke="none" stroke-width="1.00"/>
+<text x="955.7" y="169.5" class="t-stage-r" text-anchor="middle">R</text>
+<rect x="976.5" y="158.0" width="55.5" height="214.0" fill="#f0fdf4" stroke="none" stroke-width="1.00"/>
+<text x="1004.3" y="169.5" class="t-stage-post" text-anchor="middle">后</text>
+<line x1="602.0" y1="244.3" x2="1032.0" y2="244.3" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="596.0" y="247.3" class="t-axis" text-anchor="end">56.90</text>
+<line x1="602.0" y1="281.2" x2="1032.0" y2="281.2" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="596.0" y="284.2" class="t-axis" text-anchor="end">51.95</text>
+<line x1="602.0" y1="318.0" x2="1032.0" y2="318.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="596.0" y="321.0" class="t-axis" text-anchor="end">47.01</text>
+<line x1="602.0" y1="311.3" x2="1032.0" y2="311.3" stroke="#94a3b8" stroke-width="0.95" fill="none" stroke-dasharray="4,3"/>
+<rect x="605.0" y="299.3" width="28.4" height="11.0" fill="#ffffff" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.86"/>
+<text x="607.0" y="307.8" class="t-axis" text-anchor="start">前带下沿</text>
+<line x1="602.0" y1="184.0" x2="1032.0" y2="184.0" stroke="#94a3b8" stroke-width="0.95" fill="none" stroke-dasharray="4,3"/>
+<rect x="605.0" y="178.0" width="28.4" height="11.0" fill="#ffffff" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.86"/>
+<text x="607.0" y="186.5" class="t-axis" text-anchor="start">前带上沿</text>
+<polyline points="608.9,282.2 622.8,289.0 636.7,268.6 650.5,276.3 664.4,282.4 678.3,283.9 692.2,282.4 706.0,292.4 719.9,294.9 733.8,300.9 747.6,311.3 761.5,301.1 775.4,299.7 789.3,297.3 803.1,290.1 817.0,293.6 830.9,292.5 844.7,302.0 858.6,307.0 872.5,300.8 886.4,285.1 900.2,284.8 914.1,276.9 928.0,275.9 941.8,280.8 955.7,255.4 969.6,248.4 983.5,263.0 997.3,262.6 1011.2,268.8 1025.1,290.0" fill="none" stroke="#1e293b" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="604.6" y="354.5" width="8.6" height="17.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="618.5" y="358.2" width="8.6" height="13.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="632.4" y="340.2" width="8.6" height="31.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="646.2" y="354.4" width="8.6" height="17.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="660.1" y="357.0" width="8.6" height="15.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="674.0" y="358.6" width="8.6" height="13.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="687.9" y="358.7" width="8.6" height="13.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="701.7" y="351.8" width="8.6" height="20.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="715.6" y="361.1" width="8.6" height="10.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="729.5" y="349.9" width="8.6" height="22.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="743.3" y="352.2" width="8.6" height="19.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="757.2" y="357.0" width="8.6" height="15.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="771.1" y="361.7" width="8.6" height="10.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="785.0" y="358.1" width="8.6" height="13.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="798.8" y="357.1" width="8.6" height="14.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="812.7" y="359.5" width="8.6" height="12.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="826.6" y="356.0" width="8.6" height="16.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="840.4" y="357.1" width="8.6" height="14.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="854.3" y="350.9" width="8.6" height="21.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="868.2" y="332.0" width="8.6" height="40.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="882.1" y="344.1" width="8.6" height="27.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="895.9" y="348.7" width="8.6" height="23.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="909.8" y="345.3" width="8.6" height="26.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="923.7" y="349.1" width="8.6" height="22.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="937.5" y="336.6" width="8.6" height="35.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="951.4" y="335.6" width="8.6" height="36.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="965.3" y="341.7" width="8.6" height="30.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="979.2" y="349.8" width="8.6" height="22.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="993.0" y="350.5" width="8.6" height="21.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1006.9" y="357.3" width="8.6" height="14.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1020.8" y="347.7" width="8.6" height="24.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<line x1="602.0" y1="348.3" x2="1032.0" y2="348.3" stroke="#64748b" stroke-width="0.90" fill="none" stroke-dasharray="4,3"/>
+<circle cx="747.6" cy="311.3" r="2.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="969.6" cy="248.4" r="2.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="602.0" y="176.0" width="430.0" height="150.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<rect x="602.0" y="330.0" width="430.0" height="42.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<text x="602.0" y="385.0" class="t-axis" text-anchor="start">2026-04-14</text>
+<text x="1032.0" y="385.0" class="t-axis" text-anchor="end">2026-05-29</text>
+<rect x="1068.0" y="78.0" width="500.0" height="320.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="10.0"/>
+<text x="1082.0" y="100.0" class="t-panel" text-anchor="start">B3 下降通道反抽型</text>
+<text x="1554.0" y="100.0" class="t-panel-meta" text-anchor="end">21.0% · n=788</text>
+<text x="1082.0" y="116.0" class="t-panel-meta" text-anchor="start">代表：北化股份 sz002246 · 2026-07-17 → 2026-08-11</text>
+<text x="1082.0" y="130.0" class="t-panel-meta" text-anchor="start">样本链：S6 · P6 · R6 · 全腿 17日 +28.8%</text>
+<text x="1082.0" y="144.0" class="t-metric" text-anchor="start">类中位：振幅 19.1% · 周期 26日 · 量/基准 1.30 · 回撤 -4.2%</text>
+<rect x="1124.0" y="158.0" width="134.4" height="214.0" fill="#f8fafc" stroke="none" stroke-width="1.00"/>
+<rect x="1258.4" y="158.0" width="40.3" height="214.0" fill="#eff6ff" stroke="none" stroke-width="1.00"/>
+<text x="1278.5" y="169.5" class="t-stage-s" text-anchor="middle">S</text>
+<rect x="1298.7" y="158.0" width="161.2" height="214.0" fill="#f5f3ff" stroke="none" stroke-width="1.00"/>
+<text x="1379.3" y="169.5" class="t-stage-p" text-anchor="middle">P</text>
+<rect x="1459.9" y="158.0" width="40.3" height="214.0" fill="#fff7ed" stroke="none" stroke-width="1.00"/>
+<text x="1480.1" y="169.5" class="t-stage-r" text-anchor="middle">R</text>
+<rect x="1500.2" y="158.0" width="53.8" height="214.0" fill="#f0fdf4" stroke="none" stroke-width="1.00"/>
+<text x="1527.1" y="169.5" class="t-stage-post" text-anchor="middle">后</text>
+<line x1="1124.0" y1="248.9" x2="1554.0" y2="248.9" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="1118.0" y="251.9" class="t-axis" text-anchor="end">22.57</text>
+<line x1="1124.0" y1="283.5" x2="1554.0" y2="283.5" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="1118.0" y="286.5" class="t-axis" text-anchor="end">19.81</text>
+<line x1="1124.0" y1="318.0" x2="1554.0" y2="318.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="1118.0" y="321.0" class="t-axis" text-anchor="end">17.04</text>
+<line x1="1124.0" y1="316.1" x2="1554.0" y2="316.1" stroke="#94a3b8" stroke-width="0.95" fill="none" stroke-dasharray="4,3"/>
+<rect x="1127.0" y="304.1" width="28.4" height="11.0" fill="#ffffff" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.86"/>
+<text x="1129.0" y="312.6" class="t-axis" text-anchor="start">前带下沿</text>
+<line x1="1124.0" y1="184.0" x2="1554.0" y2="184.0" stroke="#94a3b8" stroke-width="0.95" fill="none" stroke-dasharray="4,3"/>
+<rect x="1127.0" y="178.0" width="28.4" height="11.0" fill="#ffffff" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.86"/>
+<text x="1129.0" y="186.5" class="t-axis" text-anchor="start">前带上沿</text>
+<polyline points="1130.7,292.9 1144.2,298.5 1157.6,305.7 1171.0,312.3 1184.5,306.0 1197.9,307.9 1211.3,307.9 1224.8,304.1 1238.2,303.0 1251.7,303.0 1265.1,313.0 1278.5,310.5 1292.0,305.1 1305.4,303.4 1318.8,297.1 1332.3,288.6 1345.7,279.6 1359.2,287.6 1372.6,277.5 1386.0,283.8 1399.5,284.5 1412.9,275.7 1426.3,281.0 1439.8,277.8 1453.2,281.8 1466.7,282.5 1480.1,275.7 1493.5,250.2 1507.0,255.3 1520.4,262.4 1533.8,267.7 1547.3,267.4" fill="none" stroke="#1e293b" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1126.6" y="359.2" width="8.3" height="12.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1140.0" y="357.9" width="8.3" height="14.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1153.4" y="360.3" width="8.3" height="11.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1166.9" y="360.1" width="8.3" height="11.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1180.3" y="359.0" width="8.3" height="13.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1193.7" y="356.8" width="8.3" height="15.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1207.2" y="336.4" width="8.3" height="35.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1220.6" y="342.1" width="8.3" height="29.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1234.1" y="354.2" width="8.3" height="17.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1247.5" y="355.5" width="8.3" height="16.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1260.9" y="351.6" width="8.3" height="20.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1274.4" y="352.4" width="8.3" height="19.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1287.8" y="350.4" width="8.3" height="21.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1301.2" y="352.4" width="8.3" height="19.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1314.7" y="355.1" width="8.3" height="16.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1328.1" y="339.8" width="8.3" height="32.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1341.6" y="340.4" width="8.3" height="31.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1355.0" y="344.3" width="8.3" height="27.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1368.4" y="348.5" width="8.3" height="23.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1381.9" y="349.9" width="8.3" height="22.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1395.3" y="351.9" width="8.3" height="20.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1408.7" y="349.3" width="8.3" height="22.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1422.2" y="354.2" width="8.3" height="17.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1435.6" y="356.2" width="8.3" height="15.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1449.1" y="358.2" width="8.3" height="13.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1462.5" y="355.8" width="8.3" height="16.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1475.9" y="340.3" width="8.3" height="31.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1489.4" y="335.2" width="8.3" height="36.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1502.8" y="332.0" width="8.3" height="40.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1516.2" y="345.3" width="8.3" height="26.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1529.7" y="354.4" width="8.3" height="17.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1543.1" y="353.2" width="8.3" height="18.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<line x1="1124.0" y1="348.1" x2="1554.0" y2="348.1" stroke="#64748b" stroke-width="0.90" fill="none" stroke-dasharray="4,3"/>
+<circle cx="1265.1" cy="313.0" r="2.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="1493.5" cy="250.2" r="2.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="1124.0" y="176.0" width="430.0" height="150.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<rect x="1124.0" y="330.0" width="430.0" height="42.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<text x="1124.0" y="385.0" class="t-axis" text-anchor="start">2026-07-03</text>
+<text x="1554.0" y="385.0" class="t-axis" text-anchor="end">2026-08-17</text>
+<rect x="24.0" y="420.0" width="500.0" height="320.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="10.0"/>
+<text x="38.0" y="442.0" class="t-panel" text-anchor="start">B4 宽幅 V 型急震型</text>
+<text x="510.0" y="442.0" class="t-panel-meta" text-anchor="end">3.2% · n=120</text>
+<text x="38.0" y="458.0" class="t-panel-meta" text-anchor="start">代表：东芯股份 sh688110 · 2026-08-03 → 2026-08-17</text>
+<text x="38.0" y="472.0" class="t-panel-meta" text-anchor="start">样本链：S6 · P2 · R4 · 全腿 10日 +29.9%</text>
+<text x="38.0" y="486.0" class="t-metric" text-anchor="start">类中位：振幅 26.7% · 周期 20日 · 量/基准 1.00 · 回撤 -3.5%</text>
+<rect x="80.0" y="500.0" width="172.0" height="214.0" fill="#f8fafc" stroke="none" stroke-width="1.00"/>
+<rect x="252.0" y="500.0" width="34.4" height="214.0" fill="#eff6ff" stroke="none" stroke-width="1.00"/>
+<text x="269.2" y="511.5" class="t-stage-s" text-anchor="middle">S</text>
+<rect x="286.4" y="500.0" width="120.4" height="214.0" fill="#f5f3ff" stroke="none" stroke-width="1.00"/>
+<text x="346.6" y="511.5" class="t-stage-p" text-anchor="middle">P</text>
+<rect x="406.8" y="500.0" width="34.4" height="214.0" fill="#fff7ed" stroke="none" stroke-width="1.00"/>
+<text x="424.0" y="511.5" class="t-stage-r" text-anchor="middle">R</text>
+<rect x="441.2" y="500.0" width="68.8" height="214.0" fill="#f0fdf4" stroke="none" stroke-width="1.00"/>
+<text x="475.6" y="511.5" class="t-stage-post" text-anchor="middle">后</text>
+<line x1="80.0" y1="526.0" x2="510.0" y2="526.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="74.0" y="529.0" class="t-axis" text-anchor="end">86.85</text>
+<line x1="80.0" y1="593.0" x2="510.0" y2="593.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="74.0" y="596.0" class="t-axis" text-anchor="end">74.92</text>
+<line x1="80.0" y1="660.0" x2="510.0" y2="660.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="74.0" y="663.0" class="t-axis" text-anchor="end">63.00</text>
+<line x1="80.0" y1="660.0" x2="510.0" y2="660.0" stroke="#94a3b8" stroke-width="0.95" fill="none" stroke-dasharray="4,3"/>
+<rect x="83.0" y="648.0" width="28.4" height="11.0" fill="#ffffff" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.86"/>
+<text x="85.0" y="656.5" class="t-axis" text-anchor="start">前带下沿</text>
+<polyline points="88.6,637.7 105.8,562.0 123.0,563.2 140.2,586.7 157.4,600.8 174.6,582.0 191.8,616.5 209.0,610.8 226.2,633.4 243.4,631.0 260.6,650.0 277.8,632.4 295.0,601.7 312.2,594.3 329.4,578.9 346.6,589.0 363.8,593.1 381.0,583.8 398.2,592.0 415.4,574.7 432.6,541.1 449.8,548.1 467.0,584.4 484.2,585.2 501.4,561.1" fill="none" stroke="#1e293b" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="83.6" y="675.7" width="10.0" height="38.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="100.8" y="674.0" width="10.0" height="40.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="118.0" y="678.6" width="10.0" height="35.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="135.2" y="690.2" width="10.0" height="23.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="152.4" y="697.7" width="10.0" height="16.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="169.6" y="696.1" width="10.0" height="17.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="186.8" y="695.9" width="10.0" height="18.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="204.0" y="688.6" width="10.0" height="25.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="221.2" y="693.0" width="10.0" height="21.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="238.4" y="685.0" width="10.0" height="29.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="255.6" y="694.0" width="10.0" height="20.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="272.8" y="693.9" width="10.0" height="20.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="290.0" y="690.2" width="10.0" height="23.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="307.2" y="692.3" width="10.0" height="21.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="324.4" y="692.5" width="10.0" height="21.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="341.6" y="697.8" width="10.0" height="16.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="358.8" y="701.6" width="10.0" height="12.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="376.0" y="700.0" width="10.0" height="14.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="393.2" y="698.2" width="10.0" height="15.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="410.4" y="697.0" width="10.0" height="17.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="427.6" y="692.8" width="10.0" height="21.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="444.8" y="697.1" width="10.0" height="16.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="462.0" y="691.5" width="10.0" height="22.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="479.2" y="699.3" width="10.0" height="14.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="496.4" y="693.4" width="10.0" height="20.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<line x1="80.0" y1="690.4" x2="510.0" y2="690.4" stroke="#64748b" stroke-width="0.90" fill="none" stroke-dasharray="4,3"/>
+<circle cx="260.6" cy="650.0" r="2.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="432.6" cy="541.1" r="2.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="80.0" y="518.0" width="430.0" height="150.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<rect x="80.0" y="672.0" width="430.0" height="42.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<text x="80.0" y="727.0" class="t-axis" text-anchor="start">2026-07-20</text>
+<text x="510.0" y="727.0" class="t-axis" text-anchor="end">2026-08-21</text>
+<rect x="546.0" y="420.0" width="500.0" height="320.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="10.0"/>
+<text x="560.0" y="442.0" class="t-panel" text-anchor="start">B5 收缩三角收敛型</text>
+<text x="1032.0" y="442.0" class="t-panel-meta" text-anchor="end">10.6% · n=400</text>
+<text x="560.0" y="458.0" class="t-panel-meta" text-anchor="start">代表：信达地产 sh600657 · 2025-04-07 → 2025-04-23</text>
+<text x="560.0" y="472.0" class="t-panel-meta" text-anchor="start">样本链：S1 · P6 · R2 · 全腿 12日 +20.5%</text>
+<text x="560.0" y="486.0" class="t-metric" text-anchor="start">类中位：振幅 19.6% · 周期 25日 · 量/基准 1.35 · 回撤 -3.9%</text>
+<rect x="602.0" y="500.0" width="159.3" height="214.0" fill="#f8fafc" stroke="none" stroke-width="1.00"/>
+<rect x="761.3" y="500.0" width="31.9" height="214.0" fill="#eff6ff" stroke="none" stroke-width="1.00"/>
+<text x="777.2" y="511.5" class="t-stage-s" text-anchor="middle">S</text>
+<rect x="793.1" y="500.0" width="143.3" height="214.0" fill="#f5f3ff" stroke="none" stroke-width="1.00"/>
+<text x="864.8" y="511.5" class="t-stage-p" text-anchor="middle">P</text>
+<rect x="936.4" y="500.0" width="31.9" height="214.0" fill="#fff7ed" stroke="none" stroke-width="1.00"/>
+<text x="952.4" y="511.5" class="t-stage-r" text-anchor="middle">R</text>
+<rect x="968.3" y="500.0" width="63.7" height="214.0" fill="#f0fdf4" stroke="none" stroke-width="1.00"/>
+<text x="1000.1" y="511.5" class="t-stage-post" text-anchor="middle">后</text>
+<line x1="602.0" y1="564.7" x2="1032.0" y2="564.7" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="596.0" y="567.7" class="t-axis" text-anchor="end">4.77</text>
+<line x1="602.0" y1="612.3" x2="1032.0" y2="612.3" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="596.0" y="615.3" class="t-axis" text-anchor="end">4.26</text>
+<line x1="602.0" y1="660.0" x2="1032.0" y2="660.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="596.0" y="663.0" class="t-axis" text-anchor="end">3.76</text>
+<line x1="602.0" y1="652.4" x2="1032.0" y2="652.4" stroke="#94a3b8" stroke-width="0.95" fill="none" stroke-dasharray="4,3"/>
+<rect x="605.0" y="640.4" width="28.4" height="11.0" fill="#ffffff" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.86"/>
+<text x="607.0" y="648.9" class="t-axis" text-anchor="start">前带下沿</text>
+<line x1="602.0" y1="526.0" x2="1032.0" y2="526.0" stroke="#94a3b8" stroke-width="0.95" fill="none" stroke-dasharray="4,3"/>
+<rect x="605.0" y="520.0" width="28.4" height="11.0" fill="#ffffff" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.86"/>
+<text x="607.0" y="528.5" class="t-axis" text-anchor="start">前带上沿</text>
+<polyline points="610.0,600.5 625.9,609.0 641.8,610.9 657.7,607.1 673.7,610.9 689.6,611.9 705.5,617.5 721.4,618.5 737.4,614.7 753.3,610.9 769.2,651.5 785.1,638.3 801.1,610.9 817.0,593.0 832.9,610.0 848.9,612.8 864.8,615.6 880.7,611.9 896.6,591.1 912.6,586.4 928.5,594.9 944.4,578.9 960.3,577.0 976.3,580.7 992.2,591.1 1008.1,611.9 1024.0,608.1" fill="none" stroke="#1e293b" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="605.0" y="706.2" width="9.9" height="7.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="621.0" y="704.0" width="9.9" height="10.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="636.9" y="708.3" width="9.9" height="5.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="652.8" y="707.7" width="9.9" height="6.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="668.7" y="708.1" width="9.9" height="5.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="684.7" y="707.8" width="9.9" height="6.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="700.6" y="706.5" width="9.9" height="7.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="716.5" y="709.4" width="9.9" height="4.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="732.4" y="709.2" width="9.9" height="4.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="748.4" y="704.3" width="9.9" height="9.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="764.3" y="699.3" width="9.9" height="14.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="780.2" y="697.6" width="9.9" height="16.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="796.1" y="690.1" width="9.9" height="23.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="812.1" y="682.9" width="9.9" height="31.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="828.0" y="692.5" width="9.9" height="21.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="843.9" y="700.9" width="9.9" height="13.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="859.8" y="707.3" width="9.9" height="6.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="875.8" y="704.4" width="9.9" height="9.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="891.7" y="674.0" width="9.9" height="40.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="907.6" y="692.5" width="9.9" height="21.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="923.5" y="695.4" width="9.9" height="18.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="939.5" y="679.4" width="9.9" height="34.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="955.4" y="687.6" width="9.9" height="26.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="971.3" y="693.5" width="9.9" height="20.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="987.2" y="680.2" width="9.9" height="33.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1003.2" y="692.8" width="9.9" height="21.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1019.1" y="705.8" width="9.9" height="8.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<line x1="602.0" y1="695.2" x2="1032.0" y2="695.2" stroke="#64748b" stroke-width="0.90" fill="none" stroke-dasharray="4,3"/>
+<circle cx="769.2" cy="651.5" r="2.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="960.3" cy="577.0" r="2.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="602.0" y="518.0" width="430.0" height="150.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<rect x="602.0" y="672.0" width="430.0" height="42.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<text x="602.0" y="727.0" class="t-axis" text-anchor="start">2025-03-21</text>
+<text x="1032.0" y="727.0" class="t-axis" text-anchor="end">2025-04-29</text>
+<rect x="1068.0" y="420.0" width="500.0" height="320.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="10.0"/>
+<text x="1082.0" y="442.0" class="t-panel" text-anchor="start">B6 扩张喇叭发散型</text>
+<text x="1554.0" y="442.0" class="t-panel-meta" text-anchor="end">6.5% · n=245</text>
+<text x="1082.0" y="458.0" class="t-panel-meta" text-anchor="start">代表：真兰仪表 sz301303 · 2026-07-20 → 2026-08-11</text>
+<text x="1082.0" y="472.0" class="t-panel-meta" text-anchor="start">样本链：S6 · P6 · R6 · 全腿 16日 +19.5%</text>
+<text x="1082.0" y="486.0" class="t-metric" text-anchor="start">类中位：振幅 17.6% · 周期 26日 · 量/基准 1.05 · 回撤 -4.0%</text>
+<rect x="1124.0" y="500.0" width="138.7" height="214.0" fill="#f8fafc" stroke="none" stroke-width="1.00"/>
+<rect x="1262.7" y="500.0" width="41.6" height="214.0" fill="#eff6ff" stroke="none" stroke-width="1.00"/>
+<text x="1283.5" y="511.5" class="t-stage-s" text-anchor="middle">S</text>
+<rect x="1304.3" y="500.0" width="152.6" height="214.0" fill="#f5f3ff" stroke="none" stroke-width="1.00"/>
+<text x="1380.6" y="511.5" class="t-stage-p" text-anchor="middle">P</text>
+<rect x="1456.9" y="500.0" width="41.6" height="214.0" fill="#fff7ed" stroke="none" stroke-width="1.00"/>
+<text x="1477.7" y="511.5" class="t-stage-r" text-anchor="middle">R</text>
+<rect x="1498.5" y="500.0" width="55.5" height="214.0" fill="#f0fdf4" stroke="none" stroke-width="1.00"/>
+<text x="1526.3" y="511.5" class="t-stage-post" text-anchor="middle">后</text>
+<line x1="1124.0" y1="572.8" x2="1554.0" y2="572.8" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="1118.0" y="575.8" class="t-axis" text-anchor="end">16.41</text>
+<line x1="1124.0" y1="616.4" x2="1554.0" y2="616.4" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="1118.0" y="619.4" class="t-axis" text-anchor="end">14.12</text>
+<line x1="1124.0" y1="660.0" x2="1554.0" y2="660.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="1118.0" y="663.0" class="t-axis" text-anchor="end">11.83</text>
+<line x1="1124.0" y1="634.9" x2="1554.0" y2="634.9" stroke="#94a3b8" stroke-width="0.95" fill="none" stroke-dasharray="4,3"/>
+<rect x="1127.0" y="622.9" width="28.4" height="11.0" fill="#ffffff" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.86"/>
+<text x="1129.0" y="631.4" class="t-axis" text-anchor="start">前带下沿</text>
+<line x1="1124.0" y1="526.0" x2="1554.0" y2="526.0" stroke="#94a3b8" stroke-width="0.95" fill="none" stroke-dasharray="4,3"/>
+<rect x="1127.0" y="520.0" width="28.4" height="11.0" fill="#ffffff" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.86"/>
+<text x="1129.0" y="528.5" class="t-axis" text-anchor="start">前带上沿</text>
+<polyline points="1130.9,592.2 1144.8,604.8 1158.7,619.6 1172.5,578.2 1186.4,592.4 1200.3,607.5 1214.2,598.5 1228.0,609.7 1241.9,617.9 1255.8,633.5 1269.6,647.6 1283.5,642.3 1297.4,639.0 1311.3,635.6 1325.1,640.4 1339.0,636.9 1352.9,639.2 1366.7,630.1 1380.6,639.2 1394.5,629.9 1408.4,624.0 1422.2,623.8 1436.1,625.7 1450.0,632.0 1463.8,610.7 1477.7,616.8 1491.6,601.4 1505.5,604.0 1519.3,610.7 1533.2,611.8 1547.1,611.5" fill="none" stroke="#1e293b" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1126.6" y="696.8" width="8.6" height="17.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1140.5" y="700.8" width="8.6" height="13.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1154.4" y="695.4" width="8.6" height="18.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1168.2" y="674.0" width="8.6" height="40.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1182.1" y="685.7" width="8.6" height="28.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1196.0" y="696.8" width="8.6" height="17.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1209.9" y="694.4" width="8.6" height="19.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1223.7" y="699.9" width="8.6" height="14.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1237.6" y="701.2" width="8.6" height="12.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1251.5" y="697.0" width="8.6" height="17.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1265.3" y="695.7" width="8.6" height="18.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1279.2" y="696.9" width="8.6" height="17.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1293.1" y="697.8" width="8.6" height="16.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1307.0" y="707.6" width="8.6" height="6.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1320.8" y="705.6" width="8.6" height="8.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1334.7" y="708.0" width="8.6" height="6.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1348.6" y="707.6" width="8.6" height="6.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1362.4" y="704.5" width="8.6" height="9.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1376.3" y="704.9" width="8.6" height="9.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1390.2" y="703.8" width="8.6" height="10.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1404.1" y="695.6" width="8.6" height="18.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1417.9" y="701.0" width="8.6" height="13.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1431.8" y="700.9" width="8.6" height="13.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1445.7" y="700.9" width="8.6" height="13.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1459.5" y="683.3" width="8.6" height="30.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1473.4" y="699.2" width="8.6" height="14.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1487.3" y="687.3" width="8.6" height="26.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1501.2" y="696.7" width="8.6" height="17.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1515.0" y="699.5" width="8.6" height="14.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1528.9" y="705.6" width="8.6" height="8.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1542.8" y="704.6" width="8.6" height="9.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<line x1="1124.0" y1="696.9" x2="1554.0" y2="696.9" stroke="#64748b" stroke-width="0.90" fill="none" stroke-dasharray="4,3"/>
+<circle cx="1269.6" cy="647.6" r="2.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="1491.6" cy="601.4" r="2.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="1124.0" y="518.0" width="430.0" height="150.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<rect x="1124.0" y="672.0" width="430.0" height="42.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<text x="1124.0" y="727.0" class="t-axis" text-anchor="start">2026-07-06</text>
+<text x="1554.0" y="727.0" class="t-axis" text-anchor="end">2026-08-17</text>
+<rect x="24.0" y="762.0" width="500.0" height="320.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="10.0"/>
+<text x="38.0" y="784.0" class="t-panel" text-anchor="start">B7 台阶式箱体迁移型</text>
+<text x="510.0" y="784.0" class="t-panel-meta" text-anchor="end">3.0% · n=114</text>
+<text x="38.0" y="800.0" class="t-panel-meta" text-anchor="start">代表：灿芯股份 sh688691 · 2026-06-08 → 2026-06-30</text>
+<text x="38.0" y="814.0" class="t-panel-meta" text-anchor="start">样本链：S6 · P3 · R6 · 全腿 15日 +28.1%</text>
+<text x="38.0" y="828.0" class="t-metric" text-anchor="start">类中位：振幅 20.2% · 周期 20日 · 量/基准 1.05 · 回撤 -4.7%</text>
+<rect x="80.0" y="842.0" width="143.3" height="214.0" fill="#f8fafc" stroke="none" stroke-width="1.00"/>
+<rect x="223.3" y="842.0" width="43.0" height="214.0" fill="#eff6ff" stroke="none" stroke-width="1.00"/>
+<text x="244.8" y="853.5" class="t-stage-s" text-anchor="middle">S</text>
+<rect x="266.3" y="842.0" width="143.3" height="214.0" fill="#f5f3ff" stroke="none" stroke-width="1.00"/>
+<text x="338.0" y="853.5" class="t-stage-p" text-anchor="middle">P</text>
+<rect x="409.7" y="842.0" width="43.0" height="214.0" fill="#fff7ed" stroke="none" stroke-width="1.00"/>
+<text x="431.2" y="853.5" class="t-stage-r" text-anchor="middle">R</text>
+<rect x="452.7" y="842.0" width="57.3" height="214.0" fill="#f0fdf4" stroke="none" stroke-width="1.00"/>
+<text x="481.3" y="853.5" class="t-stage-post" text-anchor="middle">后</text>
+<line x1="80.0" y1="868.0" x2="510.0" y2="868.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="74.0" y="871.0" class="t-axis" text-anchor="end">138.50</text>
+<line x1="80.0" y1="934.3" x2="510.0" y2="934.3" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="74.0" y="937.3" class="t-axis" text-anchor="end">113.31</text>
+<line x1="80.0" y1="1000.5" x2="510.0" y2="1000.5" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="74.0" y="1003.5" class="t-axis" text-anchor="end">88.13</text>
+<line x1="80.0" y1="1002.0" x2="510.0" y2="1002.0" stroke="#94a3b8" stroke-width="0.95" fill="none" stroke-dasharray="4,3"/>
+<rect x="83.0" y="990.0" width="28.4" height="11.0" fill="#ffffff" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.86"/>
+<text x="85.0" y="998.5" class="t-axis" text-anchor="start">前带下沿</text>
+<line x1="80.0" y1="868.0" x2="510.0" y2="868.0" stroke="#94a3b8" stroke-width="0.95" fill="none" stroke-dasharray="4,3"/>
+<rect x="83.0" y="862.0" width="28.4" height="11.0" fill="#ffffff" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.86"/>
+<text x="85.0" y="870.5" class="t-axis" text-anchor="start">前带上沿</text>
+<polyline points="87.2,882.5 101.5,902.9 115.8,927.2 130.2,920.2 144.5,954.0 158.8,974.3 173.2,976.0 187.5,973.2 201.8,972.3 216.2,982.2 230.5,994.3 244.8,982.6 259.2,986.4 273.5,985.5 287.8,980.7 302.2,974.3 316.5,975.8 330.8,968.1 345.2,952.0 359.5,965.4 373.8,965.2 388.2,949.3 402.5,944.0 416.8,961.4 431.2,966.6 445.5,927.4 459.8,941.7 474.2,959.3 488.5,970.5 502.8,976.4" fill="none" stroke="#1e293b" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="82.7" y="1016.0" width="8.9" height="40.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="97.1" y="1023.8" width="8.9" height="32.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="111.4" y="1025.4" width="8.9" height="30.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="125.7" y="1029.7" width="8.9" height="26.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="140.1" y="1027.0" width="8.9" height="29.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="154.4" y="1037.8" width="8.9" height="18.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="168.7" y="1040.3" width="8.9" height="15.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="183.1" y="1040.1" width="8.9" height="15.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="197.4" y="1041.9" width="8.9" height="14.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="211.7" y="1040.5" width="8.9" height="15.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="226.1" y="1043.9" width="8.9" height="12.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="240.4" y="1043.9" width="8.9" height="12.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="254.7" y="1046.3" width="8.9" height="9.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="269.1" y="1046.9" width="8.9" height="9.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="283.4" y="1043.7" width="8.9" height="12.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="297.7" y="1041.0" width="8.9" height="15.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="312.1" y="1041.8" width="8.9" height="14.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="326.4" y="1039.6" width="8.9" height="16.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="340.7" y="1035.8" width="8.9" height="20.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="355.1" y="1037.0" width="8.9" height="19.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="369.4" y="1043.1" width="8.9" height="12.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="383.7" y="1031.4" width="8.9" height="24.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="398.1" y="1027.0" width="8.9" height="29.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="412.4" y="1035.4" width="8.9" height="20.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="426.7" y="1036.1" width="8.9" height="19.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="441.1" y="1020.0" width="8.9" height="36.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="455.4" y="1031.3" width="8.9" height="24.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="469.7" y="1036.3" width="8.9" height="19.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="484.1" y="1035.8" width="8.9" height="20.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="498.4" y="1038.0" width="8.9" height="18.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<line x1="80.0" y1="1040.0" x2="510.0" y2="1040.0" stroke="#64748b" stroke-width="0.90" fill="none" stroke-dasharray="4,3"/>
+<circle cx="230.5" cy="994.3" r="2.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="445.5" cy="927.4" r="2.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="80.0" y="860.0" width="430.0" height="150.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<rect x="80.0" y="1014.0" width="430.0" height="42.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<text x="80.0" y="1069.0" class="t-axis" text-anchor="start">2026-05-25</text>
+<text x="510.0" y="1069.0" class="t-axis" text-anchor="end">2026-07-06</text>
+<rect x="546.0" y="762.0" width="500.0" height="320.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="10.0"/>
+<text x="560.0" y="784.0" class="t-panel" text-anchor="start">B8 双底双顶重试型</text>
+<text x="1032.0" y="784.0" class="t-panel-meta" text-anchor="end">23.4% · n=880</text>
+<text x="560.0" y="800.0" class="t-panel-meta" text-anchor="start">代表：四创电子 sh600990 · 2025-11-21 → 2025-12-12</text>
+<text x="560.0" y="814.0" class="t-panel-meta" text-anchor="start">样本链：S1 · P3 · R6 · 全腿 15日 +28.1%</text>
+<text x="560.0" y="828.0" class="t-metric" text-anchor="start">类中位：振幅 16.5% · 周期 28日 · 量/基准 1.31 · 回撤 -4.0%</text>
+<rect x="602.0" y="842.0" width="143.3" height="214.0" fill="#f8fafc" stroke="none" stroke-width="1.00"/>
+<rect x="745.3" y="842.0" width="43.0" height="214.0" fill="#eff6ff" stroke="none" stroke-width="1.00"/>
+<text x="766.8" y="853.5" class="t-stage-s" text-anchor="middle">S</text>
+<rect x="788.3" y="842.0" width="143.3" height="214.0" fill="#f5f3ff" stroke="none" stroke-width="1.00"/>
+<text x="860.0" y="853.5" class="t-stage-p" text-anchor="middle">P</text>
+<rect x="931.7" y="842.0" width="43.0" height="214.0" fill="#fff7ed" stroke="none" stroke-width="1.00"/>
+<text x="953.2" y="853.5" class="t-stage-r" text-anchor="middle">R</text>
+<rect x="974.7" y="842.0" width="57.3" height="214.0" fill="#f0fdf4" stroke="none" stroke-width="1.00"/>
+<text x="1003.3" y="853.5" class="t-stage-post" text-anchor="middle">后</text>
+<line x1="602.0" y1="878.8" x2="1032.0" y2="878.8" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="596.0" y="881.8" class="t-axis" text-anchor="end">33.66</text>
+<line x1="602.0" y1="940.4" x2="1032.0" y2="940.4" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="596.0" y="943.4" class="t-axis" text-anchor="end">28.98</text>
+<line x1="602.0" y1="1002.0" x2="1032.0" y2="1002.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="596.0" y="1005.0" class="t-axis" text-anchor="end">24.29</text>
+<line x1="602.0" y1="993.8" x2="1032.0" y2="993.8" stroke="#94a3b8" stroke-width="0.95" fill="none" stroke-dasharray="4,3"/>
+<rect x="605.0" y="981.8" width="28.4" height="11.0" fill="#ffffff" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.86"/>
+<text x="607.0" y="990.3" class="t-axis" text-anchor="start">前带下沿</text>
+<line x1="602.0" y1="868.0" x2="1032.0" y2="868.0" stroke="#94a3b8" stroke-width="0.95" fill="none" stroke-dasharray="4,3"/>
+<rect x="605.0" y="862.0" width="28.4" height="11.0" fill="#ffffff" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.86"/>
+<text x="607.0" y="870.5" class="t-axis" text-anchor="start">前带上沿</text>
+<polyline points="609.2,979.2 623.5,980.7 637.8,981.9 652.2,988.3 666.5,988.3 680.8,989.0 695.2,983.3 709.5,989.5 723.8,989.0 738.2,987.9 752.5,1001.8 766.8,976.9 781.2,978.4 795.5,990.0 809.8,989.7 824.2,981.5 838.5,979.6 852.8,978.4 867.2,990.8 881.5,978.2 895.8,969.2 910.2,950.3 924.5,932.0 938.8,944.0 953.2,949.3 967.5,912.1 981.8,921.7 996.2,929.5 1010.5,948.1 1024.8,948.6" fill="none" stroke="#1e293b" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="604.7" y="1051.7" width="8.9" height="4.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="619.1" y="1052.1" width="8.9" height="3.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="633.4" y="1050.6" width="8.9" height="5.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="647.7" y="1050.9" width="8.9" height="5.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="662.1" y="1052.2" width="8.9" height="3.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="676.4" y="1052.6" width="8.9" height="3.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="690.7" y="1050.5" width="8.9" height="5.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="705.1" y="1052.3" width="8.9" height="3.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="719.4" y="1052.2" width="8.9" height="3.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="733.7" y="1050.2" width="8.9" height="5.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="748.1" y="1050.4" width="8.9" height="5.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="762.4" y="1043.0" width="8.9" height="13.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="776.7" y="1048.7" width="8.9" height="7.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="791.1" y="1049.7" width="8.9" height="6.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="805.4" y="1051.6" width="8.9" height="4.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="819.7" y="1050.7" width="8.9" height="5.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="834.1" y="1049.6" width="8.9" height="6.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="848.4" y="1051.0" width="8.9" height="5.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="862.7" y="1049.3" width="8.9" height="6.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="877.1" y="1044.4" width="8.9" height="11.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="891.4" y="1044.3" width="8.9" height="11.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="905.7" y="1032.5" width="8.9" height="23.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="920.1" y="1027.7" width="8.9" height="28.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="934.4" y="1040.9" width="8.9" height="15.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="948.7" y="1044.2" width="8.9" height="11.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="963.1" y="1037.6" width="8.9" height="18.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="977.4" y="1016.0" width="8.9" height="40.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="991.7" y="1028.8" width="8.9" height="27.2" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1006.1" y="1032.0" width="8.9" height="24.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1020.4" y="1039.6" width="8.9" height="16.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<line x1="602.0" y1="1047.3" x2="1032.0" y2="1047.3" stroke="#64748b" stroke-width="0.90" fill="none" stroke-dasharray="4,3"/>
+<circle cx="752.5" cy="1001.8" r="2.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="967.5" cy="912.1" r="2.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="602.0" y="860.0" width="430.0" height="150.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<rect x="602.0" y="1014.0" width="430.0" height="42.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<text x="602.0" y="1069.0" class="t-axis" text-anchor="start">2025-11-07</text>
+<text x="1032.0" y="1069.0" class="t-axis" text-anchor="end">2025-12-18</text>
+<rect x="1068.0" y="762.0" width="500.0" height="320.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="10.0"/>
+<text x="1082.0" y="784.0" class="t-panel" text-anchor="start">B9 高换手快节奏型</text>
+<text x="1554.0" y="784.0" class="t-panel-meta" text-anchor="end">1.3% · n=48</text>
+<text x="1082.0" y="800.0" class="t-panel-meta" text-anchor="start">代表：恒工精密 sz301261 · 2026-07-30 → 2026-08-18</text>
+<text x="1082.0" y="814.0" class="t-panel-meta" text-anchor="start">样本链：S3 · P2 · R6 · 全腿 13日 +24.1%</text>
+<text x="1082.0" y="828.0" class="t-metric" text-anchor="start">类中位：振幅 18.2% · 周期 11日 · 量/基准 0.79 · 回撤 -4.1%</text>
+<rect x="1124.0" y="842.0" width="153.6" height="214.0" fill="#f8fafc" stroke="none" stroke-width="1.00"/>
+<rect x="1277.6" y="842.0" width="46.1" height="214.0" fill="#eff6ff" stroke="none" stroke-width="1.00"/>
+<text x="1300.6" y="853.5" class="t-stage-s" text-anchor="middle">S</text>
+<rect x="1323.6" y="842.0" width="122.9" height="214.0" fill="#f5f3ff" stroke="none" stroke-width="1.00"/>
+<text x="1385.1" y="853.5" class="t-stage-p" text-anchor="middle">P</text>
+<rect x="1446.5" y="842.0" width="46.1" height="214.0" fill="#fff7ed" stroke="none" stroke-width="1.00"/>
+<text x="1469.5" y="853.5" class="t-stage-r" text-anchor="middle">R</text>
+<rect x="1492.6" y="842.0" width="61.4" height="214.0" fill="#f0fdf4" stroke="none" stroke-width="1.00"/>
+<text x="1523.3" y="853.5" class="t-stage-post" text-anchor="middle">后</text>
+<line x1="1124.0" y1="868.0" x2="1554.0" y2="868.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="1118.0" y="871.0" class="t-axis" text-anchor="end">61.93</text>
+<line x1="1124.0" y1="935.0" x2="1554.0" y2="935.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="1118.0" y="938.0" class="t-axis" text-anchor="end">55.22</text>
+<line x1="1124.0" y1="1002.0" x2="1554.0" y2="1002.0" stroke="#e2e8f0" stroke-width="0.80" fill="none"/>
+<text x="1118.0" y="1005.0" class="t-axis" text-anchor="end">48.51</text>
+<line x1="1124.0" y1="999.6" x2="1554.0" y2="999.6" stroke="#94a3b8" stroke-width="0.95" fill="none" stroke-dasharray="4,3"/>
+<rect x="1127.0" y="987.6" width="28.4" height="11.0" fill="#ffffff" stroke="none" stroke-width="1.00" rx="2.0" opacity="0.86"/>
+<text x="1129.0" y="996.1" class="t-axis" text-anchor="start">前带下沿</text>
+<polyline points="1131.7,884.0 1147.0,940.3 1162.4,967.4 1177.8,953.3 1193.1,963.1 1208.5,953.0 1223.8,973.2 1239.2,956.2 1254.5,968.5 1269.9,975.8 1285.2,1001.1 1300.6,961.4 1316.0,941.5 1331.3,924.6 1346.7,914.4 1362.0,915.2 1377.4,907.0 1392.8,899.5 1408.1,889.3 1423.5,893.4 1438.8,900.0 1454.2,900.3 1469.5,887.3 1484.9,884.4 1500.2,940.7 1515.6,940.7 1531.0,936.3 1546.3,939.0" fill="none" stroke="#1e293b" stroke-width="1.40" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1126.9" y="1038.0" width="9.5" height="18.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1142.3" y="1025.2" width="9.5" height="30.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1157.6" y="1023.4" width="9.5" height="32.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1173.0" y="1024.2" width="9.5" height="31.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1188.3" y="1034.0" width="9.5" height="22.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1203.7" y="1039.4" width="9.5" height="16.6" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1219.1" y="1041.1" width="9.5" height="14.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1234.4" y="1041.2" width="9.5" height="14.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1249.8" y="1040.6" width="9.5" height="15.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1265.1" y="1037.3" width="9.5" height="18.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1280.5" y="1033.2" width="9.5" height="22.8" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1295.8" y="1022.3" width="9.5" height="33.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1311.2" y="1025.6" width="9.5" height="30.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1326.6" y="1029.1" width="9.5" height="26.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1341.9" y="1030.7" width="9.5" height="25.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1357.3" y="1032.7" width="9.5" height="23.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1372.6" y="1033.5" width="9.5" height="22.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1388.0" y="1033.9" width="9.5" height="22.1" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1403.3" y="1021.0" width="9.5" height="35.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1418.7" y="1031.3" width="9.5" height="24.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1434.1" y="1034.1" width="9.5" height="21.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1449.4" y="1040.6" width="9.5" height="15.4" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1464.8" y="1038.0" width="9.5" height="18.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1480.1" y="1032.0" width="9.5" height="24.0" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1495.5" y="1024.1" width="9.5" height="31.9" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1510.8" y="1037.5" width="9.5" height="18.5" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1526.2" y="1039.3" width="9.5" height="16.7" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<rect x="1541.6" y="1031.7" width="9.5" height="24.3" fill="#93c5fd" stroke="none" stroke-width="1.00" opacity="0.55"/>
+<line x1="1124.0" y1="1022.1" x2="1554.0" y2="1022.1" stroke="#64748b" stroke-width="0.90" fill="none" stroke-dasharray="4,3"/>
+<circle cx="1285.2" cy="1001.1" r="2.6" fill="#2563eb" stroke="#ffffff" stroke-width="0.6"/>
+<circle cx="1484.9" cy="884.4" r="2.6" fill="#dc2626" stroke="#ffffff" stroke-width="0.6"/>
+<rect x="1124.0" y="860.0" width="430.0" height="150.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<rect x="1124.0" y="1014.0" width="430.0" height="42.0" fill="none" stroke="#e2e8f0" stroke-width="0.90"/>
+<text x="1124.0" y="1069.0" class="t-axis" text-anchor="start">2026-07-16</text>
+<text x="1554.0" y="1069.0" class="t-axis" text-anchor="end">2026-08-24</text>
+<text x="796.0" y="1110.0" class="t-legend" text-anchor="middle">图例：蓝底=S 支撑确认；紫底=P 推进；橙底=R 高位兑现；浅绿=高点后；灰虚线=前震荡带上下沿；黑线=收盘价；下方蓝柱=成交量，灰虚线=60 日基准量；蓝点=低点、红点=高点。</text>
+</svg>
