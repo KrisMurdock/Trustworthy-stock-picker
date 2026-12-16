@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1044" height="480" viewBox="0 0 1044 480">
+<title>启动票三阶段量价结构总览</title>
+<desc>吸筹、洗盘、蓄力启动三阶段的量价指标与九类复合结构总览。</desc>
+<style>
+  text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  .t-title { font-size: 16px; font-weight: 600; fill: #1e293b; }
+  .t-sub { font-size: 11px; fill: #64748b; }
+  .t-panel { font-size: 12px; font-weight: 600; fill: #1e293b; }
+  .t-panel-meta { font-size: 10px; fill: #64748b; }
+  .t-metric { font-size: 10px; fill: #475569; }
+  .t-axis { font-size: 9px; fill: #94a3b8; }
+  .t-legend { font-size: 10px; fill: #64748b; }
+  .t-stage-a { font-size: 9.5px; font-weight: 600; fill: #1e40af; }
+  .t-stage-w { font-size: 9.5px; font-weight: 600; fill: #b45309; }
+  .t-stage-p { font-size: 9.5px; font-weight: 600; fill: #6b21a8; }
+  .t-box-a-title { font-size: 12px; font-weight: 600; fill: #1e40af; }
+  .t-box-w-title { font-size: 12px; font-weight: 600; fill: #b45309; }
+  .t-box-p-title { font-size: 11.5px; font-weight: 600; fill: #6b21a8; }
+  .t-box-l-title { font-size: 11.5px; font-weight: 600; fill: #166534; }
+  .t-box-a { font-size: 9.5px; fill: #1e40af; }
+  .t-box-w { font-size: 9.5px; fill: #b45309; }
+  .t-box-p { font-size: 9.5px; fill: #6b21a8; }
+  .t-box-l { font-size: 9.5px; fill: #166534; }
+  .t-node { font-size: 11px; font-weight: 600; fill: #1e293b; }
+  .t-node-sub { font-size: 9.5px; fill: #64748b; }
+</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/></marker></defs>
+<rect x="0.0" y="0.0" width="1044.0" height="480.0" fill="#ffffff" stroke="none" stroke-width="1.00"/>
+<text x="522.0" y="32.0" class="t-title" text-anchor="middle">启动票三阶段量价结构总览</text>
+<text x="522.0" y="52.0" class="t-sub" text-anchor="middle">2,764 个启动事件 · 2,251 只股票 · 全样本中位数 · 2024-07 至 2026-09</text>
+<rect x="24.0" y="86.0" width="270.0" height="100.0" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.40" rx="8.0"/>
+<text x="159.0" y="110.0" class="t-box-a-title" text-anchor="middle">① 吸筹 A · 60 日</text>
+<text x="159.0" y="129.0" class="t-box-a" text-anchor="middle">涨幅 +1.9% · 振幅 34.9%</text>
+<text x="159.0" y="145.0" class="t-box-a" text-anchor="middle">量/基准 1.13 · 涨跌量比 1.19</text>
+<text x="159.0" y="161.0" class="t-box-a" text-anchor="middle">OBV +2.81 · 子类 A1～A6</text>
+<rect x="322.0" y="86.0" width="250.0" height="100.0" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.40" rx="8.0"/>
+<text x="447.0" y="110.0" class="t-box-w-title" text-anchor="middle">② 洗盘 W · 26 日</text>
+<text x="447.0" y="129.0" class="t-box-w" text-anchor="middle">回撤 -14.8% · 量/吸筹 0.88</text>
+<text x="447.0" y="145.0" class="t-box-w" text-anchor="middle">涨跌量比 0.86 · OBV -1.37</text>
+<text x="447.0" y="161.0" class="t-box-w" text-anchor="middle">缩量回撤为主 · W1a～W6</text>
+<rect x="600.0" y="80.0" width="420.0" height="116.0" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.20" rx="10.0" stroke-dasharray="6,4"/>
+<text x="612.0" y="96.0" class="t-legend" text-anchor="start">第三阶段 · 蓄力启动</text>
+<rect x="616.0" y="106.0" width="178.0" height="80.0" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.30" rx="8.0"/>
+<text x="705.0" y="129.0" class="t-box-p-title" text-anchor="middle">蓄力 P · 10 日</text>
+<text x="705.0" y="148.0" class="t-box-p" text-anchor="middle">涨幅 +10.3% / 振幅 16.2%</text>
+<text x="705.0" y="164.0" class="t-box-p" text-anchor="middle">均线收敛 4.9% / 量 1.05</text>
+<rect x="822.0" y="106.0" width="178.0" height="80.0" fill="#d1fae5" stroke="#22c55e" stroke-width="1.30" rx="8.0"/>
+<text x="911.0" y="129.0" class="t-box-l-title" text-anchor="middle">启动 L · 1 日</text>
+<text x="911.0" y="148.0" class="t-box-l" text-anchor="middle">涨幅 +8.4% / 突破 +3.0%</text>
+<text x="911.0" y="164.0" class="t-box-l" text-anchor="middle">量比 2.89 / 跳空 +0.65%</text>
+<path d="M299.0,136.0 L311.0,136.0" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M577.0,136.0 L589.0,136.0" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M799.0,146.0 L811.0,146.0" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="24.0" y="222.0" width="996.0" height="212.0" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.10" rx="10.0" stroke-dasharray="6,4"/>
+<text x="38.0" y="241.0" class="t-legend" text-anchor="start">九类复合结构（按主导特征归纳）</text>
+<rect x="40.0" y="252.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="196.0" y="272.0" class="t-node" text-anchor="middle">M1 挖坑反转型 · 18.6%</text>
+<text x="196.0" y="288.0" class="t-node-sub" text-anchor="middle">破前低挖坑 → 收回 → 放量突破</text>
+<rect x="366.0" y="252.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="522.0" y="272.0" class="t-node" text-anchor="middle">M2 超跌磨底反转型 · 14.4%</text>
+<text x="522.0" y="288.0" class="t-node-sub" text-anchor="middle">低位磨底 → 回踩 → V型/温和反转</text>
+<rect x="692.0" y="252.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="848.0" y="272.0" class="t-node" text-anchor="middle">M3 趋势中继/高波动型 · 15.6%</text>
+<text x="848.0" y="288.0" class="t-node-sub" text-anchor="middle">已有趋势 → 缩量深回踩 → 爬坡突破</text>
+<rect x="40.0" y="310.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="196.0" y="330.0" class="t-node" text-anchor="middle">M4 放量换手洗盘型 · 18.3%</text>
+<text x="196.0" y="346.0" class="t-node-sub" text-anchor="middle">放量洗盘 → 放量抢筹 → 放量突破</text>
+<rect x="366.0" y="310.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="522.0" y="330.0" class="t-node" text-anchor="middle">M5 地量/均线粘合蓄势型 · 8.0%</text>
+<text x="522.0" y="346.0" class="t-node-sub" text-anchor="middle">缩量到底 → 均线粘合 → 放量宣泄</text>
+<rect x="692.0" y="310.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="848.0" y="330.0" class="t-node" text-anchor="middle">M6 V型急启动型 · 4.2%</text>
+<text x="848.0" y="346.0" class="t-node-sub" text-anchor="middle">缩量回踩 → 短周期V型急拉 → 突破</text>
+<rect x="40.0" y="368.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="196.0" y="388.0" class="t-node" text-anchor="middle">M7 温和抬升再启动型 · 7.9%</text>
+<text x="196.0" y="404.0" class="t-node-sub" text-anchor="middle">温和抬升 → 深回踩 → 再加速</text>
+<rect x="366.0" y="368.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="522.0" y="388.0" class="t-node" text-anchor="middle">M8 放量抢筹启动型 · 4.2%</text>
+<text x="522.0" y="404.0" class="t-node-sub" text-anchor="middle">缩量回踩 → 蓄力放量抢筹 → 突破</text>
+<rect x="692.0" y="368.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="848.0" y="388.0" class="t-node" text-anchor="middle">M9 标准低位/箱体平台型 · 8.9%</text>
+<text x="848.0" y="404.0" class="t-node-sub" text-anchor="middle">低位箱体 → 浅回踩 → 温和蓄力 → 放量</text>
+<text x="522.0" y="460.0" class="t-legend" text-anchor="middle">数据口径：事后确认的启动事件；阶段切分与阈值见报告正文。仅用于结构研究，不构成交易建议。</text>
+</svg>
