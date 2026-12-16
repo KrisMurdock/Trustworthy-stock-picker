@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1044" height="480" viewBox="0 0 1044 480">
+<title>启动下跌三阶段量价结构总览</title>
+<desc>高位派发、反抽、下压破位三阶段的量价指标与九类复合结构总览。</desc>
+<style>
+  text { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; }
+  .t-title { font-size: 16px; font-weight: 600; fill: #1e293b; }
+  .t-sub { font-size: 11px; fill: #64748b; }
+  .t-panel { font-size: 12px; font-weight: 600; fill: #1e293b; }
+  .t-panel-meta { font-size: 10px; fill: #64748b; }
+  .t-metric { font-size: 10px; fill: #475569; }
+  .t-axis { font-size: 9px; fill: #94a3b8; }
+  .t-legend { font-size: 10px; fill: #64748b; }
+  .t-stage-a { font-size: 9.5px; font-weight: 600; fill: #1e40af; }
+  .t-stage-w { font-size: 9.5px; font-weight: 600; fill: #b45309; }
+  .t-stage-p { font-size: 9.5px; font-weight: 600; fill: #6b21a8; }
+  .t-box-a-title { font-size: 12px; font-weight: 600; fill: #1e40af; }
+  .t-box-w-title { font-size: 12px; font-weight: 600; fill: #b45309; }
+  .t-box-p-title { font-size: 11.5px; font-weight: 600; fill: #6b21a8; }
+  .t-box-l-title { font-size: 11.5px; font-weight: 600; fill: #166534; }
+  .t-box-a { font-size: 9.5px; fill: #1e40af; }
+  .t-box-w { font-size: 9.5px; fill: #b45309; }
+  .t-box-p { font-size: 9.5px; fill: #6b21a8; }
+  .t-box-l { font-size: 9.5px; fill: #166534; }
+  .t-node { font-size: 11px; font-weight: 600; fill: #1e293b; }
+  .t-node-sub { font-size: 9.5px; fill: #64748b; }
+</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 L2,4 z" fill="#64748b"/></marker></defs>
+<rect x="0.0" y="0.0" width="1044.0" height="480.0" fill="#ffffff" stroke="none" stroke-width="1.00"/>
+<text x="522.0" y="32.0" class="t-title" text-anchor="middle">启动下跌三阶段量价结构总览</text>
+<text x="522.0" y="52.0" class="t-sub" text-anchor="middle">673 个启动下跌事件 · 627 只股票 · 全样本中位数 · 2024-07 至 2026-09</text>
+<rect x="24.0" y="86.0" width="270.0" height="100.0" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.40" rx="8.0"/>
+<text x="159.0" y="110.0" class="t-box-a-title" text-anchor="middle">① 高位派发 A · 60 日</text>
+<text x="159.0" y="129.0" class="t-box-a" text-anchor="middle">涨跌 -7.3% · 振幅 31.4%</text>
+<text x="159.0" y="145.0" class="t-box-a" text-anchor="middle">量/基准 1.17 · 涨跌量比 1.01</text>
+<text x="159.0" y="161.0" class="t-box-a" text-anchor="middle">OBV +0.98 · 子类 A1～A6</text>
+<rect x="322.0" y="86.0" width="250.0" height="100.0" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.40" rx="8.0"/>
+<text x="447.0" y="110.0" class="t-box-w-title" text-anchor="middle">② 反抽 W · 19 日</text>
+<text x="447.0" y="129.0" class="t-box-w" text-anchor="middle">反抽 +13.0% · 量/派发 0.79</text>
+<text x="447.0" y="145.0" class="t-box-w" text-anchor="middle">涨跌量比 1.42 · OBV +2.60</text>
+<text x="447.0" y="161.0" class="t-box-w" text-anchor="middle">较A高 -12.6% · W1a～W6</text>
+<rect x="600.0" y="80.0" width="420.0" height="116.0" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.20" rx="10.0" stroke-dasharray="6,4"/>
+<text x="612.0" y="96.0" class="t-legend" text-anchor="start">第三阶段 · 下压与破位</text>
+<rect x="616.0" y="106.0" width="178.0" height="80.0" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.30" rx="8.0"/>
+<text x="705.0" y="129.0" class="t-box-p-title" text-anchor="middle">下压 P · 11 日</text>
+<text x="705.0" y="148.0" class="t-box-p" text-anchor="middle">涨跌 -5.8% / 振幅 12.4%</text>
+<text x="705.0" y="164.0" class="t-box-p" text-anchor="middle">均线收敛 6.1% / 量 0.73</text>
+<rect x="822.0" y="106.0" width="178.0" height="80.0" fill="#d1fae5" stroke="#22c55e" stroke-width="1.30" rx="8.0"/>
+<text x="911.0" y="129.0" class="t-box-l-title" text-anchor="middle">破位 L · 1 日</text>
+<text x="911.0" y="148.0" class="t-box-l" text-anchor="middle">跌幅 -5.7% / 破位 -2.4%</text>
+<text x="911.0" y="164.0" class="t-box-l" text-anchor="middle">量比 2.00 / 跳空 -0.69%</text>
+<path d="M299.0,136.0 L311.0,136.0" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M577.0,136.0 L589.0,136.0" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M799.0,146.0 L811.0,146.0" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="24.0" y="222.0" width="996.0" height="212.0" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.10" rx="10.0" stroke-dasharray="6,4"/>
+<text x="38.0" y="241.0" class="t-legend" text-anchor="start">九类复合结构（按主导特征归纳）</text>
+<rect x="40.0" y="252.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="196.0" y="272.0" class="t-node" text-anchor="middle">M1 假突破诱多反抽型 · 9.8%</text>
+<text x="196.0" y="288.0" class="t-node-sub" text-anchor="middle">假突破 A 高 → 反抽 → 下压 → 破位</text>
+<rect x="366.0" y="252.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="522.0" y="272.0" class="t-node" text-anchor="middle">M2 弱势下行中继型 · 23.8%</text>
+<text x="522.0" y="288.0" class="t-node-sub" text-anchor="middle">已走弱 → 浅反抽 → 温和下压 → 破位</text>
+<rect x="692.0" y="252.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="848.0" y="272.0" class="t-node" text-anchor="middle">M3 高波动宽幅派发型 · 8.3%</text>
+<text x="848.0" y="288.0" class="t-node-sub" text-anchor="middle">宽幅震荡 → 深反抽 → 放量下压 → 加速</text>
+<rect x="40.0" y="310.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="196.0" y="330.0" class="t-node" text-anchor="middle">M4 V型急跌型 · 3.4%</text>
+<text x="196.0" y="346.0" class="t-node-sub" text-anchor="middle">派发 → 反抽 → 短促急跌 → 破位</text>
+<rect x="366.0" y="310.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="522.0" y="330.0" class="t-node" text-anchor="middle">M5 拉高冲高派发型 · 4.7%</text>
+<text x="522.0" y="346.0" class="t-node-sub" text-anchor="middle">冲高派发 → 反抽不过高 → 下压 → 破位</text>
+<rect x="692.0" y="310.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="848.0" y="330.0" class="t-node" text-anchor="middle">M6 放量下压破位型 · 3.7%</text>
+<text x="848.0" y="346.0" class="t-node-sub" text-anchor="middle">派发 → 反抽 → 放量下压 → 放量破位</text>
+<rect x="40.0" y="368.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="196.0" y="388.0" class="t-node" text-anchor="middle">M7 地量/均线粘合下压型 · 22.1%</text>
+<text x="196.0" y="404.0" class="t-node-sub" text-anchor="middle">平台/地量 → 浅反抽 → 均线收敛 → 破位</text>
+<rect x="366.0" y="368.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="522.0" y="388.0" class="t-node" text-anchor="middle">M8 放量反抽派发型 · 6.2%</text>
+<text x="522.0" y="404.0" class="t-node-sub" text-anchor="middle">派发 → 放量反抽 → 下压 → 破位</text>
+<rect x="692.0" y="368.0" width="312.0" height="48.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.00" rx="8.0"/>
+<text x="848.0" y="388.0" class="t-node" text-anchor="middle">M9 标准高位平台破位型 · 17.8%</text>
+<text x="848.0" y="404.0" class="t-node-sub" text-anchor="middle">高位平台 → 缩量浅反抽 → 温和下压 → 破位</text>
+<text x="522.0" y="460.0" class="t-legend" text-anchor="middle">数据口径：事后确认的启动下跌事件；阶段切分与阈值见报告正文。仅用于结构研究，不构成交易建议。</text>
+</svg>
